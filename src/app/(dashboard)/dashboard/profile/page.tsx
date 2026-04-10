@@ -555,7 +555,7 @@ export default function ProfilePage() {
                           fallback.textContent = initial;
                           parent.appendChild(fallback);
                         }
-                      }
+                      }}
                     />
                   </div>
                 ) : (

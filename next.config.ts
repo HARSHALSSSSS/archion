@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  outputFileTracingRoot: path.resolve(__dirname, '../../'),
+  // outputFileTracingRoot removed — causes path issues on Vercel
   typescript: {
     ignoreBuildErrors: true,
   },
