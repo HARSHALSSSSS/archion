@@ -1,0 +1,363 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ═══════════════════════════════════════════════════
+// USERS & AUTH
+// ═══════════════════════════════════════════════════
+
+model User {
+  id                String   @id @default(cuid())
+  email             String   @unique
+  name              String
+  avatarUrl         String?
+  role              String   @default("architect") // architect, client, jury, admin
+  status            String   @default("active") // active, suspended, pending
+  subscriptionTier  String   @default("free") // free, pro, enterprise
+  onboardingDone    Boolean  @default(false)
+  lastLoginAt       DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  architectProfile    ArchitectProfile?
+  clientProfile       ClientProfile?
+  portfolioProjects   PortfolioProject[]
+  submissions         Submission[]
+  notifications       Notification[]
+  sentMessages        Message[]              @relation("sender")
+  conversationUsers   ConversationParticipant[]
+  createdCompetitions Competition[]          @relation("creator")
+}
+
+model ArchitectProfile {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firmName         String?
+  firmSize         String?
+  country          String?
+  city             String?
+  yearsExperience  Int?
+  specializations  String?
+  education        String?
+  awards           String?
+  bio              String?
+  websiteUrl       String?
+  linkedinUrl      String?
+  qualityScore     Float?
+  totalSubmissions Int      @default(0)
+  totalWins        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model ClientProfile {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationName String
+  organizationType String   // developer, institution, government, ngo, corporate, academic
+  country          String?
+  city             String?
+  websiteUrl       String?
+  description      String?
+  verified         Boolean  @default(false)
+  totalCompetitions Int     @default(0)
+  totalSpend       Float    @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+// ═══════════════════════════════════════════════════
+// PORTFOLIO
+// ═══════════════════════════════════════════════════
+
+model PortfolioProject {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String
+  description   String?
+  yearCompleted Int?
+  location      String?
+  typology      String?
+  scale         String?
+  areaSqm       Int?
+  materials     String?
+  status        String   @default("completed")
+  images        String?
+  aiTags        String?
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ═══════════════════════════════════════════════════
+// COMPETITIONS
+// ═══════════════════════════════════════════════════
+
+model Competition {
+  id                 String   @id @default(cuid())
+  slug               String   @unique
+  title              String
+  description        String
+  brief              String?
+  type               String
+  status             String   @default("open")
+  visibility         String   @default("public")
+  source             String   @default("archion")
+  sourceUrl          String?
+  creatorId          String?
+  creator            User?    @relation("creator", fields: [creatorId], references: [id])
+  prizeTotal         Float?
+  prizeCurrency      String   @default("USD")
+  prizeBreakdown     String?
+  entryFee           Float    @default(0)
+  registrationOpens  DateTime?
+  submissionDeadline DateTime
+  resultsDate        DateTime?
+  location           String?
+  discipline         String
+  scale              String?
+  eligibility        String?
+  requirements       String?
+  evaluationCriteria String?
+  anonymized         Boolean  @default(true)
+  maxEntries         Int?
+  currentEntries     Int      @default(0)
+  featured           Boolean  @default(false)
+  tags               String?
+  thumbnailUrl       String?
+  bannerUrl          String?
+  organizerName      String?
+  organizerLogo      String?
+  organizerUrl       String?
+  juryMembers        String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  publishedAt        DateTime?
+
+  submissions        Submission[]
+  commissions        Commission[]
+}
+
+// ═══════════════════════════════════════════════════
+// SUBMISSIONS
+// ═══════════════════════════════════════════════════
+
+model Submission {
+  id              String   @id @default(cuid())
+  competitionId   String
+  competition     Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  anonymousCode   String   @unique @default(cuid())
+  status          String   @default("draft")
+  title           String?
+  description     String?
+  files           String?
+  metadata        String?
+  aiComplianceCheck String?
+  aiQualityScore  Float?
+  aiAnalysis      String?
+  finalScore      Float?
+  finalRank       Int?
+  prizeAwarded    Float?
+  submittedAt     DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  commission      Commission?
+}
+
+// ═══════════════════════════════════════════════════
+// COMMISSIONS
+// ═══════════════════════════════════════════════════
+
+model Commission {
+  id              String   @id @default(cuid())
+  competitionId   String
+  competition     Competition @relation(fields: [competitionId], references: [id])
+  submissionId    String   @unique
+  submission      Submission @relation(fields: [submissionId], references: [id])
+  clientUserId    String
+  architectUserId String
+  status          String   @default("negotiating") // negotiating, contract_sent, contract_signed, in_progress, completed, disputed, cancelled
+  contractUrl     String?
+  contractSignedAt DateTime?
+  totalValue      Float?
+  currency        String   @default("USD")
+  archionFeePercent Float  @default(3.0)
+  escrowBalance   Float    @default(0)
+  notes           String?
+  startedAt       DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  milestones      CommissionMilestone[]
+}
+
+model CommissionMilestone {
+  id            String   @id @default(cuid())
+  commissionId  String
+  commission    Commission @relation(fields: [commissionId], references: [id], onDelete: Cascade)
+  title         String
+  description   String?
+  phase         String?  // concept, schematic, design_development, construction_docs, construction_admin
+  amount        Float?
+  status        String   @default("pending") // pending, in_progress, submitted, approved, revision_requested, paid
+  dueDate       DateTime?
+  submittedAt   DateTime?
+  approvedAt    DateTime?
+  paidAt        DateTime?
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ═══════════════════════════════════════════════════
+// CHAT / MESSAGING
+// ═══════════════════════════════════════════════════
+
+model Conversation {
+  id            String   @id @default(cuid())
+  type          String   @default("direct") // direct, competition, commission, support
+  competitionId String?
+  commissionId  String?
+  title         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  participants  ConversationParticipant[]
+  messages      Message[]
+}
+
+model ConversationParticipant {
+  id              String   @id @default(cuid())
+  conversationId  String
+  conversation    Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastReadAt      DateTime?
+  joinedAt        DateTime @default(now())
+
+  @@unique([conversationId, userId])
+}
+
+model Message {
+  id              String   @id @default(cuid())
+  conversationId  String
+  conversation    Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId        String
+  sender          User     @relation("sender", fields: [senderId], references: [id])
+  content         String
+  messageType     String   @default("text") // text, file, system
+  attachments     String?  // JSON
+  editedAt        DateTime?
+  deletedAt       DateTime?
+  createdAt       DateTime @default(now())
+}
+
+// ═══════════════════════════════════════════════════
+// NEWS
+// ═══════════════════════════════════════════════════
+
+model NewsArticle {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  content      String?
+  summary      String
+  source       String
+  sourceUrl    String?
+  author       String?
+  category     String
+  tags         String?
+  thumbnailUrl String?
+  featured     Boolean  @default(false)
+  publishedAt  DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// ═══════════════════════════════════════════════════
+// CONTACT & NOTIFICATIONS
+// ═══════════════════════════════════════════════════
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  company   String?
+  role      String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  title     String
+  body      String?
+  link      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// ═══════════════════════════════════════════════════
+// SCRAPER / AGGREGATION
+// ═══════════════════════════════════════════════════
+
+model ScraperSource {
+  id                String   @id @default(cuid())
+  name              String
+  baseUrl           String
+  scraperType       String   @default("html") // html, api, rss, manual
+  scraperConfig     String?  // JSON — CSS selectors, API endpoints, etc.
+  status            String   @default("active") // active, paused, error, disabled
+  lastScrapedAt     DateTime?
+  lastError         String?
+  totalCompetitions Int      @default(0)
+  scrapeIntervalHrs Int      @default(24)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  logs              ScrapeLog[]
+}
+
+model ScrapeLog {
+  id                  String   @id @default(cuid())
+  sourceId            String
+  source              ScraperSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  status              String   // started, completed, failed
+  competitionsFound   Int      @default(0)
+  competitionsNew     Int      @default(0)
+  competitionsUpdated Int      @default(0)
+  errorMessage        String?
+  durationMs          Int?
+  startedAt           DateTime @default(now())
+  completedAt         DateTime?
+}
+
+// ═══════════════════════════════════════════════════
+// PLATFORM ANALYTICS
+// ═══════════════════════════════════════════════════
+
+model PlatformStat {
+  id        String   @id @default(cuid())
+  date      DateTime
+  metric    String   // users_total, competitions_active, submissions_total, revenue_monthly, etc.
+  value     Float
+  createdAt DateTime @default(now())
+}
