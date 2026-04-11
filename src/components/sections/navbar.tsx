@@ -5,11 +5,11 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 
 const LINKS = [
-  { label: 'Home',         href: '/'              },
-  { label: 'Platform',     href: '/products'      },
   { label: 'Competitions', href: '/competitions'  },
-  { label: 'News',         href: '/news'          },
-  { label: 'About',        href: '/about'         },
+  { label: 'Solutions',    href: '/products'      },
+  { label: 'Resources',    href: '/news'          },
+  { label: 'How It Works', href: '/about'         },
+  { label: 'Contact',      href: '/contact'       },
 ];
 
 function getDashboardUrl(role: string) {
@@ -44,8 +44,8 @@ const Navbar = () => {
             />
           </svg>
           <span
-            style={{ fontFamily: "'Inter', system-ui, sans-serif", letterSpacing: '0.3em' }}
-            className="text-white text-[12px] font-bold uppercase drop-shadow-[0_0_14px_rgba(255,255,255,0.85)]"
+            style={{ fontFamily: "'Inter', system-ui, sans-serif", letterSpacing: '0.25em' }}
+            className="text-white text-[11px] font-light uppercase"
           >
             ARCHION
           </span>
@@ -53,22 +53,27 @@ const Navbar = () => {
       </div>
 
       {/* Desktop Menu */}
-      <div className="hidden items-center space-x-6 sm:flex sm:space-x-10">
+      <div className="hidden items-center gap-8 lg:gap-10 sm:flex">
         {LINKS.map(({ label, href }) => {
           const active = isActive(href);
           return (
             <div key={href} className="group relative">
               <a
                 href={href}
-                className="flex items-center text-[14px] font-normal leading-normal text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-colors duration-300 hover:text-white/70"
+                style={{ fontFamily: "'Inter', system-ui, sans-serif", letterSpacing: '0.08em' }}
+                className={`flex items-center text-[11px] font-light uppercase leading-normal transition-colors duration-300 ${
+                  active ? 'text-white' : 'text-white/70 hover:text-white'
+                }`}
               >
-                {active && (
-                  <span className="mr-2 h-1.5 w-1.5 rounded-full bg-white shrink-0" />
-                )}
                 {label}
+                {(label === 'Competitions' || label === 'Solutions' || label === 'Resources') && (
+                  <svg width="8" height="8" viewBox="0 0 12 12" fill="none" className="ml-1.5 opacity-50">
+                    <path d="M3 5l3 3 3-3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                )}
               </a>
               <div
-                className={`absolute -bottom-1 left-0 right-0 h-[1px] bg-white transition-transform duration-300 origin-left ${
+                className={`absolute -bottom-1 left-0 right-0 h-[0.5px] bg-white/60 transition-transform duration-300 origin-left ${
                   active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                 }`}
               />
@@ -138,11 +143,22 @@ const Navbar = () => {
           </div>
         ) : (
           <div className="flex items-center gap-3">
-            <a href="/auth/signin" className="flex items-center rounded-full border border-white bg-transparent px-3.5 py-1.5 text-[10px] font-medium tracking-widest text-white transition-all duration-300 hover:bg-white hover:text-black uppercase">
+            <a
+              href="/auth/signin"
+              style={{ fontFamily: "'Inter', system-ui, sans-serif", letterSpacing: '0.08em' }}
+              className="flex items-center rounded-sm border border-white/40 bg-transparent px-4 py-2 text-[10px] font-light uppercase text-white/80 transition-all duration-300 hover:border-white hover:text-white"
+            >
               Sign In
             </a>
-            <a href="/contact" className="flex items-center rounded-full border border-white bg-white px-3.5 py-1.5 text-[10px] font-medium tracking-widest text-black transition-all duration-300 hover:bg-[#EBFA13] hover:border-[#EBFA13] uppercase">
-              Contact
+            <a
+              href="/auth/signup"
+              style={{ fontFamily: "'Inter', system-ui, sans-serif", letterSpacing: '0.08em' }}
+              className="flex items-center gap-1.5 rounded-sm border border-[#F5F0E8] bg-[#F5F0E8] px-4 py-2 text-[10px] font-medium uppercase text-[#1a1a1a] transition-all duration-300 hover:bg-white hover:border-white"
+            >
+              Get Started
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
             </a>
           </div>
         )}
@@ -168,21 +184,20 @@ const Navbar = () => {
         <div className="absolute left-0 right-0 top-full z-50 bg-black/95 backdrop-blur-xl border-b border-white/[0.06] sm:hidden">
           <div className="flex flex-col px-6 py-6 gap-4">
             {LINKS.map(({ label, href }) => (
-              <a key={href} href={href} className="text-[14px] text-white/70 hover:text-white transition-colors">{label}</a>
+              <a key={href} href={href} style={{ letterSpacing: '0.08em' }} className="text-[11px] font-light uppercase text-white/60 hover:text-white transition-colors">{label}</a>
             ))}
             <div className="h-px bg-white/[0.06] my-2" />
             {isAuthenticated && user ? (
               <>
-                <a href={getDashboardUrl(user.role)} className="text-[14px] text-[#EBFA13] font-medium">Dashboard</a>
-                {user.role === 'architect' && <a href="/dashboard/profile" className="text-[14px] text-white/70">Profile</a>}
-                <a href={`${getDashboardUrl(user.role)}/settings`} className="text-[14px] text-white/70">Settings</a>
-                <button onClick={() => { signOut(); window.location.href = '/'; }} className="text-[14px] text-white/40 text-left">Sign Out</button>
+                <a href={getDashboardUrl(user.role)} style={{ letterSpacing: '0.08em' }} className="text-[11px] font-medium uppercase text-[#EBFA13]">Dashboard</a>
+                {user.role === 'architect' && <a href="/dashboard/profile" style={{ letterSpacing: '0.08em' }} className="text-[11px] font-light uppercase text-white/60">Profile</a>}
+                <a href={`${getDashboardUrl(user.role)}/settings`} style={{ letterSpacing: '0.08em' }} className="text-[11px] font-light uppercase text-white/60">Settings</a>
+                <button onClick={() => { signOut(); window.location.href = '/'; }} style={{ letterSpacing: '0.08em' }} className="text-[11px] font-light uppercase text-white/40 text-left">Sign Out</button>
               </>
             ) : (
               <>
-                <a href="/auth/signin" className="text-[14px] text-white/70">Sign In</a>
-                <a href="/contact" className="text-[14px] text-white/70">Contact</a>
-                <a href="/auth/signup" className="text-[14px] text-[#EBFA13] font-medium">Get Started</a>
+                <a href="/auth/signin" style={{ letterSpacing: '0.08em' }} className="text-[11px] font-light uppercase text-white/60">Sign In</a>
+                <a href="/auth/signup" style={{ letterSpacing: '0.08em' }} className="text-[11px] font-medium uppercase text-[#EBFA13]">Get Started</a>
               </>
             )}
           </div>
