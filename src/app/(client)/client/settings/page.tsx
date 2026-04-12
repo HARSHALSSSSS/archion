@@ -9,8 +9,8 @@ import { useAuth } from '@/lib/auth';
 
 const CheckCircleIcon = () => (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-    <circle cx="7" cy="7" r="6" stroke="#EBFA13" strokeWidth="1.2" />
-    <path d="M4.5 7l1.8 1.8L9.5 5.5" stroke="#EBFA13" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="7" cy="7" r="6" stroke="#FFFFFF" strokeWidth="1.2" />
+    <path d="M4.5 7l1.8 1.8L9.5 5.5" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -170,11 +170,11 @@ export default function ClientSettingsPage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <svg className="h-5 w-5 animate-spin text-white/30" viewBox="0 0 24 24" fill="none">
+          <svg className="h-5 w-5 animate-spin text-white/50" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2.5" className="opacity-20" />
             <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
-          <span className="text-[12px] text-white/25">Loading settings...</span>
+          <span className="text-[12px] text-white/45">Loading settings...</span>
         </div>
       </div>
     );
@@ -183,19 +183,19 @@ export default function ClientSettingsPage() {
   if (!user) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-[13px] text-white/40">Please sign in to access settings.</p>
+        <p className="text-[13px] text-white/60">Please sign in to access settings.</p>
       </div>
     );
   }
 
-  const inputClass = 'w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]';
-  const selectClass = 'w-full appearance-none rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white outline-none transition-colors focus:border-white/[0.2]';
+  const inputClass = 'w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]';
+  const selectClass = 'w-full appearance-none rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white outline-none transition-colors focus:border-white/[0.2]';
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] px-6 py-8 lg:px-10 lg:py-10">
       {/* Header */}
       <div className="mb-10">
-        <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+        <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
           Account
         </p>
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
@@ -204,7 +204,7 @@ export default function ClientSettingsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="mb-8 flex items-center gap-1 overflow-x-auto border-b border-white/[0.06] pb-px">
+      <div className="mb-8 flex items-center gap-1 overflow-x-auto border-b border-white/[0.10] pb-px">
         {SECTIONS.map((section) => (
           <button
             key={section}
@@ -214,7 +214,7 @@ export default function ClientSettingsPage() {
                 ? 'text-white'
                 : section === 'Danger Zone'
                 ? 'text-red-400/40 hover:text-red-400/60'
-                : 'text-white/30 hover:text-white/50'
+                : 'text-white/50 hover:text-white/70'
             }`}
           >
             {section}
@@ -230,7 +230,7 @@ export default function ClientSettingsPage() {
       ═══════════════════════════════════════════════════ */}
       {activeSection === 'Organization' && (
         <div className="max-w-[640px]">
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6 lg:p-8">
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6 lg:p-8">
             {/* Error banner */}
             {error && (
               <div className="mb-6 rounded-lg border border-red-500/20 bg-red-500/5 px-4 py-3">
@@ -239,8 +239,8 @@ export default function ClientSettingsPage() {
             )}
 
             <div className="flex items-center gap-2 mb-6">
-              <span className="text-white/25"><BuildingIcon /></span>
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">
+              <span className="text-white/45"><BuildingIcon /></span>
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">
                 Organization Details
               </p>
             </div>
@@ -248,7 +248,7 @@ export default function ClientSettingsPage() {
             <div className="flex flex-col gap-5">
               {/* Display Name */}
               <div>
-                <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                   Display Name
                 </label>
                 <input
@@ -262,7 +262,7 @@ export default function ClientSettingsPage() {
 
               {/* Org Name */}
               <div>
-                <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                   Organization Name
                 </label>
                 <input
@@ -276,7 +276,7 @@ export default function ClientSettingsPage() {
 
               {/* Org Type */}
               <div>
-                <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                   Organization Type
                 </label>
                 <select
@@ -293,8 +293,8 @@ export default function ClientSettingsPage() {
 
               {/* Website */}
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-white/50">
-                  <span className="text-white/25"><GlobeIcon /></span>
+                <label className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-white/70">
+                  <span className="text-white/45"><GlobeIcon /></span>
                   Website
                 </label>
                 <input
@@ -309,10 +309,10 @@ export default function ClientSettingsPage() {
               {/* Description */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-[12px] font-medium text-white/50">
+                  <label className="text-[12px] font-medium text-white/70">
                     Description
                   </label>
-                  <span className={`text-[11px] font-mono ${description.length > 450 ? 'text-red-400/70' : 'text-white/20'}`}>
+                  <span className={`text-[11px] font-mono ${description.length > 450 ? 'text-red-400/70' : 'text-white/40'}`}>
                     {description.length}/500
                   </span>
                 </div>
@@ -326,14 +326,14 @@ export default function ClientSettingsPage() {
               </div>
             </div>
 
-            <div className="border-t border-white/[0.06] my-6" />
+            <div className="border-t border-white/[0.10] my-6" />
 
             {/* Save */}
             <div className="flex items-center gap-4">
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="inline-flex items-center gap-2.5 rounded-lg bg-[#EBFA13] px-6 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#d9e812] disabled:opacity-50"
+                className="inline-flex items-center gap-2.5 rounded-lg bg-[#FFFFFF] px-6 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#E5E5E5] disabled:opacity-50"
               >
                 {saving ? (
                   <svg className="h-3.5 w-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
@@ -347,7 +347,7 @@ export default function ClientSettingsPage() {
               </button>
 
               {saved && (
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#EBFA13]/80">
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#FFFFFF]/80">
                   <CheckCircleIcon />
                   Saved
                 </span>
@@ -362,33 +362,33 @@ export default function ClientSettingsPage() {
       ═══════════════════════════════════════════════════ */}
       {activeSection === 'Billing' && (
         <div className="max-w-[640px]">
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6 lg:p-8">
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6 lg:p-8">
             <div className="flex items-center gap-2 mb-6">
-              <span className="text-white/25"><CreditCardIcon /></span>
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">
+              <span className="text-white/45"><CreditCardIcon /></span>
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">
                 Billing & Payments
               </p>
             </div>
 
             <div className="text-center py-10 space-y-4">
               <div className="flex items-center justify-center">
-                <div className="h-14 w-14 rounded-full border border-white/[0.08] flex items-center justify-center">
+                <div className="h-14 w-14 rounded-full border border-white/[0.12] flex items-center justify-center">
                   <CreditCardIcon />
                 </div>
               </div>
               <div>
-                <p className="text-[14px] font-medium text-white/50 mb-1">
+                <p className="text-[14px] font-medium text-white/70 mb-1">
                   Billing coming soon
                 </p>
-                <p className="text-[12px] text-white/25 leading-[1.6] max-w-[360px] mx-auto">
+                <p className="text-[12px] text-white/45 leading-[1.6] max-w-[360px] mx-auto">
                   Manage your payment methods, view invoices, and track spending across competitions and commissions.
                 </p>
               </div>
-              <p className="text-[11px] text-white/20">
+              <p className="text-[11px] text-white/40">
                 Contact{' '}
                 <a
                   href="mailto:billing@archion.com"
-                  className="text-white/30 underline underline-offset-2 hover:text-white/50 transition-colors"
+                  className="text-white/50 underline underline-offset-2 hover:text-white/70 transition-colors"
                 >
                   billing@archion.com
                 </a>
@@ -404,40 +404,40 @@ export default function ClientSettingsPage() {
       ═══════════════════════════════════════════════════ */}
       {activeSection === 'Team' && (
         <div className="max-w-[640px]">
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6 lg:p-8">
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6 lg:p-8">
             <div className="flex items-center gap-2 mb-6">
-              <span className="text-white/25"><UsersIcon /></span>
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">
+              <span className="text-white/45"><UsersIcon /></span>
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">
                 Team Management
               </p>
             </div>
 
             {/* Current user as admin */}
-            <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-4 mb-6">
+            <div className="rounded-lg border border-white/[0.10] bg-white/[0.02] p-4 mb-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-[12px] font-semibold text-white/60">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-[12px] font-semibold text-white/80">
                   {(user.name || 'U').charAt(0).toUpperCase()}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[13px] font-medium text-white/70 truncate">{user.name || 'User'}</p>
-                  <p className="text-[11px] text-white/25 truncate">{user.email}</p>
+                  <p className="text-[13px] font-medium text-white/85 truncate">{user.name || 'User'}</p>
+                  <p className="text-[11px] text-white/45 truncate">{user.email}</p>
                 </div>
-                <span className="shrink-0 rounded-full border border-[#EBFA13]/30 bg-[#EBFA13]/10 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#EBFA13]">
+                <span className="shrink-0 rounded-full border border-[#FFFFFF]/30 bg-[#FFFFFF]/10 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#FFFFFF]">
                   Admin
                 </span>
               </div>
             </div>
 
             <div className="text-center py-8 space-y-4">
-              <p className="text-[14px] font-medium text-white/50 mb-1">
+              <p className="text-[14px] font-medium text-white/70 mb-1">
                 Team management coming soon
               </p>
-              <p className="text-[12px] text-white/25 leading-[1.6] max-w-[360px] mx-auto">
+              <p className="text-[12px] text-white/45 leading-[1.6] max-w-[360px] mx-auto">
                 Invite team members, assign roles (Admin, Editor, Viewer), and collaborate on competition management and architect selection.
               </p>
               <button
                 disabled
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.04] px-5 py-2.5 text-[12px] font-medium text-white/30 cursor-not-allowed"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-[12px] font-medium text-white/50 cursor-not-allowed"
               >
                 <UsersIcon />
                 Invite Team Member
@@ -453,19 +453,19 @@ export default function ClientSettingsPage() {
       {activeSection === 'Danger Zone' && (
         <div className="max-w-[640px]">
           {/* Sign Out */}
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6 mb-5">
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6 mb-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h4 className="text-[15px] font-semibold text-white mb-1">
                   Sign Out
                 </h4>
-                <p className="text-[12px] text-white/30 leading-[1.6]">
+                <p className="text-[12px] text-white/50 leading-[1.6]">
                   Sign out of your Archion account on this device.
                 </p>
               </div>
               <button
                 onClick={handleSignOut}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-[12px] font-medium text-white/60 transition-all hover:border-white/[0.2] hover:text-white"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-[12px] font-medium text-white/80 transition-all hover:border-white/[0.2] hover:text-white"
               >
                 <SignOutIcon />
                 Sign Out
@@ -480,7 +480,7 @@ export default function ClientSettingsPage() {
                 <h4 className="text-[15px] font-semibold text-red-400/70 mb-1">
                   Delete Account
                 </h4>
-                <p className="text-[12px] text-white/30 leading-[1.6]">
+                <p className="text-[12px] text-white/50 leading-[1.6]">
                   Permanently delete your organization account, all competitions, and commission history. This action cannot be undone.
                 </p>
               </div>
@@ -494,11 +494,11 @@ export default function ClientSettingsPage() {
                   </svg>
                   Delete Account
                 </button>
-                <span className="text-[10px] text-white/20">
+                <span className="text-[10px] text-white/40">
                   Contact{' '}
                   <a
                     href="mailto:support@archion.com"
-                    className="text-white/30 underline underline-offset-2 hover:text-white/50 transition-colors"
+                    className="text-white/50 underline underline-offset-2 hover:text-white/70 transition-colors"
                   >
                     support@archion.com
                   </a>

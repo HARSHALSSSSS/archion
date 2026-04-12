@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/admin/', '/dashboard/', '/client/', '/jury/'],
+        disallow: ['/api/', '/admin/', '/dashboard/', '/client/', '/developer/'],
       },
     ],
     sitemap: 'https://archion.io/sitemap.xml',

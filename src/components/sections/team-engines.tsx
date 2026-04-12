@@ -32,7 +32,7 @@ const TeamEngines = () => {
 
         {/* Heading Section */}
         <div className="flex flex-col items-center text-center mb-[80px] sm:mb-[110px]">
-          <p className="font-mono text-[9px] tracking-[0.3em] text-white/20 uppercase mb-6">The Team</p>
+          <p className="font-mono text-[9px] tracking-[0.3em] text-white/40 uppercase mb-6">The Team</p>
           <h2 className="max-w-[740px] font-serif text-[26px] sm:text-[34px] leading-[1.12] tracking-[-0.03em] mb-12" style={{ fontStyle: 'italic', fontWeight: 300 }}>
             We are building the platform that fundamentally reshapes how architecture gets commissioned.
           </h2>

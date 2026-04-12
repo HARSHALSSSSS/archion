@@ -21,7 +21,7 @@ const OpenRoles: React.FC = () => {
           <h2 className="text-[24px] font-normal leading-[1.2] tracking-[-0.01em] sm:text-[30px]">
             Open Roles
           </h2>
-          <span className="font-normal text-[10px] tracking-[0.05em] text-white/40 sm:text-[12px]">
+          <span className="font-normal text-[10px] tracking-[0.05em] text-white/60 sm:text-[12px]">
             ( &nbsp;&nbsp;&nbsp;&nbsp;{roles.length}&nbsp;&nbsp;&nbsp;&nbsp; )
           </span>
         </div>
@@ -38,7 +38,7 @@ const OpenRoles: React.FC = () => {
                 <span className="w-full text-[14px] font-normal tracking-tight sm:w-1/2 sm:text-[16px]">
                   {role.title}
                 </span>
-                <span className="mt-1 text-[13px] font-normal tracking-tight text-white/40 sm:mt-0 sm:w-1/2 sm:text-[14px]">
+                <span className="mt-1 text-[13px] font-normal tracking-tight text-white/60 sm:mt-0 sm:w-1/2 sm:text-[14px]">
                   {role.location}
                 </span>
               </div>
@@ -66,10 +66,10 @@ const OpenRoles: React.FC = () => {
 
         {/* Bottom Footer Section */}
         <div className="mt-16 flex flex-col items-start justify-between gap-y-6 sm:mt-24 sm:flex-row sm:items-end">
-          <p className="max-w-[300px] text-[15px] font-normal tracking-tight text-white/50 sm:text-[18px]">
+          <p className="max-w-[300px] text-[15px] font-normal tracking-tight text-white/70 sm:text-[18px]">
             Don&apos;t see what you&apos;re looking for?
           </p>
-          <div className="text-[12px] font-normal tracking-tight text-white/40 sm:text-[13px]">
+          <div className="text-[12px] font-normal tracking-tight text-white/60 sm:text-[13px]">
             <span>Get in touch: </span>
             <a
               href="mailto:jobs@archion.io"

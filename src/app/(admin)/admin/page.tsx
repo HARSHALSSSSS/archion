@@ -121,9 +121,9 @@ function roleBadge(role: string) {
   switch (role) {
     case 'architect': return 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30';
     case 'client': return 'bg-purple-500/15 text-purple-400 border-purple-500/30';
-    case 'jury': return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+    case 'developer': return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
     case 'admin': return 'bg-red-500/15 text-red-400 border-red-500/30';
-    default: return 'bg-white/10 text-white/40 border-white/20';
+    default: return 'bg-white/10 text-white/60 border-white/20';
   }
 }
 
@@ -132,7 +132,7 @@ function statusBadge(status: string) {
     case 'active': return 'bg-green-500/15 text-green-400';
     case 'suspended': return 'bg-red-500/15 text-red-400';
     case 'pending': return 'bg-yellow-500/15 text-yellow-400';
-    default: return 'bg-white/10 text-white/40';
+    default: return 'bg-white/10 text-white/60';
   }
 }
 
@@ -159,7 +159,7 @@ function Skeleton({ className = '' }: { className?: string }) {
 
 function StatCardSkeleton() {
   return (
-    <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-3">
+    <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-3">
       <Skeleton className="h-3 w-20" />
       <Skeleton className="h-8 w-16" />
     </div>
@@ -201,10 +201,10 @@ export default function AdminOverviewPage() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <p className="text-white/40 text-sm">{error}</p>
+          <p className="text-white/60 text-sm">{error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="text-[#EBFA13] text-sm hover:underline"
+            className="text-[#FFFFFF] text-sm hover:underline"
           >
             Retry
           </button>
@@ -228,7 +228,7 @@ export default function AdminOverviewPage() {
             <h1 className="text-[24px] font-light text-white tracking-[-0.02em]">
               Admin Overview
             </h1>
-            <p className="font-mono text-[11px] tracking-[0.08em] text-white/25 uppercase">
+            <p className="font-mono text-[11px] tracking-[0.08em] text-white/45 uppercase">
               {format(new Date(), 'EEEE, MMMM d, yyyy')}
             </p>
           </>
@@ -247,8 +247,8 @@ export default function AdminOverviewPage() {
           </>
         ) : (
           <>
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-white/25">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-2">
+              <div className="flex items-center gap-2 text-white/45">
                 <IconUsers />
                 <span className="font-mono text-[9px] tracking-[0.22em] uppercase">Total Users</span>
               </div>
@@ -257,8 +257,8 @@ export default function AdminOverviewPage() {
               </p>
             </div>
 
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-white/25">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-2">
+              <div className="flex items-center gap-2 text-white/45">
                 <IconTrophy />
                 <span className="font-mono text-[9px] tracking-[0.22em] uppercase">Competitions</span>
               </div>
@@ -267,8 +267,8 @@ export default function AdminOverviewPage() {
               </p>
             </div>
 
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-white/25">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-2">
+              <div className="flex items-center gap-2 text-white/45">
                 <IconSubmissions />
                 <span className="font-mono text-[9px] tracking-[0.22em] uppercase">Submissions</span>
               </div>
@@ -277,8 +277,8 @@ export default function AdminOverviewPage() {
               </p>
             </div>
 
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-white/25">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-2">
+              <div className="flex items-center gap-2 text-white/45">
                 <IconScraper />
                 <span className="font-mono text-[9px] tracking-[0.22em] uppercase">Active Scrapers</span>
               </div>
@@ -287,8 +287,8 @@ export default function AdminOverviewPage() {
               </p>
             </div>
 
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-white/25">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-2">
+              <div className="flex items-center gap-2 text-white/45">
                 <IconRevenue />
                 <span className="font-mono text-[9px] tracking-[0.22em] uppercase">Monthly Revenue</span>
               </div>
@@ -307,7 +307,7 @@ export default function AdminOverviewPage() {
         <section className="space-y-4">
           <h2 className="text-[15px] font-semibold text-white">Recent Users</h2>
 
-          <div className="bg-[#111111] border border-white/[0.06] rounded-xl overflow-hidden">
+          <div className="bg-[#111111] border border-white/[0.10] rounded-xl overflow-hidden">
             {isLoading ? (
               <div className="p-5 space-y-3">
                 {[0, 1, 2, 3, 4].map((i) => (
@@ -322,23 +322,23 @@ export default function AdminOverviewPage() {
             ) : (
               <>
                 {/* Table header */}
-                <div className="grid grid-cols-[1fr_1.2fr_80px_70px_90px_80px] gap-3 px-5 py-3 border-b border-white/[0.04]">
-                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Name</span>
-                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Email</span>
-                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Role</span>
-                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Status</span>
-                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Joined</span>
-                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Last Active</span>
+                <div className="grid grid-cols-[1fr_1.2fr_80px_70px_90px_80px] gap-3 px-5 py-3 border-b border-white/[0.12]">
+                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Name</span>
+                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Email</span>
+                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Role</span>
+                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Status</span>
+                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Joined</span>
+                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Last Active</span>
                 </div>
 
                 {/* Rows */}
                 {(data?.recentUsers ?? []).map((u) => (
                   <div
                     key={u.id}
-                    className="grid grid-cols-[1fr_1.2fr_80px_70px_90px_80px] gap-3 px-5 py-3 border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.02] transition-colors items-center"
+                    className="grid grid-cols-[1fr_1.2fr_80px_70px_90px_80px] gap-3 px-5 py-3 border-b border-white/[0.12] last:border-b-0 hover:bg-white/[0.02] transition-colors items-center"
                   >
-                    <span className="text-[13px] text-white/80 truncate">{u.name || 'Unnamed'}</span>
-                    <span className="text-[12px] text-white/30 truncate">{u.email}</span>
+                    <span className="text-[13px] text-white/90 truncate">{u.name || 'Unnamed'}</span>
+                    <span className="text-[12px] text-white/50 truncate">{u.email}</span>
                     <span>
                       <span className={`inline-block rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] ${roleBadge(u.role)}`}>
                         {u.role}
@@ -349,10 +349,10 @@ export default function AdminOverviewPage() {
                         {u.status}
                       </span>
                     </span>
-                    <span className="font-mono text-[10px] text-white/20">
+                    <span className="font-mono text-[10px] text-white/40">
                       {format(new Date(u.createdAt), 'MMM d, yyyy')}
                     </span>
-                    <span className="font-mono text-[10px] text-white/20">
+                    <span className="font-mono text-[10px] text-white/40">
                       {u.lastLoginAt
                         ? formatDistanceToNow(new Date(u.lastLoginAt), { addSuffix: true })
                         : 'Never'}
@@ -362,7 +362,7 @@ export default function AdminOverviewPage() {
 
                 {(data?.recentUsers ?? []).length === 0 && (
                   <div className="p-8 text-center">
-                    <p className="text-white/20 text-sm">No users found.</p>
+                    <p className="text-white/40 text-sm">No users found.</p>
                   </div>
                 )}
               </>
@@ -374,7 +374,7 @@ export default function AdminOverviewPage() {
         <section className="space-y-4">
           <h2 className="text-[15px] font-semibold text-white">Scraper Status</h2>
 
-          <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5">
+          <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5">
             {isLoading ? (
               <div className="space-y-4">
                 {[0, 1, 2, 3].map((i) => (
@@ -390,17 +390,17 @@ export default function AdminOverviewPage() {
                 {(data?.sources ?? []).map((source) => (
                   <div
                     key={source.id}
-                    className="flex items-center gap-3 py-3 border-b border-white/[0.04] last:border-b-0"
+                    className="flex items-center gap-3 py-3 border-b border-white/[0.12] last:border-b-0"
                   >
                     {/* Status dot */}
                     <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${scraperStatusDot(source.status)}`} />
 
                     {/* Name + meta */}
                     <div className="flex-1 min-w-0">
-                      <p className="text-[13px] text-white/70 truncate capitalize">
+                      <p className="text-[13px] text-white/85 truncate capitalize">
                         {source.name}
                       </p>
-                      <p className="font-mono text-[9px] text-white/20 mt-0.5">
+                      <p className="font-mono text-[9px] text-white/40 mt-0.5">
                         {source.lastScrapedAt
                           ? `Last scraped ${formatDistanceToNow(new Date(source.lastScrapedAt), { addSuffix: true })}`
                           : 'Never scraped'}
@@ -409,10 +409,10 @@ export default function AdminOverviewPage() {
 
                     {/* Competition count */}
                     <div className="text-right shrink-0">
-                      <span className="font-mono text-[11px] text-white/40">
+                      <span className="font-mono text-[11px] text-white/60">
                         {source.competitionsFound}
                       </span>
-                      <span className="font-mono text-[9px] text-white/15 ml-1">
+                      <span className="font-mono text-[9px] text-white/30 ml-1">
                         comps
                       </span>
                     </div>
@@ -420,7 +420,7 @@ export default function AdminOverviewPage() {
                 ))}
               </div>
             ) : (
-              <p className="text-white/20 text-sm text-center py-4">No scraper sources configured.</p>
+              <p className="text-white/40 text-sm text-center py-4">No scraper sources configured.</p>
             )}
           </div>
         </section>
@@ -433,53 +433,53 @@ export default function AdminOverviewPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <a
             href="/admin/users"
-            className="flex items-center justify-between bg-[#111111] border border-white/[0.06] rounded-xl px-5 py-4 hover:border-[#EBFA13]/30 hover:bg-[#EBFA13]/[0.03] transition-all group"
+            className="flex items-center justify-between bg-[#111111] border border-white/[0.10] rounded-xl px-5 py-4 hover:border-[#FFFFFF]/30 hover:bg-[#FFFFFF]/[0.03] transition-all group"
           >
             <div className="flex items-center gap-3">
-              <span className="text-white/25 group-hover:text-[#EBFA13]/60 transition-colors">
+              <span className="text-white/45 group-hover:text-[#FFFFFF]/60 transition-colors">
                 <IconUsers />
               </span>
-              <span className="text-[13px] text-white/70 group-hover:text-white transition-colors">
+              <span className="text-[13px] text-white/85 group-hover:text-white transition-colors">
                 Manage Users
               </span>
             </div>
-            <span className="text-white/20 group-hover:text-[#EBFA13] transition-colors">
+            <span className="text-white/40 group-hover:text-[#FFFFFF] transition-colors">
               <IconArrowRight />
             </span>
           </a>
 
           <a
             href="/admin/scraper"
-            className="flex items-center justify-between bg-[#111111] border border-white/[0.06] rounded-xl px-5 py-4 hover:border-[#EBFA13]/30 hover:bg-[#EBFA13]/[0.03] transition-all group"
+            className="flex items-center justify-between bg-[#111111] border border-white/[0.10] rounded-xl px-5 py-4 hover:border-[#FFFFFF]/30 hover:bg-[#FFFFFF]/[0.03] transition-all group"
           >
             <div className="flex items-center gap-3">
-              <span className="text-white/25 group-hover:text-[#EBFA13]/60 transition-colors">
+              <span className="text-white/45 group-hover:text-[#FFFFFF]/60 transition-colors">
                 <IconScraper />
               </span>
-              <span className="text-[13px] text-white/70 group-hover:text-white transition-colors">
+              <span className="text-[13px] text-white/85 group-hover:text-white transition-colors">
                 Run Scrapers
               </span>
             </div>
-            <span className="text-white/20 group-hover:text-[#EBFA13] transition-colors">
+            <span className="text-white/40 group-hover:text-[#FFFFFF] transition-colors">
               <IconArrowRight />
             </span>
           </a>
 
           <a
             href="/admin/analytics"
-            className="flex items-center justify-between bg-[#111111] border border-white/[0.06] rounded-xl px-5 py-4 hover:border-[#EBFA13]/30 hover:bg-[#EBFA13]/[0.03] transition-all group"
+            className="flex items-center justify-between bg-[#111111] border border-white/[0.10] rounded-xl px-5 py-4 hover:border-[#FFFFFF]/30 hover:bg-[#FFFFFF]/[0.03] transition-all group"
           >
             <div className="flex items-center gap-3">
-              <span className="text-white/25 group-hover:text-[#EBFA13]/60 transition-colors">
+              <span className="text-white/45 group-hover:text-[#FFFFFF]/60 transition-colors">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M3 15V10M7 15V7M11 15V5M15 15V3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
                 </svg>
               </span>
-              <span className="text-[13px] text-white/70 group-hover:text-white transition-colors">
+              <span className="text-[13px] text-white/85 group-hover:text-white transition-colors">
                 View Analytics
               </span>
             </div>
-            <span className="text-white/20 group-hover:text-[#EBFA13] transition-colors">
+            <span className="text-white/40 group-hover:text-[#FFFFFF] transition-colors">
               <IconArrowRight />
             </span>
           </a>

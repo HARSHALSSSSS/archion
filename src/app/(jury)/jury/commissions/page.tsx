@@ -20,7 +20,7 @@ export default function JuryCommissionsPage() {
   if (authLoading || loading) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <div className="h-6 w-6 border-2 border-white/10 border-t-[#EBFA13] rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-white/10 border-t-[#FFFFFF] rounded-full animate-spin" />
       </div>
     );
   }
@@ -29,26 +29,26 @@ export default function JuryCommissionsPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-white">Commissions</h1>
-        <p className="text-[13px] text-white/30 mt-1">Post-competition projects and commission oversight</p>
+        <p className="text-[13px] text-white/50 mt-1">Post-competition projects and commission oversight</p>
       </div>
 
       {commissions.length === 0 ? (
-        <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-12 text-center">
-          <p className="text-white/30 text-[14px] mb-2">No commissions yet</p>
-          <p className="text-white/20 text-[12px]">Commissions from evaluated competitions will appear here.</p>
+        <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-12 text-center">
+          <p className="text-white/50 text-[14px] mb-2">No commissions yet</p>
+          <p className="text-white/40 text-[12px]">Commissions from evaluated competitions will appear here.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {commissions.map((c) => (
-            <div key={c.id} className="rounded-xl border border-white/[0.06] bg-[#111111] p-5 flex items-center justify-between">
+            <div key={c.id} className="rounded-xl border border-white/[0.10] bg-[#111111] p-5 flex items-center justify-between">
               <div>
                 <p className="text-[14px] font-medium text-white">{c.competition?.title}</p>
-                {c.totalValue != null && <p className="text-[12px] text-white/30 mt-0.5">{c.currency} {c.totalValue.toLocaleString()}</p>}
+                {c.totalValue != null && <p className="text-[12px] text-white/50 mt-0.5">{c.currency} {c.totalValue.toLocaleString()}</p>}
               </div>
               <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
                 c.status === 'completed' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' :
                 c.status === 'in_progress' ? 'bg-blue-500/10 border-blue-500/20 text-blue-400' :
-                'bg-white/[0.06] border-white/[0.08] text-white/40'
+                'bg-white/[0.06] border-white/[0.12] text-white/60'
               }`}>
                 {c.status.replace(/_/g, ' ')}
               </span>

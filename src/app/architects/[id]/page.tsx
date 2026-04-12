@@ -65,7 +65,7 @@ interface AwardItem {
    ═══════════════════════════════════════════════════ */
 
 const LocationIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-white/40 shrink-0">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-white/60 shrink-0">
     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
     <circle cx="12" cy="10" r="3" />
   </svg>
@@ -92,14 +92,14 @@ const ArrowUpRightIcon = () => (
 );
 
 const GraduationIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-white/30 shrink-0">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-white/50 shrink-0">
     <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
     <path d="M6 12v5c3 3 9 3 12 0v-5" />
   </svg>
 );
 
 const TrophyIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-white/30 shrink-0">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-white/50 shrink-0">
     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
     <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
     <path d="M4 22h16" />
@@ -205,7 +205,7 @@ export default function ArchitectProfilePage() {
         <div className="min-h-screen bg-black flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-[32px] font-semibold text-white mb-3">Architect Not Found</h1>
-            <p className="text-[14px] text-white/40 mb-8">The profile you are looking for does not exist or has been removed.</p>
+            <p className="text-[14px] text-white/60 mb-8">The profile you are looking for does not exist or has been removed.</p>
             <a
               href="/architects"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-6 py-2.5 text-[12px] font-medium text-white hover:bg-white/[0.1] transition-all duration-200"
@@ -253,7 +253,7 @@ export default function ArchitectProfilePage() {
                 </div>
               ) : (
                 <div className="flex h-28 w-28 sm:h-32 sm:w-32 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.04]">
-                  <span className="text-[40px] sm:text-[48px] font-light text-white/30">{initial}</span>
+                  <span className="text-[40px] sm:text-[48px] font-light text-white/50">{initial}</span>
                 </div>
               )}
 
@@ -264,18 +264,18 @@ export default function ArchitectProfilePage() {
                 </h1>
 
                 {profile.firmName && (
-                  <p className="text-[15px] text-white/50 font-light mb-3">{profile.firmName}</p>
+                  <p className="text-[15px] text-white/70 font-light mb-3">{profile.firmName}</p>
                 )}
 
                 {location && (
                   <div className="flex items-center gap-2 mb-5">
                     <LocationIcon />
-                    <span className="text-[13px] text-white/40">{location}</span>
+                    <span className="text-[13px] text-white/60">{location}</span>
                   </div>
                 )}
 
                 {profile.bio && (
-                  <p className="text-[14px] leading-[1.75] text-white/45 font-light max-w-[640px] mb-6">
+                  <p className="text-[14px] leading-[1.75] text-white/65 font-light max-w-[640px] mb-6">
                     {profile.bio}
                   </p>
                 )}
@@ -287,7 +287,7 @@ export default function ArchitectProfilePage() {
                       href={profile.websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[12px] text-white/50 hover:text-white transition-colors duration-200"
+                      className="inline-flex items-center gap-1.5 text-[12px] text-white/70 hover:text-white transition-colors duration-200"
                     >
                       <GlobeIcon />
                       <span>Website</span>
@@ -299,7 +299,7 @@ export default function ArchitectProfilePage() {
                       href={profile.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[12px] text-white/50 hover:text-white transition-colors duration-200"
+                      className="inline-flex items-center gap-1.5 text-[12px] text-white/70 hover:text-white transition-colors duration-200"
                     >
                       <LinkedInIcon />
                       <span>LinkedIn</span>
@@ -315,27 +315,27 @@ export default function ArchitectProfilePage() {
         {/* ═══════════════════════════════════════════
             STATS ROW
             ═══════════════════════════════════════════ */}
-        <section className="border-t border-b border-white/[0.06] py-8 sm:py-10 px-4">
+        <section className="border-t border-b border-white/[0.10] py-8 sm:py-10 px-4">
           <div className="max-w-[960px] mx-auto">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10">
 
               {/* Quality Score */}
               <div>
-                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/25 mb-3">
+                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/45 mb-3">
                   Quality Score
                 </p>
                 <div className="flex items-baseline gap-2 mb-2">
                   <span className="text-[24px] font-semibold text-white tracking-[-0.02em]">
                     {qualityScore}
                   </span>
-                  <span className="text-[11px] text-white/25">/100</span>
+                  <span className="text-[11px] text-white/45">/100</span>
                 </div>
                 <div className="h-1.5 w-full max-w-[160px] rounded-full bg-white/[0.06] overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-700"
                     style={{
                       width: `${qualityScore}%`,
-                      backgroundColor: qualityScore >= 70 ? '#EBFA13' : qualityScore >= 40 ? '#f59e0b' : '#ef4444',
+                      backgroundColor: qualityScore >= 70 ? '#FFFFFF' : qualityScore >= 40 ? '#f59e0b' : '#ef4444',
                       opacity: 0.85,
                     }}
                   />
@@ -344,7 +344,7 @@ export default function ArchitectProfilePage() {
 
               {/* Submissions */}
               <div>
-                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/25 mb-3">
+                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/45 mb-3">
                   Submissions
                 </p>
                 <span className="text-[24px] font-semibold text-white tracking-[-0.02em]">
@@ -354,7 +354,7 @@ export default function ArchitectProfilePage() {
 
               {/* Wins */}
               <div>
-                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/25 mb-3">
+                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/45 mb-3">
                   Wins
                 </p>
                 <span className="text-[24px] font-semibold text-white tracking-[-0.02em]">
@@ -364,14 +364,14 @@ export default function ArchitectProfilePage() {
 
               {/* Win Rate */}
               <div>
-                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/25 mb-3">
+                <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/45 mb-3">
                   Win Rate
                 </p>
                 <div className="flex items-baseline gap-1">
                   <span className="text-[24px] font-semibold text-white tracking-[-0.02em]">
                     {winRate}
                   </span>
-                  <span className="text-[13px] text-white/25">%</span>
+                  <span className="text-[13px] text-white/45">%</span>
                 </div>
               </div>
             </div>
@@ -384,7 +384,7 @@ export default function ArchitectProfilePage() {
         {specializations.length > 0 && (
           <section className="py-10 sm:py-14 px-4">
             <div className="max-w-[960px] mx-auto">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-5">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-5">
                 Specializations
               </p>
               <div className="flex flex-wrap gap-2">
@@ -405,9 +405,9 @@ export default function ArchitectProfilePage() {
             PORTFOLIO
             ═══════════════════════════════════════════ */}
         {portfolio.length > 0 && (
-          <section className="py-10 sm:py-14 px-4 border-t border-white/[0.06]">
+          <section className="py-10 sm:py-14 px-4 border-t border-white/[0.10]">
             <div className="max-w-[960px] mx-auto">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
                 Portfolio
               </p>
               <h2 className="text-[22px] sm:text-[26px] font-semibold text-white tracking-[-0.02em] mb-8">
@@ -420,7 +420,7 @@ export default function ArchitectProfilePage() {
                   return (
                     <div
                       key={project.id}
-                      className="group bg-[#111111] border border-white/[0.06] rounded-xl overflow-hidden hover:border-white/[0.14] transition-all duration-200"
+                      className="group bg-[#111111] border border-white/[0.10] rounded-xl overflow-hidden hover:border-white/[0.14] transition-all duration-200"
                     >
                       {/* Cover image */}
                       <div className="relative aspect-[4/3] bg-white/[0.03] overflow-hidden">
@@ -432,7 +432,7 @@ export default function ArchitectProfilePage() {
                           />
                         ) : (
                           <div className="h-full w-full flex items-center justify-center">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="text-white/10">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="text-white/25">
                               <rect x="3" y="3" width="18" height="18" rx="2" />
                               <circle cx="9" cy="9" r="2" />
                               <path d="M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
@@ -441,7 +441,7 @@ export default function ArchitectProfilePage() {
                         )}
                         {/* Typology badge */}
                         {project.typology && (
-                          <span className="absolute top-3 left-3 rounded-full bg-black/70 backdrop-blur-sm border border-white/[0.1] px-2.5 py-0.5 text-[9px] font-medium text-white/70 uppercase tracking-[0.08em]">
+                          <span className="absolute top-3 left-3 rounded-full bg-black/70 backdrop-blur-sm border border-white/[0.1] px-2.5 py-0.5 text-[9px] font-medium text-white/85 uppercase tracking-[0.08em]">
                             {project.typology}
                           </span>
                         )}
@@ -454,14 +454,14 @@ export default function ArchitectProfilePage() {
                         </h3>
                         <div className="flex items-center gap-3 mb-3">
                           {project.yearCompleted && (
-                            <span className="text-[11px] text-white/30 font-mono">{project.yearCompleted}</span>
+                            <span className="text-[11px] text-white/50 font-mono">{project.yearCompleted}</span>
                           )}
                           {project.location && (
-                            <span className="text-[11px] text-white/25">{project.location}</span>
+                            <span className="text-[11px] text-white/45">{project.location}</span>
                           )}
                         </div>
                         {project.description && (
-                          <p className="text-[11px] leading-[1.6] text-white/30 font-light line-clamp-3">
+                          <p className="text-[11px] leading-[1.6] text-white/50 font-light line-clamp-3">
                             {project.description}
                           </p>
                         )}
@@ -478,11 +478,11 @@ export default function ArchitectProfilePage() {
             EDUCATION
             ═══════════════════════════════════════════ */}
         {education.length > 0 && (
-          <section className="py-10 sm:py-14 px-4 border-t border-white/[0.06]">
+          <section className="py-10 sm:py-14 px-4 border-t border-white/[0.10]">
             <div className="max-w-[960px] mx-auto">
               <div className="flex items-center gap-3 mb-6">
                 <GraduationIcon />
-                <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">
+                <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">
                   Education
                 </p>
               </div>
@@ -490,16 +490,16 @@ export default function ArchitectProfilePage() {
                 {education.map((item, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-4 py-4 border-b border-white/[0.04] last:border-b-0"
+                    className="flex items-start gap-4 py-4 border-b border-white/[0.12] last:border-b-0"
                   >
                     {item.year && (
-                      <span className="font-mono text-[11px] text-white/25 shrink-0 w-12 pt-0.5">
+                      <span className="font-mono text-[11px] text-white/45 shrink-0 w-12 pt-0.5">
                         {item.year}
                       </span>
                     )}
                     <div className="min-w-0">
-                      <p className="text-[14px] text-white/70 font-medium mb-0.5">{item.degree}</p>
-                      <p className="text-[12px] text-white/35 font-light">{item.institution}</p>
+                      <p className="text-[14px] text-white/85 font-medium mb-0.5">{item.degree}</p>
+                      <p className="text-[12px] text-white/55 font-light">{item.institution}</p>
                     </div>
                   </div>
                 ))}
@@ -512,11 +512,11 @@ export default function ArchitectProfilePage() {
             AWARDS
             ═══════════════════════════════════════════ */}
         {awards.length > 0 && (
-          <section className="py-10 sm:py-14 px-4 border-t border-white/[0.06]">
+          <section className="py-10 sm:py-14 px-4 border-t border-white/[0.10]">
             <div className="max-w-[960px] mx-auto">
               <div className="flex items-center gap-3 mb-6">
                 <TrophyIcon />
-                <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">
+                <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">
                   Awards & Recognition
                 </p>
               </div>
@@ -524,18 +524,18 @@ export default function ArchitectProfilePage() {
                 {awards.map((award, i) => (
                   <div
                     key={i}
-                    className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 hover:border-white/[0.1] transition-all duration-200"
+                    className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 hover:border-white/[0.1] transition-all duration-200"
                   >
                     <div className="flex items-start gap-4">
                       {award.year && (
-                        <span className="shrink-0 inline-flex items-center justify-center rounded-md bg-[#EBFA13]/10 border border-[#EBFA13]/20 px-2.5 py-1 font-mono text-[11px] text-[#EBFA13]/70">
+                        <span className="shrink-0 inline-flex items-center justify-center rounded-md bg-[#FFFFFF]/10 border border-[#FFFFFF]/20 px-2.5 py-1 font-mono text-[11px] text-[#FFFFFF]/70">
                           {award.year}
                         </span>
                       )}
                       <div className="min-w-0">
-                        <p className="text-[13px] text-white/70 font-medium mb-0.5">{award.title}</p>
+                        <p className="text-[13px] text-white/85 font-medium mb-0.5">{award.title}</p>
                         {award.organization && (
-                          <p className="text-[11px] text-white/30 font-light">{award.organization}</p>
+                          <p className="text-[11px] text-white/50 font-light">{award.organization}</p>
                         )}
                       </div>
                     </div>
@@ -549,20 +549,20 @@ export default function ArchitectProfilePage() {
         {/* ═══════════════════════════════════════════
             CTA
             ═══════════════════════════════════════════ */}
-        <section className="py-16 sm:py-24 px-4 border-t border-white/[0.06]">
+        <section className="py-16 sm:py-24 px-4 border-t border-white/[0.10]">
           <div className="max-w-[960px] mx-auto text-center">
-            <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-3">
+            <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-3">
               Work Together
             </p>
             <h2 className="text-[22px] sm:text-[28px] font-semibold text-white tracking-[-0.02em] mb-3">
               Interested in {name.split(' ')[0]}&apos;s work?
             </h2>
-            <p className="text-[14px] text-white/35 font-light mb-8 max-w-[480px] mx-auto">
+            <p className="text-[14px] text-white/55 font-light mb-8 max-w-[480px] mx-auto">
               Invite this architect to participate in your next competition or commission.
             </p>
             <a
               href="/auth/signin"
-              className="inline-flex items-center gap-2 rounded-full bg-[#EBFA13] hover:bg-[#d9e812] px-8 py-3 text-[12px] font-semibold text-black uppercase tracking-[0.06em] transition-all duration-200"
+              className="btn-primary"
             >
               Invite to Competition
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

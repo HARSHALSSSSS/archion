@@ -20,7 +20,7 @@ export default function JuryPortfolioPage() {
   if (authLoading || loading) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <div className="h-6 w-6 border-2 border-white/10 border-t-[#EBFA13] rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-white/10 border-t-[#FFFFFF] rounded-full animate-spin" />
       </div>
     );
   }
@@ -29,21 +29,21 @@ export default function JuryPortfolioPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-white">Portfolio</h1>
-        <p className="text-[13px] text-white/30 mt-1">Your professional work and publications</p>
+        <p className="text-[13px] text-white/50 mt-1">Your professional work and publications</p>
       </div>
 
       {projects.length === 0 ? (
-        <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-12 text-center">
-          <p className="text-white/30 text-[14px] mb-2">No portfolio items yet</p>
-          <p className="text-white/20 text-[12px]">Add your professional work to build credibility.</p>
+        <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-12 text-center">
+          <p className="text-white/50 text-[14px] mb-2">No portfolio items yet</p>
+          <p className="text-white/40 text-[12px]">Add your professional work to build credibility.</p>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {projects.map((p) => (
-            <div key={p.id} className="rounded-xl border border-white/[0.06] bg-[#111111] p-5">
+            <div key={p.id} className="rounded-xl border border-white/[0.10] bg-[#111111] p-5">
               <p className="text-[14px] font-medium text-white mb-1">{p.title}</p>
-              {p.description && <p className="text-[12px] text-white/30 line-clamp-2">{p.description}</p>}
-              <div className="flex items-center gap-3 mt-3 text-[11px] text-white/20">
+              {p.description && <p className="text-[12px] text-white/50 line-clamp-2">{p.description}</p>}
+              <div className="flex items-center gap-3 mt-3 text-[11px] text-white/40">
                 {p.location && <span>{p.location}</span>}
                 {p.yearCompleted && <span>{p.yearCompleted}</span>}
               </div>

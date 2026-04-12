@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
           userId: competition.creatorId,
           type: 'scoring_complete',
           title: 'Submission scored',
-          body: `A jury member scored a submission for "${competition.title}".`,
+          body: `A reviewer scored a submission for "${competition.title}".`,
           link: '/client/competitions',
         },
       });

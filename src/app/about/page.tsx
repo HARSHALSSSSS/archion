@@ -330,7 +330,7 @@ export default function AboutPage() {
       ════════════════════════════════════════════════════ */}
       <section className="w-full bg-[#0a0a0a] border-b border-white/[0.07] py-20 lg:py-28 overflow-hidden">
         {/* Section label — padded */}
-        <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-12 px-5 sm:px-10 lg:px-14">
+        <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-12 px-5 sm:px-10 lg:px-14">
           What We Believe In
         </p>
 
@@ -365,11 +365,11 @@ export default function AboutPage() {
 
               {/* Text area */}
               <div className="p-6 flex flex-col gap-[10px]">
-                <span className="font-mono text-[10px] text-white/30 tracking-[0.22em] uppercase">{v.n}</span>
+                <span className="font-mono text-[10px] text-white/50 tracking-[0.22em] uppercase">{v.n}</span>
                 <h3 className="font-sans font-semibold text-white text-[1.05rem] tracking-[-0.02em] leading-[1.2] mt-1">
                   {v.title}
                 </h3>
-                <p className="text-white/50 text-[12px] leading-[1.75] font-light tracking-[0.005em]">{v.body}</p>
+                <p className="text-white/70 text-[12px] leading-[1.75] font-light tracking-[0.005em]">{v.body}</p>
               </div>
 
               {/* Bottom accent line */}
@@ -382,18 +382,18 @@ export default function AboutPage() {
       {/* ════════════════════════════════════════════════════
           TIMELINE
       ════════════════════════════════════════════════════ */}
-      <section className="w-full bg-[#0c0c0c] border-b border-white/[0.06] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
-        <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-14">
+      <section className="w-full bg-[#0c0c0c] border-b border-white/[0.10] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
+        <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-14">
           Our Journey
         </p>
         <div className="flex flex-col">
           {MILESTONES.map((m) => (
             <div
               key={m.year}
-              className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-0 border-t border-white/[0.06] py-6"
+              className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-0 border-t border-white/[0.10] py-6"
             >
               <span className="sm:w-[160px] shrink-0 font-mono text-[13px] font-medium tracking-[0.06em]"
-                style={{ color: '#EBFA13' }}>
+                style={{ color: '#FFFFFF' }}>
                 {m.year}
               </span>
               <p className="text-white text-[14px] leading-[1.75] max-w-[580px] font-light tracking-[0.01em]">
@@ -409,7 +409,7 @@ export default function AboutPage() {
       ════════════════════════════════════════════════════ */}
       <section className="w-full bg-black px-5 sm:px-10 lg:px-14 py-20 lg:py-28 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-12">
         <div className="flex flex-col gap-5">
-          <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase">
+          <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase">
             Join the movement
           </p>
           <h4
@@ -421,14 +421,14 @@ export default function AboutPage() {
         </div>
         <div className="flex flex-col sm:flex-row gap-3 shrink-0">
           <a href="/careers"
-            className="inline-flex items-center gap-3 bg-[#EBFA13] hover:bg-white text-black text-[11px] tracking-[0.18em] uppercase font-sans font-semibold px-8 py-4 rounded-full transition-all duration-300">
+            className="btn-primary">
             View Open Roles
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
               <path d="M1.5 6H10.5M7 2.5L10.5 6L7 9.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
           <a href="/contact"
-            className="inline-flex items-center justify-center gap-3 border border-white/[0.18] hover:border-white/[0.55] text-white/50 hover:text-white text-[11px] tracking-[0.18em] uppercase font-sans px-8 py-4 rounded-full transition-all duration-300">
+            className="btn-secondary">
             Contact Us
           </a>
         </div>

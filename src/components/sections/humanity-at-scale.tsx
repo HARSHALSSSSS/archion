@@ -902,7 +902,7 @@ const HumanityAtScale: React.FC = () => {
     <section 
         ref={sectionRef}
       id="humanity-at-scale" 
-        className="relative w-full bg-[#EBFA13] p-[30px] text-black"
+        className="relative w-full bg-[#FFFFFF] p-[30px] text-black"
       >
         <div className="relative min-h-[calc(100vh-60px)] w-full overflow-hidden border border-black">
 

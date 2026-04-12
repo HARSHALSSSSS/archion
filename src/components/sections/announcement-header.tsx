@@ -2,7 +2,7 @@ import React from 'react';
 
 const AnnouncementHeader = () => {
   return (
-    <div className="w-full bg-[#EBFA13] px-4 py-2.5 sm:px-7 sm:py-3 text-[10px] md:text-xs text-black">
+    <div className="w-full bg-[#FFFFFF] px-4 py-2.5 sm:px-7 sm:py-3 text-[10px] md:text-xs text-black">
       <div className="flex flex-col sm:flex-row justify-center items-center text-center uppercase tracking-[0.1em] font-sans font-semibold">
         <span className="tracking-[0.08em]">ARCHION launches AI-powered competition platform — connecting architects with the world&apos;s most ambitious projects.</span>
         <a

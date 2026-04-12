@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-background: #18181b;
+  --color-background: #0a0a0a;
   --color-foreground: #ffffff;
 
   --color-card: #18181b;
@@ -23,7 +23,7 @@
   --color-muted: #27272a;
   --color-muted-foreground: #a1a1aa;
 
-  --color-accent: #ebfa13;
+  --color-accent: #FFFFFF;
   --color-accent-foreground: #18181b;
 
   --color-destructive: #ef4444;
@@ -31,9 +31,9 @@
 
   --color-border: #27272a;
   --color-input: #27272a;
-  --color-ring: #ebfa13;
+  --color-ring: #FFFFFF;
 
-  --color-chart-1: #ebfa13;
+  --color-chart-1: #FFFFFF;
   --color-chart-2: #0ae77a;
   --color-chart-3: #c6c4c2;
   --color-chart-4: #bababa;
@@ -41,14 +41,14 @@
 
   --color-sidebar: #18181b;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #ebfa13;
+  --sidebar-primary: #FFFFFF;
   --sidebar-primary-foreground: #18181b;
   --sidebar-accent: #27272a;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #27272a;
-  --sidebar-ring: #ebfa13;
+  --sidebar-ring: #FFFFFF;
 
-  --color-accent-lime: #ebfa13;
+  --color-accent-lime: #FFFFFF;
   --color-accent-green: #0ae77a;
   --color-neutral-gray-1: #c6c4c2;
   --color-neutral-gray-2: #bababa;
@@ -106,13 +106,13 @@
     --secondary-foreground: #ffffff;
     --muted: #27272a;
     --muted-foreground: #a1a1aa;
-    --accent: #ebfa13;
+    --accent: #FFFFFF;
     --accent-foreground: #18181b;
     --destructive: #ef4444;
     --destructive-foreground: #fafafa;
     --border: #27272a;
     --input: #27272a;
-    --ring: #ebfa13;
+    --ring: #FFFFFF;
     --radius: 0.75rem;
 
     --theme-bg: #0a0a0a;
@@ -134,7 +134,7 @@
     --theme-badge-bg: rgba(255, 255, 255, 0.06);
     --theme-scrollbar: rgba(255, 255, 255, 0.06);
     --theme-scrollbar-hover: rgba(255, 255, 255, 0.12);
-    --theme-selection-bg: rgba(235, 250, 19, 0.25);
+    --theme-selection-bg: rgba(201, 169, 110, 0.25);
     --theme-selection-text: #ffffff;
     --theme-hero-shadow: 0 0 120px rgba(255,255,255,0.4), 0 0 40px rgba(255,255,255,0.2), 0 2px 12px rgba(0,0,0,0.6);
     --theme-invert: 0;
@@ -197,8 +197,8 @@
     background-color: var(--theme-bg);
     color: var(--theme-text);
     font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.65;
     letter-spacing: -0.011em;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
@@ -213,9 +213,9 @@
     text-wrap: balance;
   }
 
-  h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); }
-  h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); }
-  h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+  h1 { font-size: clamp(2.8rem, 6vw, 5rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+  h3 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); }
 
   .font-serif {
     font-family: var(--font-serif);
@@ -264,12 +264,17 @@
     color: var(--theme-text-muted);
   }
 
+  /* Hero video brightness boost — make videos vivid and clear */
+  section video {
+    filter: brightness(1.1) contrast(1.05) saturate(1.05);
+  }
+
   /* Hero heading — the main statement */
   .hero-heading {
-    font-size: clamp(2.8rem, 5.8vw, 5rem);
+    font-size: clamp(3rem, 6.5vw, 5.5rem);
     line-height: 0.95;
-    font-weight: 300;
-    letter-spacing: -0.04em;
+    font-weight: 350;
+    letter-spacing: -0.03em;
     font-style: italic;
     color: var(--theme-text);
     text-shadow: var(--theme-hero-shadow);
@@ -342,7 +347,7 @@ nextjs-portal {
 
 /* ─── Focus rings — branded accessibility ─── */
 *:focus-visible {
-  outline: 1.5px solid rgba(235, 250, 19, 0.4);
+  outline: 1.5px solid rgba(201, 169, 110, 0.4);
   outline-offset: 2px;
 }
 
@@ -351,8 +356,8 @@ textarea:focus-visible,
 select:focus-visible {
   outline: none;
   box-shadow:
-    0 0 0 1px rgba(235, 250, 19, 0.15),
-    0 0 16px rgba(235, 250, 19, 0.04);
+    0 0 0 1px rgba(201, 169, 110, 0.15),
+    0 0 16px rgba(201, 169, 110, 0.04);
 }
 
 /* ─── Button micro-interactions ─── */
@@ -394,13 +399,13 @@ img[src$=".svg"] {
 }
 
 @keyframes archion-glow-pulse {
-  0%, 100% { box-shadow: 0 0 12px rgba(235, 250, 19, 0.08); }
-  50% { box-shadow: 0 0 24px rgba(235, 250, 19, 0.15); }
+  0%, 100% { box-shadow: 0 0 12px rgba(201, 169, 110, 0.08); }
+  50% { box-shadow: 0 0 24px rgba(201, 169, 110, 0.15); }
 }
 
 @keyframes archion-spinner-glow {
-  0%, 100% { filter: drop-shadow(0 0 4px rgba(235, 250, 19, 0.2)); }
-  50% { filter: drop-shadow(0 0 10px rgba(235, 250, 19, 0.5)); }
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(201, 169, 110, 0.2)); }
+  50% { filter: drop-shadow(0 0 10px rgba(201, 169, 110, 0.5)); }
 }
 
 @keyframes archion-skeleton {
@@ -458,8 +463,8 @@ img[src$=".svg"] {
 }
 
 .card-hover:hover {
-  border-color: rgba(235, 250, 19, 0.08);
-  box-shadow: 0 0 30px rgba(235, 250, 19, 0.03), 0 1px 3px rgba(0, 0, 0, 0.2);
+  border-color: rgba(201, 169, 110, 0.08);
+  box-shadow: 0 0 30px rgba(201, 169, 110, 0.03), 0 1px 3px rgba(0, 0, 0, 0.2);
   transform: translateY(-1px);
 }
 
@@ -470,7 +475,7 @@ img[src$=".svg"] {
 
 /* ─── Gradient text utility ─── */
 .text-gradient-brand {
-  background: linear-gradient(135deg, #ffffff 0%, rgba(235, 250, 19, 0.7) 100%);
+  background: linear-gradient(135deg, #ffffff 0%, rgba(201, 169, 110, 0.7) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -493,9 +498,9 @@ img[src$=".svg"] {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(235, 250, 19, 0.15) 30%,
-    rgba(235, 250, 19, 0.25) 50%,
-    rgba(235, 250, 19, 0.15) 70%,
+    rgba(201, 169, 110, 0.15) 30%,
+    rgba(201, 169, 110, 0.25) 50%,
+    rgba(201, 169, 110, 0.15) 70%,
     transparent
   );
 }
@@ -506,8 +511,8 @@ img[src$=".svg"] {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #EBFA13;
-  box-shadow: 0 0 6px rgba(235, 250, 19, 0.4);
+  background: #FFFFFF;
+  box-shadow: 0 0 6px rgba(201, 169, 110, 0.4);
 }
 
 /* ─── Page content entrance ─── */
@@ -532,234 +537,622 @@ img[src$=".svg"] {
 }
 
 /* ═══════════════════════════════════════════════════
-   LIGHT MODE — Global overrides
-   Converts all hardcoded dark-mode styles to light.
+   LIGHT MODE — @scope approach
+   Rules apply to all of html.light EXCEPT hero sections.
+   Hero sections (#section-0, h-screen heroes, pt-40/pt-36
+   heroes) and everything inside them are completely untouched.
    ═══════════════════════════════════════════════════ */
 
-/* --- Page backgrounds --- */
-.light body,
-.light .bg-\[\#0a0a0a\],
-.light .bg-\[\#09090b\],
-.light .bg-\[\#0A0A0A\] {
-  background-color: var(--theme-bg) !important;
+/* Hero sections that originally relied on parent bg-black
+   need their own dark background since parent is now light */
+html.light #section-0,
+html.light section[class*="h-screen"][class*="overflow-hidden"],
+html.light section[class*="pt-40"],
+html.light section[class*="pt-36"] {
+  background-color: #000 !important;
+  color: #fff !important;
 }
 
-.light .bg-\[\#111111\],
-.light .bg-\[\#111\] {
-  background-color: var(--theme-bg-elevated) !important;
+/* Body base */
+html.light body {
+  background-color: #f8f8f6 !important;
+  color: #1a1a1a !important;
 }
 
-.light .bg-black,
-.light .bg-black\/95,
-.light .bg-black\/90 {
-  background-color: var(--theme-bg) !important;
+/* Everything inside @scope applies ONLY outside hero sections */
+@scope (html.light) to (
+  #section-0,
+  section[class*="h-screen"][class*="overflow-hidden"],
+  section[class*="pt-40"],
+  section[class*="pt-36"],
+  nav
+) {
+
+  /* ─── BACKGROUNDS ─── */
+
+  /* Very dark bgs → warm off-white page base */
+  [class~="bg-black"],
+  [class*="bg-[#000"],
+  [class*="bg-[#07"],
+  [class*="bg-[#08"],
+  [class*="bg-[#09"],
+  [class*="bg-[#0a"],
+  [class*="bg-[#0A"],
+  [class*="bg-[#0c"],
+  [class*="bg-[#0d"],
+  [class*="bg-[#0e"] {
+    background-color: #f7f7f5 !important;
+  }
+
+  /* Slightly elevated dark bgs → pure white */
+  [class*="bg-[#111"],
+  [class*="bg-[#14"],
+  [class*="bg-[#15"],
+  [class*="bg-[#18"],
+  [class*="bg-[#1a"],
+  [class*="bg-[#1c"],
+  [class*="bg-[#1e"] {
+    background-color: #ffffff !important;
+  }
+
+  [class*="bg-background"] {
+    background-color: #f7f7f5 !important;
+  }
+
+  /* Semi-transparent white surfaces → subtle warm tint */
+  [class*="bg-white/[0.0"],
+  [class*="bg-white/[0.1"] {
+    background-color: rgba(0, 0, 0, 0.025) !important;
+  }
+
+  /* ─── TEXT: Solid & Readable ─── */
+
+  [class~="text-white"] {
+    color: #111111 !important;
+  }
+
+  /* High-opacity white → near-black for readability */
+  [class*="text-white/9"] {
+    color: #1a1a1a !important;
+  }
+
+  [class*="text-white/8"] {
+    color: #222222 !important;
+  }
+
+  [class*="text-white/7"] {
+    color: #333333 !important;
+  }
+
+  /* Mid-opacity → solid gray */
+  [class*="text-white/6"] {
+    color: #555555 !important;
+  }
+
+  [class*="text-white/5"] {
+    color: #666666 !important;
+  }
+
+  /* Low-opacity → muted but still visible */
+  [class*="text-white/4"] {
+    color: #777777 !important;
+  }
+
+  [class*="text-white/3"] {
+    color: #888888 !important;
+  }
+
+  [class*="text-white/2"] {
+    color: #999999 !important;
+  }
+
+  [class*="text-white/1"] {
+    color: #aaaaaa !important;
+  }
+
+  [class*="text-foreground"] {
+    color: #111111 !important;
+  }
+
+  /* ─── SUBHEADINGS: Bold & Dark ─── */
+
+  /* Section main headings — darker and crisper */
+  h2[class*="font-serif"] {
+    color: #0a0a0a !important;
+    -webkit-text-stroke: 0.2px #0a0a0a;
+  }
+
+  /* Card & block subheadings — bold + deep black */
+  h3 {
+    color: #111111 !important;
+    font-weight: 600 !important;
+  }
+
+  h4 {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+  }
+
+  /* Eyebrow / mono labels — darker in light mode */
+  [class*="font-mono"][class*="uppercase"][class*="tracking-"] {
+    color: #888888 !important;
+  }
+
+  /* ─── BORDERS: Refined thin dark strokes ─── */
+
+  [class*="border-white"] {
+    border-color: rgba(0, 0, 0, 0.12) !important;
+  }
+
+  /* ─── CARDS: Clean, bordered, lifted ─── */
+
+  /* Standard dark cards → white with thin dark border + shadow */
+  [class*="rounded-2xl"][class*="border"][class*="bg-[#1"],
+  [class*="rounded-2xl"][class*="border"][class*="bg-[#0"] {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.10) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.03) !important;
+  }
+
+  [class*="rounded-2xl"][class*="border"][class*="bg-[#1"]:hover,
+  [class*="rounded-2xl"][class*="border"][class*="bg-[#0"]:hover {
+    border-color: rgba(0, 0, 0, 0.18) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  /* Smaller rounded cards & panels */
+  [class*="rounded-xl"][class*="border"][class*="bg-[#"] {
+    background-color: #fafaf8 !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  [class*="rounded-lg"][class*="border"][class*="bg-[#"] {
+    background-color: #fafaf8 !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* Card icon containers */
+  [class*="rounded"][class*="border"][class*="bg-white/"] {
+    background-color: rgba(0, 0, 0, 0.03) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* Dropdowns & rounded panels */
+  [class*="bg-[#111"][class*="rounded"] {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.10) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* ─── SEPARATOR LINES: Elegant for light theme ─── */
+
+  /* Gradient separator lines (h-px, h-[2px], h-[3px]) → warm gradient */
+  [class*="h-px"][class*="bg-gradient-to-r"],
+  [class*="h-[2px]"][class*="bg-gradient-to-r"],
+  [class*="h-[3px]"][class*="bg-gradient-to-r"] {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.08) 15%,
+      rgba(0, 0, 0, 0.12) 50%,
+      rgba(0, 0, 0, 0.08) 85%,
+      transparent 100%
+    ) !important;
+  }
+
+  /* Simple horizontal line separators */
+  [class*="h-px"][class*="bg-white"] {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* Solid white separator bars → soft charcoal line */
+  [class*="h-[2px]"][class~="bg-white"] {
+    background-color: rgba(0, 0, 0, 0.10) !important;
+  }
+
+  /* Section-level border-top separators */
+  section[class*="border-t"] {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+  }
+
+  /* Stat row inner dividers */
+  [class*="h-px"][class*="bg-white/"] {
+    background-color: rgba(0, 0, 0, 0.06) !important;
+  }
+
+  /* Team section dark divider */
+  [class*="h-px"][class*="bg-black/"] {
+    background-color: rgba(0, 0, 0, 0.10) !important;
+  }
+
+  /* ─── FOOTER ─── */
+
+  footer {
+    background-color: #f0f0ed !important;
+    color: #111111 !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+  }
+
+  footer [class*="bg-[#18"] {
+    background-color: #e8e8e4 !important;
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  }
+
+  /* ─── DASHBOARD: Sidebar & Header ─── */
+
+  aside {
+    background-color: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  header {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+    background-color: #f7f7f5 !important;
+  }
+
+  /* ─── FORMS: Inputs & Controls ─── */
+
+  input, textarea, select {
+    background-color: #f2f2f0 !important;
+    color: #111111 !important;
+    border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: #b8c800 !important;
+    box-shadow: 0 0 0 2px rgba(200, 217, 4, 0.15) !important;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #999999 !important;
+  }
+
+  /* ─── BUTTONS ─── */
+
+  /* Primary lime buttons stay vivid */
+  [class*="bg-[#FFFFFF]"] {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* Ghost/outline buttons → visible border */
+  button[class*="border"][class*="rounded"] {
+    border-color: rgba(0, 0, 0, 0.15) !important;
+  }
+
+  button[class*="border"][class*="rounded"]:hover {
+    border-color: rgba(0, 0, 0, 0.30) !important;
+    background-color: rgba(0, 0, 0, 0.03) !important;
+  }
+
+  /* ─── BADGES & PILLS ─── */
+
+  [class*="rounded-full"][class*="border"][class*="text-"] {
+    border-color: rgba(0, 0, 0, 0.12) !important;
+  }
+
+  [class*="rounded-full"][class*="bg-white/"] {
+    background-color: rgba(0, 0, 0, 0.04) !important;
+  }
+
+  /* ─── GRADIENTS → light ─── */
+
+  [class*="from-black"] {
+    --tw-gradient-from: rgba(247, 247, 245, 0.95) !important;
+  }
+
+  [class*="to-black"] {
+    --tw-gradient-to: rgba(247, 247, 245, 0.95) !important;
+  }
+
+  [class*="via-black"] {
+    --tw-gradient-via: rgba(247, 247, 245, 0.5) !important;
+  }
+
+  /* White gradient stops → subtle dark gradients */
+  [class*="via-white/[0.08]"] {
+    --tw-gradient-via: rgba(0, 0, 0, 0.06) !important;
+  }
+
+  [class*="via-white/50"],
+  [class*="via-white/60"] {
+    --tw-gradient-via: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* ─── ACCENT COLORS: Slightly richer for light bg ─── */
+
+  [class*="text-[#FFFFFF]"] {
+    color: #8a9e00 !important;
+  }
+
+  [class*="text-[#0AE77A]"],
+  [class*="text-[#0ae77a]"] {
+    color: #059956 !important;
+  }
+
+  [class*="text-[#9580FF]"],
+  [class*="text-[#9580ff]"] {
+    color: #7054e6 !important;
+  }
+
+  /* ─── SKELETON SHIMMER ─── */
+
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, rgba(0,0,0,0.03) 25%, rgba(0,0,0,0.06) 50%, rgba(0,0,0,0.03) 75%) !important;
+    background-size: 200% 100% !important;
+  }
+
+  [class*="animate-pulse"] {
+    background-color: rgba(0, 0, 0, 0.04) !important;
+  }
+
+  /* ─── CARD HOVER ─── */
+
+  .card-hover:hover {
+    border-color: rgba(0, 0, 0, 0.16) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  /* ─── GRADIENT TEXT ─── */
+
+  .text-gradient-brand {
+    background: linear-gradient(135deg, #111111 0%, #8a9e00 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  /* ─── DROP SHADOWS ─── */
+
+  [class*="drop-shadow"] {
+    filter: none !important;
+  }
+
+  /* ─── TEXT CLARITY ─── */
+
+  .text-clarity {
+    text-shadow: none !important;
+  }
+
+  /* ─── IMAGES: Subtle shadow on light bg ─── */
+
+  [class*="rounded"][class*="overflow-hidden"] > img {
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  /* ─── SCROLLBAR for light mode ─── */
+
+  ::-webkit-scrollbar-track {
+    background: #f0f0ed !important;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15) !important;
+    border: 2px solid #f0f0ed !important;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25) !important;
+  }
+
+} /* end @scope */
+
+/* Announcement header always unchanged */
+html.light [class*="bg-[#FFFFFF]"][class*="text-black"],
+html.light [class*="bg-[#FFFFFF]"][class*="text-black"] * {
+  background-color: unset;
+  color: unset;
 }
 
-/* --- Text --- */
-.light .text-white {
-  color: var(--theme-text) !important;
+/* ─── Additional light-mode polish (outside scope, safe global) ─── */
+
+/* Section divider accent line between content sections */
+html.light section + section {
+  position: relative;
 }
 
-.light .text-white\/90 { color: var(--theme-text-secondary) !important; }
-.light .text-white\/80 { color: var(--theme-text-secondary) !important; }
-.light .text-white\/70 { color: var(--theme-text-secondary) !important; }
-.light .text-white\/60 { color: var(--theme-text-tertiary) !important; }
-.light .text-white\/50 { color: var(--theme-text-tertiary) !important; }
-.light .text-white\/40 { color: var(--theme-text-muted) !important; }
-.light .text-white\/30 { color: var(--theme-text-muted) !important; }
-.light .text-white\/25 { color: var(--theme-text-muted) !important; }
-.light .text-white\/20 { color: var(--theme-text-muted) !important; }
-
-/* --- Borders --- */
-.light .border-white\/\[0\.04\],
-.light .border-white\/\[0\.06\],
-.light .border-white\/\[0\.08\],
-.light .border-white\/\[0\.1\],
-.light .border-white\/\[0\.10\],
-.light .border-white\/\[0\.12\],
-.light .border-white\/\[0\.15\] {
-  border-color: var(--theme-border) !important;
-}
-
-.light .border-white\/10,
-.light .border-white\/20,
-.light .border-white\/30 {
-  border-color: var(--theme-border-strong) !important;
-}
-
-/* --- Surface backgrounds --- */
-.light .bg-white\/\[0\.02\],
-.light .bg-white\/\[0\.03\],
-.light .bg-white\/\[0\.04\],
-.light .bg-white\/\[0\.05\],
-.light .bg-white\/\[0\.06\] {
-  background-color: var(--theme-bg-surface) !important;
-}
-
-.light .bg-white\/\[0\.08\],
-.light .bg-white\/\[0\.1\],
-.light .bg-white\/\[0\.10\] {
-  background-color: var(--theme-bg-surface-hover) !important;
-}
-
-/* --- Hover states --- */
-.light .hover\:bg-white\/\[0\.04\]:hover,
-.light .hover\:bg-white\/\[0\.06\]:hover,
-.light .hover\:bg-white\/\[0\.08\]:hover,
-.light .hover\:bg-white\/\[0\.1\]:hover {
-  background-color: var(--theme-bg-surface-hover) !important;
-}
-
-.light .hover\:text-white:hover {
-  color: var(--theme-text) !important;
-}
-
-.light .hover\:text-white\/70:hover,
-.light .hover\:text-white\/80:hover,
-.light .hover\:text-white\/60:hover {
-  color: var(--theme-text-secondary) !important;
-}
-
-.light .hover\:border-white\/40:hover,
-.light .hover\:border-white\/30:hover {
-  border-color: var(--theme-border-strong) !important;
-}
-
-/* --- Dashboard sidebar & header --- */
-.light aside[class*="bg-"] {
-  background-color: var(--theme-sidebar-bg) !important;
-  border-right-color: var(--theme-border) !important;
-}
-
-.light header[class*="border-"] {
-  border-bottom-color: var(--theme-border) !important;
-}
-
-/* --- Cards, panels, modals --- */
-.light .bg-\[\#09090b\] {
-  background-color: var(--theme-bg-card) !important;
-}
-
-.light [class*="rounded"][class*="border"][class*="bg-"] {
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-/* --- Inputs & forms --- */
-.light input,
-.light textarea,
-.light select {
-  background-color: var(--theme-input-bg) !important;
-  color: var(--theme-text) !important;
-  border-color: var(--theme-border) !important;
-}
-
-.light input::placeholder,
-.light textarea::placeholder {
-  color: var(--theme-text-muted) !important;
-}
-
-/* --- Badges & pills --- */
-.light .bg-white\/\[0\.06\],
-.light .bg-white\/\[0\.04\] {
-  background-color: var(--theme-badge-bg) !important;
-}
-
-/* --- Footer --- */
-.light footer {
-  background-color: var(--theme-bg-elevated) !important;
-  color: var(--theme-text) !important;
-}
-
-.light footer .text-white\/40,
-.light footer .text-white\/50,
-.light footer .text-white\/60 {
-  color: var(--theme-text-tertiary) !important;
-}
-
-/* --- Accent color stays the same in light mode but slightly darker --- */
-.light .bg-\[\#EBFA13\] {
-  background-color: #c8d904 !important;
-}
-
-.light .text-\[\#EBFA13\] {
-  color: #a8b800 !important;
-}
-
-.light .border-\[\#EBFA13\]\/30,
-.light .border-\[\#EBFA13\]\/20 {
-  border-color: rgba(200, 217, 4, 0.3) !important;
-}
-
-/* --- Navbar in light mode with backdrop --- */
-.light nav.absolute {
-  background-color: var(--theme-navbar-bg) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-/* --- SVG/icons in light mode --- */
-.light nav svg[stroke="white"],
-.light nav path[stroke="white"] {
-  stroke: var(--theme-text) !important;
-}
-
-/* --- Loading/error/404 pages --- */
-.light .bg-\[\#0a0a0a\] {
-  background-color: var(--theme-bg) !important;
-}
-
-/* --- Skeleton shimmer for light mode --- */
-.light .skeleton-shimmer {
+html.light section + section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.03) 25%,
-    rgba(0, 0, 0, 0.06) 50%,
-    rgba(0, 0, 0, 0.03) 75%
+    transparent,
+    rgba(0, 0, 0, 0.06) 20%,
+    rgba(0, 0, 0, 0.10) 50%,
+    rgba(0, 0, 0, 0.06) 80%,
+    transparent
   );
-  background-size: 200% 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* --- Card hover for light mode --- */
-.light .card-hover:hover {
-  border-color: rgba(200, 217, 4, 0.15);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08);
+/* Smooth transition */
+html.light *, html.light *::before, html.light *::after {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+/* ═══════════════════════════════════════════════════
+   BUILDNER-INSPIRED BUTTON & LINK STYLES
+   Solid filled, slightly rounded (6px), clean hover
+═══════════════════════════════════════════════════ */
+
+/* Primary CTA — solid filled, dark on light / light on dark */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  background: #FFFFFF;
+  color: #000;
+  border: none;
+}
+.btn-primary:hover {
+  background: #d9e812;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(201, 169, 110, 0.15);
 }
 
-/* --- Gradient text for light mode --- */
-.light .text-gradient-brand {
-  background: linear-gradient(135deg, #1a1a1a 0%, #a8b800 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Secondary CTA — outline style */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.btn-secondary:hover {
+  border-color: rgba(255,255,255,0.4);
+  color: #fff;
+  background: rgba(255,255,255,0.04);
 }
 
-/* --- Drop shadows for light mode --- */
-.light .drop-shadow-\[0_0_8px_rgba\(255\,255\,255\,0\.5\)\] {
-  filter: none !important;
+/* Small button variant */
+.btn-sm {
+  padding: 7px 16px;
+  font-size: 12px;
+  border-radius: 5px;
 }
 
-/* --- Box shadows in light mode --- */
-.light [style*="boxShadow: '1px 0 20px rgba(0,0,0,0.3)'"] {
-  box-shadow: 1px 0 12px rgba(0,0,0,0.06) !important;
+/* Text link with hover underline — Buildner style */
+.link-underline {
+  position: relative;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.link-underline:hover {
+  color: #fff;
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
 }
 
-.light [style*="boxShadow: '0 1px 12px rgba(0,0,0,0.15)'"] {
-  box-shadow: 0 1px 6px rgba(0,0,0,0.06) !important;
+/* "Find out more" / "Learn more" card link — Buildner style */
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+.card-link:hover {
+  color: #FFFFFF;
+  gap: 10px;
+}
+.card-link svg {
+  transition: transform 0.25s ease;
+}
+.card-link:hover svg {
+  transform: translateX(3px);
 }
 
-/* --- Notification dot glow in light mode --- */
-.light .bg-\[\#EBFA13\][class*="rounded-full"][class*="h-2"] {
-  box-shadow: 0 0 4px rgba(200, 217, 4, 0.6) !important;
+/* Competition card hover effect — Buildner style lift */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  border-color: rgba(255,255,255,0.12);
 }
 
-/* --- Text clarity in light mode --- */
-.light .text-clarity {
-  text-shadow: none;
+/* ═══════════════════════════════════════════════════
+   FOOTER STAYS DARK IN LIGHT MODE
+═══════════════════════════════════════════════════ */
+html.light footer,
+html.light footer * {
+  background-color: unset;
+  color: unset;
+  border-color: unset;
 }
 
-/* --- Ensure smooth transition on theme switch --- */
-.light *, .dark * {
-  transition-property: background-color, border-color, color;
-  transition-duration: 0.2s;
-  transition-timing-function: ease;
+/* ═══════════════════════════════════════════════════
+   NAVBAR STAYS DARK/TRANSPARENT IN LIGHT MODE
+   (it floats over hero sections)
+═══════════════════════════════════════════════════ */
+html.light nav[class*="absolute"],
+html.light nav[class*="absolute"] * {
+  color: unset !important;
+  background-color: unset !important;
+  border-color: unset !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   GLOBAL FONT SIZE BUMP — Dashboard content text
+═══════════════════════════════════════════════════ */
+.text-\[12px\] { font-size: 13px !important; }
+.text-\[13px\] { font-size: 14px !important; }
+.text-\[14px\] { font-size: 15px !important; }
+
+/* ═══════════════════════════════════════════════════
+   LIGHT MODE — Input fields
+═══════════════════════════════════════════════════ */
+html.light input[class*="bg-[#14"],
+html.light textarea[class*="bg-[#14"],
+html.light select[class*="bg-[#14"] {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  color: #111111 !important;
+}
+
+html.light input[class*="bg-[#14"]::placeholder,
+html.light textarea[class*="bg-[#14"]::placeholder {
+  color: #999999 !important;
+}
+
+html.light input[class*="bg-[#14"]:focus,
+html.light textarea[class*="bg-[#14"]:focus {
+  border-color: rgba(201, 169, 110, 0.5) !important;
+  box-shadow: 0 0 0 2px rgba(201, 169, 110, 0.1) !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   LIGHT MODE — Accent lime stays lime on light bg
+═══════════════════════════════════════════════════ */
+html.light .btn-primary {
+  background: #FFFFFF !important;
+  color: #000 !important;
+}
+
+html.light .btn-secondary {
+  border-color: rgba(0, 0, 0, 0.2) !important;
+  color: #333 !important;
+}
+
+html.light .btn-secondary:hover {
+  border-color: rgba(0, 0, 0, 0.4) !important;
+  color: #111 !important;
+  background: rgba(0, 0, 0, 0.03) !important;
 }

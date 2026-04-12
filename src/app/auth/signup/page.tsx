@@ -9,8 +9,8 @@ const ROLES = [
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg> },
   { id: 'client', label: 'Client', desc: 'Launch competitions and commission architects', color: '#a78bfa',
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> },
-  { id: 'jury', label: 'Jury', desc: 'Score submissions and calibrate evaluations', color: '#f59e0b',
-    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> },
+  { id: 'developer', label: 'Developer', desc: 'Browse architects and hire top talent', color: '#f59e0b',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> },
 ];
 
 export default function SignUpPage() {
@@ -32,7 +32,7 @@ export default function SignUpPage() {
       if (user) {
         if (user.role === 'admin') router.push('/admin');
         else if (user.role === 'client') router.push('/client');
-        else if (user.role === 'jury') router.push('/jury');
+        else if (user.role === 'developer') router.push('/developer');
         else router.push('/dashboard');
       } else { setError('Sign up failed. Please try again.'); }
     } catch { setError('Something went wrong.'); }
@@ -90,10 +90,10 @@ export default function SignUpPage() {
             </svg>
             <span className="text-white text-[12px] font-semibold uppercase tracking-[0.2em]">ARCHION</span>
           </div>
-          <h2 className="font-serif text-white/80 text-[28px] leading-[1.15] tracking-[-0.02em] mb-3" style={{ fontStyle: 'italic' }}>
+          <h2 className="font-serif text-white/90 text-[28px] leading-[1.15] tracking-[-0.02em] mb-3" style={{ fontStyle: 'italic' }}>
             Join the Future of<br />Architecture Competitions
           </h2>
-          <p className="text-white/30 text-[13px] font-light max-w-[360px] leading-[1.7]">
+          <p className="text-white/50 text-[13px] font-light max-w-[360px] leading-[1.7]">
             From conceptual ideas prizes to fully commissioned realization projects. One platform for the entire competition lifecycle.
           </p>
         </div>
@@ -109,7 +109,7 @@ export default function SignUpPage() {
           <h1 className="font-serif text-white text-[32px] leading-[1.1] tracking-[-0.02em] mb-2" style={{ fontStyle: 'italic' }}>
             Create your account
           </h1>
-          <p className="text-white/35 text-[14px] font-light mb-8">
+          <p className="text-white/55 text-[14px] font-light mb-8">
             Choose your role to get started
           </p>
 
@@ -121,36 +121,36 @@ export default function SignUpPage() {
                 onClick={() => setRole(r.id)}
                 className={`flex flex-col items-center gap-2 rounded-xl border p-4 transition-all ${
                   role === r.id
-                    ? 'border-[#EBFA13]/40 bg-[#EBFA13]/[0.04]'
-                    : 'border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12]'
+                    ? 'border-[#FFFFFF]/40 bg-[#FFFFFF]/[0.04]'
+                    : 'border-white/[0.10] bg-white/[0.02] hover:border-white/[0.12]'
                 }`}
               >
-                <span className={role === r.id ? 'text-[#EBFA13]' : 'text-white/40'}>{r.icon}</span>
-                <span className={`text-[12px] font-semibold ${role === r.id ? 'text-white' : 'text-white/50'}`}>{r.label}</span>
-                <span className="text-[9px] text-white/25 text-center leading-tight">{r.desc}</span>
+                <span className={role === r.id ? 'text-[#FFFFFF]' : 'text-white/60'}>{r.icon}</span>
+                <span className={`text-[12px] font-semibold ${role === r.id ? 'text-white' : 'text-white/70'}`}>{r.label}</span>
+                <span className="text-[9px] text-white/45 text-center leading-tight">{r.desc}</span>
               </button>
             ))}
           </div>
 
           <form onSubmit={handleSignUp} className="space-y-4">
             <div>
-              <label className="block text-[11px] text-white/40 font-medium mb-1.5 tracking-wide">Full name</label>
+              <label className="block text-[11px] text-white/60 font-medium mb-1.5 tracking-wide">Full name</label>
               <input
                 type="text"
                 value={name}
                 onChange={e => setName(e.target.value)}
                 placeholder="Your name"
-                className="w-full bg-[#141414] border border-white/[0.08] rounded-xl px-4 py-3 text-[14px] text-white placeholder:text-white/20 focus:outline-none focus:border-[#EBFA13]/40 focus:ring-1 focus:ring-[#EBFA13]/10 transition-all"
+                className="w-full bg-[#141414] border border-white/[0.12] rounded-xl px-4 py-3 text-[14px] text-white placeholder:text-white/40 focus:outline-none focus:border-[#FFFFFF]/40 focus:ring-1 focus:ring-[#FFFFFF]/10 transition-all"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-white/40 font-medium mb-1.5 tracking-wide">Email address</label>
+              <label className="block text-[11px] text-white/60 font-medium mb-1.5 tracking-wide">Email address</label>
               <input
                 type="email"
                 value={email}
                 onChange={e => { setEmail(e.target.value); setError(''); }}
                 placeholder="you@practice.com"
-                className="w-full bg-[#141414] border border-white/[0.08] rounded-xl px-4 py-3 text-[14px] text-white placeholder:text-white/20 focus:outline-none focus:border-[#EBFA13]/40 focus:ring-1 focus:ring-[#EBFA13]/10 transition-all"
+                className="w-full bg-[#141414] border border-white/[0.12] rounded-xl px-4 py-3 text-[14px] text-white placeholder:text-white/40 focus:outline-none focus:border-[#FFFFFF]/40 focus:ring-1 focus:ring-[#FFFFFF]/10 transition-all"
               />
             </div>
 
@@ -163,16 +163,16 @@ export default function SignUpPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#EBFA13] hover:bg-[#d9e812] text-black text-[13px] font-semibold tracking-[0.02em] py-3 transition-all disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#FFFFFF] hover:bg-[#E5E5E5] text-black text-[13px] font-semibold tracking-[0.02em] py-3 transition-all disabled:opacity-50"
             >
               {loading ? <span className="h-4 w-4 border-2 border-black/20 border-t-black rounded-full animate-spin" /> : 'Create Account'}
             </button>
           </form>
 
           <div className="mt-8 text-center">
-            <p className="text-[13px] text-white/30">
+            <p className="text-[13px] text-white/50">
               Already have an account?{' '}
-              <a href="/auth/signin" className="text-white/60 hover:text-white transition-colors">Sign in</a>
+              <a href="/auth/signin" className="text-white/80 hover:text-white transition-colors">Sign in</a>
             </p>
           </div>
         </div>

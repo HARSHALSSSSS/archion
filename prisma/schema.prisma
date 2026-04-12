@@ -16,7 +16,7 @@ model User {
   email             String   @unique
   name              String
   avatarUrl         String?
-  role              String   @default("architect") // architect, client, jury, admin
+  role              String   @default("architect") // architect, client, developer, admin
   status            String   @default("active") // active, suspended, pending
   subscriptionTier  String   @default("free") // free, pro, enterprise
   onboardingDone    Boolean  @default(false)

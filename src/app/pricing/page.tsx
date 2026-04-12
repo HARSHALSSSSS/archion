@@ -68,7 +68,7 @@ const CLIENT_FEATURES = [
     description: 'Generate competition briefs from project parameters. Our AI structures scope, criteria, and deliverables based on typology, budget, and jurisdiction.',
   },
   {
-    label: 'Jury Management',
+    label: 'Developer Tools',
     description: 'Invite jurors, manage conflicts of interest, coordinate anonymous evaluation rounds, and generate structured scoring reports.',
   },
   {
@@ -81,7 +81,7 @@ const CLIENT_FEATURES = [
   },
   {
     label: 'Compliance Engine',
-    description: 'Automated submission compliance checking against your brief requirements. Reject non-conforming entries before they reach the jury.',
+    description: 'Automated submission compliance checking against your brief requirements. Reject non-conforming entries before they reach the review panel.',
   },
   {
     label: 'Dedicated Support',
@@ -122,7 +122,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What is included in the $15K-$75K client competition fee?',
-    a: 'The fee scales based on competition scope, expected submissions, and service level. It covers platform access, AI Brief Builder, jury management tools, architect matching, submission infrastructure, compliance engine, and a dedicated account manager. Payment escrow and commission pipeline tools are included.',
+    a: 'The fee scales based on competition scope, expected submissions, and service level. It covers platform access, AI Brief Builder, developer hiring tools, architect matching, submission infrastructure, compliance engine, and a dedicated account manager. Payment escrow and commission pipeline tools are included.',
   },
   {
     q: 'Do architects pay to enter competitions?',
@@ -137,7 +137,7 @@ const FAQ_ITEMS = [
 /* ─── Reusable check / cross SVGs ────────────────────────── */
 const CheckIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-    <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#EBFA13" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -157,12 +157,12 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border-b border-white/[0.06]">
+    <div className="border-b border-white/[0.10]">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-6 text-left group cursor-pointer"
       >
-        <span className="text-white text-[14px] sm:text-[15px] font-light tracking-[0.005em] pr-8 group-hover:text-white/80 transition-colors duration-200">
+        <span className="text-white text-[14px] sm:text-[15px] font-light tracking-[0.005em] pr-8 group-hover:text-white/90 transition-colors duration-200">
           {q}
         </span>
         <span
@@ -179,7 +179,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
         className="overflow-hidden transition-all duration-300"
         style={{ maxHeight: open ? '300px' : '0px', opacity: open ? 1 : 0 }}
       >
-        <p className="text-white/40 text-[13px] leading-[1.8] font-light pb-6 pr-12">
+        <p className="text-white/60 text-[13px] leading-[1.8] font-light pb-6 pr-12">
           {a}
         </p>
       </div>
@@ -201,12 +201,12 @@ export default function PricingPage() {
         <div
           className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px]"
           style={{
-            background: 'radial-gradient(ellipse at center, rgba(235,250,19,0.04) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.04) 0%, transparent 70%)',
           }}
         />
 
         <div className="relative z-10 max-w-[900px]">
-          <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-8">
+          <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-8">
             Pricing
           </p>
           <h1
@@ -216,7 +216,7 @@ export default function PricingPage() {
             Invest in Your Practice,<br className="hidden sm:block" />
             Not in Entry Fees.
           </h1>
-          <p className="text-white/45 text-[15px] sm:text-[16px] leading-[1.8] max-w-[560px] font-light tracking-[0.005em]">
+          <p className="text-white/65 text-[15px] sm:text-[16px] leading-[1.8] max-w-[560px] font-light tracking-[0.005em]">
             Architects never pay to enter competitions on Archion. Choose a plan that
             matches your ambition — from free exploration to full platform access.
           </p>
@@ -232,7 +232,7 @@ export default function PricingPage() {
       <section className="w-full bg-[#0a0a0a] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-5">
+            <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-5">
               For Architects
             </p>
             <h2
@@ -242,7 +242,7 @@ export default function PricingPage() {
               Plans Built for Every Stage of Your Career
             </h2>
           </div>
-          <p className="text-white/30 text-[12px] font-mono tracking-[0.05em] uppercase shrink-0">
+          <p className="text-white/50 text-[12px] font-mono tracking-[0.05em] uppercase shrink-0">
             No entry fees. Ever.
           </p>
         </div>
@@ -254,23 +254,23 @@ export default function PricingPage() {
               key={plan.name}
               className={`relative flex flex-col rounded-2xl border overflow-hidden transition-all duration-300 ${
                 plan.highlighted
-                  ? 'border-[#EBFA13]/30 bg-[#141414]'
-                  : 'border-white/[0.08] bg-[#141414]'
+                  ? 'border-[#FFFFFF]/30 bg-[#141414]'
+                  : 'border-white/[0.12] bg-[#141414]'
               }`}
             >
               {/* Highlighted badge */}
               {plan.highlighted && (
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#EBFA13]" />
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#FFFFFF]" />
               )}
 
               <div className="p-7 sm:p-8 flex flex-col flex-1">
                 {/* Plan label */}
                 <div className="flex items-center justify-between mb-6">
-                  <span className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase">
+                  <span className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase">
                     {plan.name}
                   </span>
                   {plan.highlighted && (
-                    <span className="text-[10px] tracking-[0.14em] uppercase font-medium text-black bg-[#EBFA13] px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] tracking-[0.14em] uppercase font-medium text-black bg-[#FFFFFF] px-2.5 py-1 rounded-full">
                       Most Popular
                     </span>
                   )}
@@ -285,14 +285,14 @@ export default function PricingPage() {
                     {plan.price}
                   </span>
                   {plan.period && (
-                    <span className="text-white/30 text-[14px] font-light">
+                    <span className="text-white/50 text-[14px] font-light">
                       {plan.period}
                     </span>
                   )}
                 </div>
 
                 {/* Description */}
-                <p className="text-white/40 text-[13px] leading-[1.7] font-light mb-8 min-h-[44px]">
+                <p className="text-white/60 text-[13px] leading-[1.7] font-light mb-8 min-h-[44px]">
                   {plan.description}
                 </p>
 
@@ -318,8 +318,8 @@ export default function PricingPage() {
                   href={plan.ctaHref}
                   className={`inline-flex items-center justify-center gap-3 text-[11px] tracking-[0.18em] uppercase font-semibold px-6 py-3.5 rounded-full transition-all duration-300 text-center w-full ${
                     plan.highlighted
-                      ? 'bg-[#EBFA13] hover:bg-white text-black'
-                      : 'border border-white/[0.15] hover:border-white/[0.45] text-white/50 hover:text-white'
+                      ? 'bg-[#FFFFFF] hover:bg-white text-black'
+                      : 'border border-white/[0.15] hover:border-white/[0.45] text-white/70 hover:text-white'
                   }`}
                 >
                   {plan.cta}
@@ -334,11 +334,11 @@ export default function PricingPage() {
       {/* ════════════════════════════════════════════════════
           FOR CLIENTS  —  competition hosting
       ════════════════════════════════════════════════════ */}
-      <section className="w-full bg-black border-t border-white/[0.06] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
+      <section className="w-full bg-black border-t border-white/[0.10] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
         <div className="flex flex-col lg:flex-row lg:items-start gap-14 lg:gap-0">
           {/* Left column */}
           <div className="lg:w-[42%] flex flex-col gap-6">
-            <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase">
+            <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase">
               For Clients
             </p>
             <h2
@@ -348,7 +348,7 @@ export default function PricingPage() {
               Run World-Class<br />
               Architecture Competitions
             </h2>
-            <p className="text-white/45 text-[14px] leading-[1.8] max-w-[400px] font-light tracking-[0.005em]">
+            <p className="text-white/65 text-[14px] leading-[1.8] max-w-[400px] font-light tracking-[0.005em]">
               For developers, institutions, governments, and cultural organizations
               commissioning landmark projects through competitive design processes.
             </p>
@@ -358,26 +358,26 @@ export default function PricingPage() {
               <div className="flex items-baseline gap-2">
                 <span
                   className="font-sans font-semibold tracking-[-0.04em] leading-none"
-                  style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', color: '#EBFA13' }}
+                  style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', color: '#FFFFFF' }}
                 >
                   $15K
                 </span>
-                <span className="text-white/25 text-[18px] font-light mx-1">&mdash;</span>
+                <span className="text-white/45 text-[18px] font-light mx-1">&mdash;</span>
                 <span
                   className="font-sans font-semibold tracking-[-0.04em] leading-none"
-                  style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', color: '#EBFA13' }}
+                  style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', color: '#FFFFFF' }}
                 >
                   $75K
                 </span>
               </div>
-              <span className="text-white/30 text-[12px] font-mono tracking-[0.08em] uppercase">
+              <span className="text-white/50 text-[12px] font-mono tracking-[0.08em] uppercase">
                 Per competition, scaled to scope
               </span>
             </div>
 
             <a
               href="/contact?inquiry=client"
-              className="inline-flex items-center gap-3 bg-[#EBFA13] hover:bg-white text-black text-[11px] tracking-[0.18em] uppercase font-sans font-semibold px-8 py-4 rounded-full transition-all duration-300 w-fit mt-4"
+              className="inline-flex items-center gap-3 bg-[#FFFFFF] hover:bg-white text-black text-[11px] tracking-[0.18em] uppercase font-sans font-semibold px-8 py-4 rounded-full transition-all duration-300 w-fit mt-4"
             >
               Request a Proposal
               <ArrowRight />
@@ -389,15 +389,15 @@ export default function PricingPage() {
             {CLIENT_FEATURES.map((f, i) => (
               <div
                 key={f.label}
-                className="relative flex flex-col gap-3 p-6 rounded-xl border border-white/[0.06] bg-[#0c0c0c] hover:border-white/[0.12] transition-colors duration-300"
+                className="relative flex flex-col gap-3 p-6 rounded-xl border border-white/[0.10] bg-[#0c0c0c] hover:border-white/[0.12] transition-colors duration-300"
               >
-                <span className="font-mono text-[10px] tracking-[0.22em] text-white/20 uppercase">
+                <span className="font-mono text-[10px] tracking-[0.22em] text-white/40 uppercase">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="text-white text-[14px] font-medium tracking-[-0.01em]">
                   {f.label}
                 </h3>
-                <p className="text-white/35 text-[12px] leading-[1.75] font-light">
+                <p className="text-white/55 text-[12px] leading-[1.75] font-light">
                   {f.description}
                 </p>
               </div>
@@ -409,8 +409,8 @@ export default function PricingPage() {
       {/* ════════════════════════════════════════════════════
           FEATURE COMPARISON GRID
       ════════════════════════════════════════════════════ */}
-      <section className="w-full bg-[#0a0a0a] border-t border-white/[0.06] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
-        <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-5">
+      <section className="w-full bg-[#0a0a0a] border-t border-white/[0.10] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
+        <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-5">
           Compare Plans
         </p>
         <h2
@@ -425,24 +425,24 @@ export default function PricingPage() {
           <table className="w-full min-w-[600px]">
             {/* Header */}
             <thead>
-              <tr className="border-b border-white/[0.08]">
+              <tr className="border-b border-white/[0.12]">
                 <th className="text-left pb-5 pr-4 w-[40%]">
-                  <span className="font-mono text-[10px] tracking-[0.22em] text-white/20 uppercase font-medium">
+                  <span className="font-mono text-[10px] tracking-[0.22em] text-white/40 uppercase font-medium">
                     Feature
                   </span>
                 </th>
                 <th className="text-center pb-5 px-2 w-[20%]">
-                  <span className="font-mono text-[10px] tracking-[0.22em] text-white/20 uppercase font-medium">
+                  <span className="font-mono text-[10px] tracking-[0.22em] text-white/40 uppercase font-medium">
                     Free
                   </span>
                 </th>
                 <th className="text-center pb-5 px-2 w-[20%]">
-                  <span className="font-mono text-[10px] tracking-[0.22em] uppercase font-medium" style={{ color: '#EBFA13' }}>
+                  <span className="font-mono text-[10px] tracking-[0.22em] uppercase font-medium" style={{ color: '#FFFFFF' }}>
                     Pro
                   </span>
                 </th>
                 <th className="text-center pb-5 pl-2 w-[20%]">
-                  <span className="font-mono text-[10px] tracking-[0.22em] text-white/20 uppercase font-medium">
+                  <span className="font-mono text-[10px] tracking-[0.22em] text-white/40 uppercase font-medium">
                     Enterprise
                   </span>
                 </th>
@@ -450,7 +450,7 @@ export default function PricingPage() {
             </thead>
             <tbody>
               {COMPARISON_FEATURES.map((row) => (
-                <tr key={row.feature} className="border-b border-white/[0.04] hover:bg-white/[0.015] transition-colors duration-150">
+                <tr key={row.feature} className="border-b border-white/[0.12] hover:bg-white/[0.015] transition-colors duration-150">
                   <td className="py-4 pr-4">
                     <span className="text-white/55 text-[13px] font-light">
                       {row.feature}
@@ -465,7 +465,7 @@ export default function PricingPage() {
                         ) : val === false ? (
                           <span className="inline-flex justify-center"><DashIcon /></span>
                         ) : (
-                          <span className={`text-[13px] font-mono tracking-[0.02em] ${tier === 'pro' ? 'text-white/70' : 'text-white/40'}`}>
+                          <span className={`text-[13px] font-mono tracking-[0.02em] ${tier === 'pro' ? 'text-white/85' : 'text-white/60'}`}>
                             {val}
                           </span>
                         )}
@@ -482,11 +482,11 @@ export default function PricingPage() {
       {/* ════════════════════════════════════════════════════
           FAQ
       ════════════════════════════════════════════════════ */}
-      <section className="w-full bg-[#0c0c0c] border-t border-white/[0.06] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
+      <section className="w-full bg-[#0c0c0c] border-t border-white/[0.10] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
         <div className="flex flex-col lg:flex-row lg:gap-20">
           {/* Left — sticky heading */}
           <div className="lg:w-[36%] mb-10 lg:mb-0 lg:sticky lg:top-28 lg:self-start">
-            <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-5">
+            <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-5">
               Questions
             </p>
             <h2
@@ -509,10 +509,10 @@ export default function PricingPage() {
       {/* ════════════════════════════════════════════════════
           BOTTOM CTA
       ════════════════════════════════════════════════════ */}
-      <section className="w-full bg-black border-t border-white/[0.06] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
+      <section className="w-full bg-black border-t border-white/[0.10] px-5 sm:px-10 lg:px-14 py-20 lg:py-28">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-12">
           <div className="flex flex-col gap-5">
-            <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase">
+            <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase">
               Start Competing Today
             </p>
             <h4
@@ -525,14 +525,14 @@ export default function PricingPage() {
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <a
               href="/auth/signup"
-              className="inline-flex items-center gap-3 bg-[#EBFA13] hover:bg-white text-black text-[11px] tracking-[0.18em] uppercase font-sans font-semibold px-8 py-4 rounded-full transition-all duration-300"
+              className="inline-flex items-center gap-3 bg-[#FFFFFF] hover:bg-white text-black text-[11px] tracking-[0.18em] uppercase font-sans font-semibold px-8 py-4 rounded-full transition-all duration-300"
             >
               Create Free Account
               <ArrowRight />
             </a>
             <a
               href="/contact"
-              className="inline-flex items-center justify-center gap-3 border border-white/[0.18] hover:border-white/[0.55] text-white/50 hover:text-white text-[11px] tracking-[0.18em] uppercase font-sans px-8 py-4 rounded-full transition-all duration-300"
+              className="inline-flex items-center justify-center gap-3 border border-white/[0.18] hover:border-white/[0.55] text-white/70 hover:text-white text-[11px] tracking-[0.18em] uppercase font-sans px-8 py-4 rounded-full transition-all duration-300"
             >
               Talk to Sales
             </a>

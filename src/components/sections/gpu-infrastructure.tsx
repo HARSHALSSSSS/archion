@@ -15,7 +15,7 @@ const HOSTING_CARDS = [
   {
     title: 'For Clients',
     description:
-      'Launch competitions in days, not months. AI-assisted brief generation, automated submission management, and intelligent jury calibration tools. Manage the full pipeline from competition to commission — contract templates, milestone tracking, and payment escrow built in. Run a world-class design competition at a fraction of the traditional cost.',
+      'Launch competitions in days, not months. AI-assisted brief generation, automated submission management, and intelligent evaluation tools. Manage the full pipeline from competition to commission — contract templates, milestone tracking, and payment escrow built in. Run a world-class design competition at a fraction of the traditional cost.',
     image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=700&fit=crop&q=85',
   },
 ];
@@ -73,7 +73,7 @@ const STATS = [
 ═══════════════════════════════════════════════════ */
 const GpuInfrastructure = () => {
   return (
-    <section className="relative w-full bg-[#080808] border-t border-white/[0.06]">
+    <section className="relative w-full bg-[#080808] border-t border-white/[0.10]">
 
       {/* ══════════════════════════════════════════
           PART 1: Two hosting cards — image LEFT, text RIGHT
@@ -107,7 +107,7 @@ const GpuInfrastructure = () => {
                 <h3 className="text-[22px] sm:text-[28px] text-white font-serif tracking-[-0.03em] leading-[1.1]" style={{ fontStyle: 'italic', fontWeight: 300 }}>
                   {card.title}
                 </h3>
-                <p className="text-[12px] sm:text-[13px] leading-[1.75] text-white/35 font-light">
+                <p className="text-[12px] sm:text-[13px] leading-[1.75] text-white/55 font-light">
                   {card.description}
                 </p>
               </div>
@@ -141,7 +141,7 @@ const GpuInfrastructure = () => {
 
             {/* Bottom text overlay */}
             <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-9">
-              <p className="font-mono text-[9px] tracking-[0.3em] text-white/40 uppercase mb-3">Infrastructure</p>
+              <p className="font-mono text-[9px] tracking-[0.3em] text-white/60 uppercase mb-3">Infrastructure</p>
               <h3
                 className="font-serif text-white leading-[1.08] tracking-[-0.03em] mb-6"
                 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 300, fontStyle: 'italic' }}
@@ -150,7 +150,7 @@ const GpuInfrastructure = () => {
               </h3>
               <a
                 href="#"
-                className="inline-flex items-center gap-2 bg-white text-black text-[11px] tracking-[0.1em] uppercase font-semibold px-5 py-2.5 rounded-full transition-all duration-300 hover:bg-[#EBFA13]"
+                className="inline-flex items-center gap-2 bg-white text-black text-[11px] tracking-[0.1em] uppercase font-semibold px-5 py-2.5 rounded-full transition-all duration-300 hover:bg-[#FFFFFF]"
               >
                 Explore Platform
               </a>
@@ -169,10 +169,10 @@ const GpuInfrastructure = () => {
                   <span className="text-[18px] sm:text-[20px] font-medium text-[#9580FF] tracking-[-0.01em] leading-[1.2]">
                     {stat.value}
                   </span>
-                  <span className="text-[12px] text-white/30 font-light">{stat.sub}</span>
+                  <span className="text-[12px] text-white/50 font-light">{stat.sub}</span>
                   <div className="mt-3 h-px w-full bg-white/[0.05]" />
                 </div>
-                <div className="shrink-0 ml-4 h-14 w-14 rounded-lg bg-[#111] border border-white/[0.06] flex items-center justify-center text-white/40">
+                <div className="shrink-0 ml-4 h-14 w-14 rounded-lg bg-[#111] border border-white/[0.10] flex items-center justify-center text-white/60">
                   {stat.icon}
                 </div>
               </div>

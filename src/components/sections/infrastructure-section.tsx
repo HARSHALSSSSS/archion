@@ -52,7 +52,7 @@ const InfrastructureSection = () => {
     <section className="relative w-full bg-[#0c0c0c] px-4 sm:px-8 lg:px-12 py-24 sm:py-32">
       {/* Heading */}
       <div className="mx-auto max-w-[800px] text-center mb-16 sm:mb-20">
-        <p className="font-mono text-[9px] tracking-[0.3em] text-white/20 uppercase mb-5">Platform Capabilities</p>
+        <p className="font-mono text-[9px] tracking-[0.3em] text-white/40 uppercase mb-5">Platform Capabilities</p>
         <h2
           className="font-serif text-white leading-[1.08] tracking-[-0.035em]"
           style={{ fontSize: 'clamp(1.9rem, 4vw, 3.2rem)', fontStyle: 'italic', fontWeight: 300 }}
@@ -66,10 +66,10 @@ const InfrastructureSection = () => {
         {FEATURES.map((feature) => (
           <div
             key={feature.title}
-            className="group relative flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#141414] px-5 py-6 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#1a1a1a]"
+            className="group relative flex flex-col gap-3 rounded-2xl border border-white/[0.12] bg-[#141414] px-5 py-6 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#1a1a1a]"
           >
             {/* Icon */}
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.04] text-white/60">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.04] text-white/80">
               {feature.icon}
             </div>
 
@@ -96,7 +96,7 @@ const InfrastructureSection = () => {
             </div>
 
             {/* Description */}
-            <p className="text-[13px] leading-[1.55] text-white/40 font-light">
+            <p className="text-[13px] leading-[1.55] text-white/60 font-light">
               {feature.description}
             </p>
           </div>

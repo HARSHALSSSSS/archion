@@ -21,7 +21,7 @@ const TICKER_ROWS = [
       { text: '2,400+ SUBMISSIONS THIS WEEK', hi: false },
       { text: 'COMMISSION PIPELINE', hi: true },
       { text: 'SMART BRIEF GENERATED', hi: false },
-      { text: 'JURY CALIBRATION ON', hi: false },
+      { text: 'HIRING PIPELINE ON', hi: false },
       { text: 'REALIZATION TRACKED', hi: false },
     ],
   },
@@ -69,7 +69,7 @@ const PRODUCTS = [
     ],
     layer: 'DISCOVERY LAYER',
     bg: '#18181B',
-    borderAccent: '#EBFA13',
+    borderAccent: '#FFFFFF',
   },
   {
     id: '02',
@@ -83,7 +83,7 @@ const PRODUCTS = [
     ],
     layer: 'MATCHING LAYER',
     bg: '#131316',
-    borderAccent: '#EBFA13',
+    borderAccent: '#FFFFFF',
   },
   {
     id: '03',
@@ -97,7 +97,7 @@ const PRODUCTS = [
     ],
     layer: 'REALIZATION LAYER',
     bg: '#0E0E11',
-    borderAccent: '#EBFA13',
+    borderAccent: '#FFFFFF',
   },
 ];
 
@@ -160,7 +160,7 @@ const ArsenalSection: React.FC = () => {
         {/* ── Section header ── */}
         <div className="flex shrink-0 items-end justify-between border-b border-white/10 px-6 pb-5 pt-12 sm:px-12">
           <div>
-            <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.28em] text-white/20">
+            <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.28em] text-white/40">
               Platform Suite
             </p>
             <h2 className="font-serif text-[22px] font-light leading-none tracking-[-0.03em] text-white sm:text-[30px]" style={{ fontStyle: 'italic' }}>
@@ -168,7 +168,7 @@ const ArsenalSection: React.FC = () => {
             </h2>
           </div>
           <div className="hidden items-center gap-2.5 sm:flex">
-            <span className="text-[9px] font-medium uppercase tracking-[0.12em] text-white/30">
+            <span className="text-[9px] font-medium uppercase tracking-[0.12em] text-white/50">
               Scroll to explore
             </span>
             <svg
@@ -176,7 +176,7 @@ const ArsenalSection: React.FC = () => {
               height="11"
               viewBox="0 0 12 12"
               fill="none"
-              className="text-white/30"
+              className="text-white/50"
             >
               <path
                 d="M1.5 6H10.5M7 2.5L10.5 6L7 9.5"
@@ -194,7 +194,7 @@ const ArsenalSection: React.FC = () => {
           {TICKER_ROWS.map((row, ri) => (
             <div
               key={ri}
-              className="vx-ticker-row overflow-hidden border-b border-white/[0.04] last:border-b-0"
+              className="vx-ticker-row overflow-hidden border-b border-white/[0.12] last:border-b-0"
               style={{ height: 36 }}
             >
               <div
@@ -208,12 +208,12 @@ const ArsenalSection: React.FC = () => {
                   <span key={i} className="inline-flex items-center">
                     <span
                       className={`text-[8.5px] font-semibold uppercase tracking-[0.13em] ${
-                        item.hi ? 'text-[#EBFA13]' : 'text-white/20'
+                        item.hi ? 'text-[#FFFFFF]' : 'text-white/40'
                       }`}
                     >
                       {item.text}
                     </span>
-                    <span className="mx-5 text-white/10 sm:mx-7">·</span>
+                    <span className="mx-5 text-white/25 sm:mx-7">·</span>
                   </span>
                 ))}
               </div>
@@ -239,8 +239,8 @@ const ArsenalSection: React.FC = () => {
                   <div>
                     {/* Layer badge */}
                     <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#EBFA13]" />
-                      <span className="text-[8.5px] font-semibold uppercase tracking-[0.14em] text-white/30">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
+                      <span className="text-[8.5px] font-semibold uppercase tracking-[0.14em] text-white/50">
                         {product.layer}
                       </span>
                     </div>
@@ -261,7 +261,7 @@ const ArsenalSection: React.FC = () => {
                         <div className="mb-0.5 font-sans text-[22px] font-light leading-none tracking-tight text-white sm:text-[26px]">
                           {s.value}
                         </div>
-                        <div className="text-[9px] font-medium uppercase tracking-[0.1em] text-white/30">
+                        <div className="text-[9px] font-medium uppercase tracking-[0.1em] text-white/50">
                           {s.label}
                         </div>
                       </div>
@@ -283,12 +283,12 @@ const ArsenalSection: React.FC = () => {
                     </h3>
 
                     {/* Tagline */}
-                    <p className="mt-3 mb-8 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#EBFA13]">
+                    <p className="mt-3 mb-8 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFFFFF]">
                       {product.tagline}
                     </p>
 
                     {/* Description */}
-                    <p className="max-w-[480px] text-[13px] leading-[1.75] text-white/50 sm:text-[14px]">
+                    <p className="max-w-[480px] text-[13px] leading-[1.75] text-white/70 sm:text-[14px]">
                       {product.description}
                     </p>
                   </div>
@@ -299,7 +299,7 @@ const ArsenalSection: React.FC = () => {
                       href={`/${product.name.toLowerCase()}`}
                       className="group inline-flex items-center gap-3 border-b border-white/20 pb-1 transition-all duration-300 hover:border-white/60"
                     >
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/60 transition-colors duration-300 group-hover:text-white">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/80 transition-colors duration-300 group-hover:text-white">
                         Explore {product.name}
                       </span>
                       <svg
@@ -307,7 +307,7 @@ const ArsenalSection: React.FC = () => {
                         height="11"
                         viewBox="0 0 12 12"
                         fill="none"
-                        className="text-white/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-white"
+                        className="text-white/60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-white"
                       >
                         <path
                           d="M1.5 6H10.5M7 2.5L10.5 6L7 9.5"
@@ -322,7 +322,7 @@ const ArsenalSection: React.FC = () => {
                 </div>
 
                 {/* Accent top bar */}
-                <div className="absolute left-0 top-0 h-[2px] w-12 bg-[#EBFA13]" />
+                <div className="absolute left-0 top-0 h-[2px] w-12 bg-[#FFFFFF]" />
               </article>
             ))}
           </div>

@@ -41,7 +41,7 @@ const MODEL_GRID = [
 ];
 
 const ModelGridCard = () => (
-  <div className="relative rounded-2xl bg-[#141414] border border-white/[0.08] p-5 sm:p-6 overflow-hidden">
+  <div className="relative rounded-2xl bg-[#141414] border border-white/[0.12] p-5 sm:p-6 overflow-hidden">
     <CornerDots />
     <div className="flex flex-col gap-3">
       {MODEL_GRID.map((row, ri) => (
@@ -57,7 +57,7 @@ const ModelGridCard = () => (
                 </span>
                 <span className="text-[12px] font-medium text-white">{model.type}</span>
               </div>
-              <span className="text-[9px] text-white/30 font-mono truncate">{model.name}</span>
+              <span className="text-[9px] text-white/50 font-mono truncate">{model.name}</span>
             </div>
           ))}
         </div>
@@ -76,10 +76,10 @@ const PRICING_DATA = [
 ];
 
 const PricingCard = () => (
-  <div className="relative rounded-2xl bg-[#141414] border border-white/[0.08] p-5 sm:p-6 overflow-hidden">
+  <div className="relative rounded-2xl bg-[#141414] border border-white/[0.12] p-5 sm:p-6 overflow-hidden">
     <CornerDots />
-    <div className="mb-5 rounded-lg bg-[#1c1c1e] border border-white/[0.06] px-4 py-3">
-      <span className="text-[14px] text-white/80 font-light">Realization Competition Cost:</span>
+    <div className="mb-5 rounded-lg bg-[#1c1c1e] border border-white/[0.10] px-4 py-3">
+      <span className="text-[14px] text-white/90 font-light">Realization Competition Cost:</span>
     </div>
     <div className="flex flex-col gap-5">
       {PRICING_DATA.map((item) => (
@@ -89,12 +89,12 @@ const PricingCard = () => (
             <div className="h-full rounded-sm" style={{ width: `${item.barOutput}%`, backgroundColor: item.colorOut }} />
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-[12px] text-white/70 font-medium w-[80px]">{item.name}</span>
-            <span className="flex items-center gap-1.5 text-[10px] text-white/40 font-mono">
+            <span className="text-[12px] text-white/85 font-medium w-[80px]">{item.name}</span>
+            <span className="flex items-center gap-1.5 text-[10px] text-white/60 font-mono">
               <span className="h-[6px] w-[6px] rounded-full" style={{ backgroundColor: item.colorIn }} />
               {item.input}
             </span>
-            <span className="flex items-center gap-1.5 text-[10px] text-white/40 font-mono">
+            <span className="flex items-center gap-1.5 text-[10px] text-white/60 font-mono">
               <span className="h-[6px] w-[6px] rounded-full" style={{ backgroundColor: item.colorOut }} />
               {item.output}
             </span>
@@ -109,7 +109,7 @@ const PricingCard = () => (
    CARD 3: Testimonial card
 ═══════════════════════════════════════════════════ */
 const TestimonialCard = () => (
-  <div className="relative rounded-2xl bg-[#141414] border border-white/[0.08] p-5 sm:p-6 overflow-hidden">
+  <div className="relative rounded-2xl bg-[#141414] border border-white/[0.12] p-5 sm:p-6 overflow-hidden">
     <CornerDots />
     <div className="space-y-4">
       {/* Quote card */}
@@ -118,7 +118,7 @@ const TestimonialCard = () => (
           <div className="h-7 w-7 rounded-full bg-gradient-to-br from-amber-400 to-stone-600" />
           <div>
             <span className="text-[11px] text-white font-medium">Sir David Adjaye, </span>
-            <span className="text-[10px] text-white/40">OBE | Adjaye Associates</span>
+            <span className="text-[10px] text-white/60">OBE | Adjaye Associates</span>
           </div>
         </div>
         <p className="text-[13px] leading-[1.6] text-[#22c55e]/90 font-light">
@@ -132,18 +132,18 @@ const TestimonialCard = () => (
               <svg width="8" height="8" viewBox="0 0 12 12" fill="none"><path d="M1.5 6H10.5M7 2.5L10.5 6L7 9.5" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
             </span>
           </div>
-          <span className="text-[10px] text-white/25 font-mono">Apr 2026</span>
+          <span className="text-[10px] text-white/45 font-mono">Apr 2026</span>
         </div>
       </div>
 
       {/* Competition info */}
       <div className="space-y-1.5">
-        <p className="text-[10px] text-white/30 font-mono">Realization Competitions</p>
-        <p className="text-[11px] text-white/60 font-medium">Competition-to-commission pipeline</p>
-        <p className="text-[10px] text-white/25 font-mono">AI-powered matching. Smart evaluation for <span className="text-white/50">60% faster</span></p>
+        <p className="text-[10px] text-white/50 font-mono">Realization Competitions</p>
+        <p className="text-[11px] text-white/80 font-medium">Competition-to-commission pipeline</p>
+        <p className="text-[10px] text-white/45 font-mono">AI-powered matching. Smart evaluation for <span className="text-white/70">60% faster</span></p>
         <div className="flex items-center gap-2 mt-2">
           {['AI', 'Global', 'Realization'].map((tag) => (
-            <span key={tag} className="rounded border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 text-[9px] font-mono text-white/40">{tag}</span>
+            <span key={tag} className="rounded border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 text-[9px] font-mono text-white/60">{tag}</span>
           ))}
         </div>
       </div>
@@ -195,7 +195,7 @@ const FeaturesShowcase = () => {
                 {/* Number with dot */}
                 <div className="flex items-center gap-2 shrink-0 pt-1">
                   <span className="h-[6px] w-[6px] rounded-full bg-[#7c5cfc]" />
-                  <span className="text-[13px] text-white/40 font-mono">{feature.number}</span>
+                  <span className="text-[13px] text-white/60 font-mono">{feature.number}</span>
                 </div>
 
                 {/* Title + description */}
@@ -206,7 +206,7 @@ const FeaturesShowcase = () => {
                   >
                     {feature.title}
                   </h3>
-                  <p className="text-[13.5px] leading-[1.7] text-white/40 font-light max-w-[380px]">
+                  <p className="text-[13.5px] leading-[1.7] text-white/60 font-light max-w-[380px]">
                     {feature.description}
                   </p>
                 </div>

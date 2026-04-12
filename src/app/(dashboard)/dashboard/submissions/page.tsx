@@ -36,16 +36,16 @@ const TABS = [
 function statusBadge(status: string) {
   switch (status) {
     case 'draft':
-      return 'bg-white/10 text-white/40';
+      return 'bg-white/10 text-white/60';
     case 'submitted':
     case 'under_review':
       return 'bg-blue-500/20 text-blue-400';
     case 'scored':
-      return 'bg-[#EBFA13]/20 text-[#EBFA13]';
+      return 'bg-[#FFFFFF]/20 text-[#FFFFFF]';
     case 'winner':
       return 'bg-amber-400/20 text-amber-300';
     default:
-      return 'bg-white/10 text-white/40';
+      return 'bg-white/10 text-white/60';
   }
 }
 
@@ -102,7 +102,7 @@ const XIcon = () => (
 );
 
 const EmptyIcon = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="text-white/15">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="text-white/30">
     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
     <polyline points="14 2 14 8 20 8" />
     <line x1="16" y1="13" x2="8" y2="13" />
@@ -113,7 +113,7 @@ const EmptyIcon = () => (
 
 /* ─── Skeleton ─── */
 const RowSkeleton = () => (
-  <div className="flex items-center gap-4 px-4 py-3.5 border-b border-white/[0.04] animate-pulse">
+  <div className="flex items-center gap-4 px-4 py-3.5 border-b border-white/[0.12] animate-pulse">
     <div className="w-10 h-10 rounded-lg bg-white/[0.04] shrink-0" />
     <div className="flex-1 space-y-1.5">
       <div className="h-3.5 bg-white/[0.06] rounded w-1/3" />
@@ -129,14 +129,14 @@ const RowSkeleton = () => (
    SUBMISSION ROW
 ═══════════════════════════════════════════════════ */
 const SubmissionRow = ({ sub, onWithdraw }: { sub: Submission; onWithdraw?: (id: string) => void }) => (
-  <div className="group flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 py-3.5 border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors duration-150">
+  <div className="group flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 py-3.5 border-b border-white/[0.12] hover:bg-white/[0.02] transition-colors duration-150">
     {/* Competition thumbnail */}
     <div className="w-10 h-10 rounded-lg overflow-hidden bg-[#0a0a0a] shrink-0">
       {sub.competition.thumbnailUrl ? (
         <img src={sub.competition.thumbnailUrl} alt="" className="w-full h-full object-cover" />
       ) : (
         <div className="w-full h-full flex items-center justify-center">
-          <span className="font-mono text-[6px] text-white/15 uppercase">N/A</span>
+          <span className="font-mono text-[6px] text-white/30 uppercase">N/A</span>
         </div>
       )}
     </div>
@@ -145,11 +145,11 @@ const SubmissionRow = ({ sub, onWithdraw }: { sub: Submission; onWithdraw?: (id:
     <div className="flex-1 min-w-0">
       <a
         href={`/competitions/${sub.competition.slug}`}
-        className="text-[13px] font-medium text-white/80 hover:text-white truncate block transition-colors"
+        className="text-[13px] font-medium text-white/90 hover:text-white truncate block transition-colors"
       >
         {sub.competition.title}
       </a>
-      <p className="text-[11px] text-white/30 font-light truncate">
+      <p className="text-[11px] text-white/50 font-light truncate">
         {sub.title || 'Untitled submission'}
       </p>
     </div>
@@ -162,15 +162,15 @@ const SubmissionRow = ({ sub, onWithdraw }: { sub: Submission; onWithdraw?: (id:
     {/* Score */}
     <div className="shrink-0 w-14 text-right">
       {sub.finalScore !== null ? (
-        <span className="text-[13px] font-mono font-medium text-[#EBFA13]">{sub.finalScore}</span>
+        <span className="text-[13px] font-mono font-medium text-[#FFFFFF]">{sub.finalScore}</span>
       ) : (
-        <span className="text-[11px] text-white/15 font-mono">--</span>
+        <span className="text-[11px] text-white/30 font-mono">--</span>
       )}
     </div>
 
     {/* Date */}
     <div className="shrink-0 w-24 text-right hidden sm:block">
-      <span className="text-[11px] text-white/30 font-light">
+      <span className="text-[11px] text-white/50 font-light">
         {formatDate(sub.submittedAt || sub.createdAt)}
       </span>
     </div>
@@ -179,7 +179,7 @@ const SubmissionRow = ({ sub, onWithdraw }: { sub: Submission; onWithdraw?: (id:
     <div className="flex items-center gap-1.5 shrink-0">
       <a
         href={`/competitions/${sub.competition.slug}`}
-        className="flex items-center justify-center w-7 h-7 rounded-md bg-white/[0.04] hover:bg-white/[0.1] text-white/40 hover:text-white/80 transition-all"
+        className="flex items-center justify-center w-7 h-7 rounded-md bg-white/[0.04] hover:bg-white/[0.1] text-white/60 hover:text-white/90 transition-all"
         title="View"
       >
         <EyeIcon />
@@ -187,7 +187,7 @@ const SubmissionRow = ({ sub, onWithdraw }: { sub: Submission; onWithdraw?: (id:
       {sub.status === 'draft' && (
         <a
           href={`/dashboard/competitions/${sub.competition.slug}/submit`}
-          className="flex items-center justify-center w-7 h-7 rounded-md bg-white/[0.04] hover:bg-white/[0.1] text-white/40 hover:text-white/80 transition-all"
+          className="flex items-center justify-center w-7 h-7 rounded-md bg-white/[0.04] hover:bg-white/[0.1] text-white/60 hover:text-white/90 transition-all"
           title="Edit Draft"
         >
           <EditIcon />
@@ -196,7 +196,7 @@ const SubmissionRow = ({ sub, onWithdraw }: { sub: Submission; onWithdraw?: (id:
       {sub.status === 'submitted' && onWithdraw && (
         <button
           onClick={() => onWithdraw(sub.id)}
-          className="flex items-center justify-center w-7 h-7 rounded-md bg-white/[0.04] hover:bg-red-500/20 text-white/40 hover:text-red-400 transition-all"
+          className="flex items-center justify-center w-7 h-7 rounded-md bg-white/[0.04] hover:bg-red-500/20 text-white/60 hover:text-red-400 transition-all"
           title="Withdraw"
         >
           <XIcon />
@@ -256,33 +256,33 @@ export default function DashboardSubmissionsPage() {
 
         {/* Header */}
         <div className="mb-8">
-          <p className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase mb-2">
+          <p className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase mb-2">
             Submission Tracker
           </p>
           <h1 className="text-[22px] sm:text-[26px] font-semibold text-white tracking-[-0.02em] mb-1">
             Submissions
           </h1>
-          <p className="text-[13px] text-white/35 font-light">
+          <p className="text-[13px] text-white/55 font-light">
             Track all your competition entries
           </p>
         </div>
 
         {/* Filter tabs */}
-        <div className="flex items-center gap-1 mb-6 border-b border-white/[0.06] overflow-x-auto">
+        <div className="flex items-center gap-1 mb-6 border-b border-white/[0.10] overflow-x-auto">
           {TABS.map(t => (
             <button
               key={t.value}
               onClick={() => setActiveTab(t.value)}
               className={`shrink-0 flex items-center gap-1.5 px-4 py-2.5 text-[11px] font-medium tracking-[0.02em] transition-all duration-200 border-b-2 -mb-px ${
                 activeTab === t.value
-                  ? 'border-[#EBFA13] text-white'
-                  : 'border-transparent text-white/35 hover:text-white/60'
+                  ? 'border-[#FFFFFF] text-white'
+                  : 'border-transparent text-white/55 hover:text-white/80'
               }`}
             >
               {t.label}
               {counts[t.value] > 0 && (
                 <span className={`inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full px-1 text-[9px] font-mono ${
-                  activeTab === t.value ? 'bg-[#EBFA13]/20 text-[#EBFA13]' : 'bg-white/[0.06] text-white/25'
+                  activeTab === t.value ? 'bg-[#FFFFFF]/20 text-[#FFFFFF]' : 'bg-white/[0.06] text-white/45'
                 }`}>
                   {counts[t.value]}
                 </span>
@@ -296,23 +296,23 @@ export default function DashboardSubmissionsPage() {
           <div className="hidden sm:flex items-center gap-4 px-4 py-2 mb-1">
             <div className="w-10 shrink-0" />
             <div className="flex-1">
-              <span className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase">Competition / Submission</span>
+              <span className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase">Competition / Submission</span>
             </div>
             <div className="shrink-0 w-20 text-center">
-              <span className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase">Status</span>
+              <span className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase">Status</span>
             </div>
             <div className="shrink-0 w-14 text-right">
-              <span className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase">Score</span>
+              <span className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase">Score</span>
             </div>
             <div className="shrink-0 w-24 text-right">
-              <span className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase">Date</span>
+              <span className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase">Date</span>
             </div>
             <div className="shrink-0 w-[76px]" />
           </div>
         )}
 
         {/* List container */}
-        <div className="rounded-xl border border-white/[0.06] bg-[#111111] overflow-hidden">
+        <div className="rounded-xl border border-white/[0.10] bg-[#111111] overflow-hidden">
           {/* Loading skeletons */}
           {loading && (
             <>
@@ -330,13 +330,13 @@ export default function DashboardSubmissionsPage() {
           {/* Empty state */}
           {!loading && filtered.length === 0 && (
             <div className="flex flex-col items-center justify-center py-20 text-center">
-              <div className="h-14 w-14 rounded-full border border-white/[0.06] flex items-center justify-center mb-5">
+              <div className="h-14 w-14 rounded-full border border-white/[0.10] flex items-center justify-center mb-5">
                 <EmptyIcon />
               </div>
-              <p className="text-white/50 text-[14px] font-medium mb-1">
+              <p className="text-white/70 text-[14px] font-medium mb-1">
                 {activeTab === 'all' ? 'No submissions yet' : `No ${activeTab} submissions`}
               </p>
-              <p className="text-white/25 text-[12px] font-light mb-5">
+              <p className="text-white/45 text-[12px] font-light mb-5">
                 {activeTab === 'all'
                   ? 'Start by entering a competition from the Competitions page'
                   : 'Try selecting a different filter tab'}
@@ -344,7 +344,7 @@ export default function DashboardSubmissionsPage() {
               {activeTab === 'all' && (
                 <a
                   href="/dashboard/competitions"
-                  className="inline-flex items-center gap-2 bg-[#EBFA13] hover:bg-[#d4e211] text-black text-[11px] font-semibold tracking-[0.06em] px-5 py-2.5 rounded-lg transition-all duration-200"
+                  className="inline-flex items-center gap-2 bg-[#FFFFFF] hover:bg-[#d4e211] text-black text-[11px] font-semibold tracking-[0.06em] px-5 py-2.5 rounded-lg transition-all duration-200"
                 >
                   Browse Competitions
                   <svg width="10" height="10" viewBox="0 0 12 12" fill="none">

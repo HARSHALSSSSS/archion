@@ -23,10 +23,10 @@ const OcpiSection = () => {
   }, []);
 
   return (
-    <section className="relative w-full bg-[#0a0a0a] border-t border-white/[0.06]">
+    <section className="relative w-full bg-[#0a0a0a] border-t border-white/[0.10]">
       {/* Top heading */}
       <div className="px-5 sm:px-10 lg:px-14 pt-20 sm:pt-28 pb-10 sm:pb-14">
-        <p className="font-mono text-[9px] tracking-[0.3em] text-white/20 uppercase mb-4">Competition Intelligence</p>
+        <p className="font-mono text-[9px] tracking-[0.3em] text-white/40 uppercase mb-4">Competition Intelligence</p>
         <h2
           className="font-serif text-white leading-[1.05] tracking-[-0.04em] max-w-[520px]"
           style={{ fontSize: 'clamp(1.9rem, 3.8vw, 3.2rem)', fontWeight: 300, fontStyle: 'italic' }}
@@ -38,7 +38,7 @@ const OcpiSection = () => {
 
       {/* Content panel — single joined unit */}
       <div className="px-5 sm:px-10 lg:px-14 pb-20 sm:pb-28">
-        <div className="flex flex-col lg:flex-row rounded-2xl overflow-hidden border border-white/[0.06] bg-[#111111]">
+        <div className="flex flex-col lg:flex-row rounded-2xl overflow-hidden border border-white/[0.10] bg-[#111111]">
 
           {/* ── Left — Video placeholder ── */}
           <div className="relative w-full lg:w-[60%]" style={{ minHeight: 420 }}>
@@ -59,7 +59,7 @@ const OcpiSection = () => {
             {/* Fallback placeholder */}
             {!videoReady && (
               <div className="absolute inset-0 flex items-center justify-center bg-[#0e0e0e]">
-                <div className="flex flex-col items-center gap-3 text-white/15">
+                <div className="flex flex-col items-center gap-3 text-white/30">
                   <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round">
                     <polygon points="5 3 19 12 5 21 5 3" />
                   </svg>
@@ -77,14 +77,14 @@ const OcpiSection = () => {
 
             {/* Y-axis price labels */}
             <div className="absolute left-4 top-5 bottom-5 flex flex-col justify-between pointer-events-none z-10">
-              <span className="font-mono text-[10px] text-white/20 tracking-wide">2.4K</span>
-              <span className="font-mono text-[10px] text-white/20 tracking-wide">1.8K</span>
-              <span className="font-mono text-[10px] text-white/20 tracking-wide">1.2K</span>
+              <span className="font-mono text-[10px] text-white/40 tracking-wide">2.4K</span>
+              <span className="font-mono text-[10px] text-white/40 tracking-wide">1.8K</span>
+              <span className="font-mono text-[10px] text-white/40 tracking-wide">1.2K</span>
             </div>
           </div>
 
           {/* ── Right — Index card ── */}
-          <div className="w-full lg:w-[40%] border-t lg:border-t-0 lg:border-l border-white/[0.06] px-8 sm:px-10 py-10 sm:py-12 flex flex-col justify-center">
+          <div className="w-full lg:w-[40%] border-t lg:border-t-0 lg:border-l border-white/[0.10] px-8 sm:px-10 py-10 sm:py-12 flex flex-col justify-center">
 
             {/* Thick white rule */}
             <div className="w-full h-[2px] bg-white mb-8" />
@@ -93,7 +93,7 @@ const OcpiSection = () => {
             <div className="flex items-center gap-2.5 mb-6">
               <span className="h-[5px] w-[5px] rounded-full bg-white/50" />
               <span
-                className="font-mono uppercase tracking-[0.22em] text-white/40"
+                className="font-mono uppercase tracking-[0.22em] text-white/60"
                 style={{ fontSize: '9px', fontWeight: 500 }}
               >
                 Live Index
@@ -130,7 +130,7 @@ const OcpiSection = () => {
 
             {/* Description */}
             <p
-              className="text-white/40 font-light max-w-[340px]"
+              className="text-white/60 font-light max-w-[340px]"
               style={{ fontSize: '13.5px', lineHeight: 1.7, letterSpacing: '0.005em' }}
             >
               The ACI tracks live competition activity across the global architecture landscape — open calls, submission volumes, prize pools, and commission rates. The definitive benchmark for architects, clients, and institutions worldwide.

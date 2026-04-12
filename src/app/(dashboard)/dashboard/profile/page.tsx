@@ -46,8 +46,8 @@ const SaveIcon = () => (
 
 const CheckCircleIcon = () => (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-    <circle cx="7" cy="7" r="6" stroke="#EBFA13" strokeWidth="1.2" />
-    <path d="M4.5 7l1.8 1.8L9.5 5.5" stroke="#EBFA13" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="7" cy="7" r="6" stroke="#FFFFFF" strokeWidth="1.2" />
+    <path d="M4.5 7l1.8 1.8L9.5 5.5" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -207,11 +207,11 @@ export default function ProfilePage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <svg className="h-5 w-5 animate-spin text-white/30" viewBox="0 0 24 24" fill="none">
+          <svg className="h-5 w-5 animate-spin text-white/50" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2.5" className="opacity-20" />
             <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
-          <span className="text-[12px] text-white/25">Loading profile...</span>
+          <span className="text-[12px] text-white/45">Loading profile...</span>
         </div>
       </div>
     );
@@ -220,7 +220,7 @@ export default function ProfilePage() {
   if (!user) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-[13px] text-white/40">Please sign in to view your profile.</p>
+        <p className="text-[13px] text-white/60">Please sign in to view your profile.</p>
       </div>
     );
   }
@@ -230,7 +230,7 @@ export default function ProfilePage() {
       {/* Header */}
       <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+          <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
             Account
           </p>
           <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
@@ -240,7 +240,7 @@ export default function ProfilePage() {
         {user?.id && (
           <a
             href={`/architects/${user.id}`}
-            className="inline-flex items-center gap-2 text-[12px] font-medium text-white/40 transition-colors hover:text-white/60"
+            className="inline-flex items-center gap-2 text-[12px] font-medium text-white/60 transition-colors hover:text-white/80"
           >
             View Public Profile
             <ExternalLinkIcon />
@@ -252,7 +252,7 @@ export default function ProfilePage() {
       <div className="flex flex-col gap-8 lg:flex-row">
         {/* ═══ LEFT COLUMN: Edit Form (65%) ═══ */}
         <div className="w-full lg:w-[65%]">
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6 lg:p-8">
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6 lg:p-8">
             {/* Error banner */}
             {error && (
               <div className="mb-6 rounded-lg border border-red-500/20 bg-red-500/5 px-4 py-3">
@@ -262,13 +262,13 @@ export default function ProfilePage() {
 
             {/* ── Personal Info ── */}
             <div>
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-5">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-5">
                 Personal Info
               </p>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                  <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                     Full Name
                   </label>
                   <input
@@ -276,11 +276,11 @@ export default function ProfilePage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                    className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                  <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                     Avatar URL
                   </label>
                   <input
@@ -288,24 +288,24 @@ export default function ProfilePage() {
                     value={avatarUrl}
                     onChange={(e) => setAvatarUrl(e.target.value)}
                     placeholder="https://example.com/photo.jpg"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                    className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                   />
                 </div>
               </div>
             </div>
 
             {/* ── Divider ── */}
-            <div className="border-t border-white/[0.06] my-8" />
+            <div className="border-t border-white/[0.10] my-8" />
 
             {/* ── Practice ── */}
             <div>
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-5">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-5">
                 Practice
               </p>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                  <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                     Firm Name
                   </label>
                   <input
@@ -313,17 +313,17 @@ export default function ProfilePage() {
                     value={firmName}
                     onChange={(e) => setFirmName(e.target.value)}
                     placeholder="Studio name"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                    className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                  <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                     Firm Size
                   </label>
                   <select
                     value={firmSize}
                     onChange={(e) => setFirmSize(e.target.value)}
-                    className="w-full appearance-none rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white outline-none transition-colors focus:border-white/[0.2]"
+                    className="w-full appearance-none rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white outline-none transition-colors focus:border-white/[0.2]"
                   >
                     {FIRM_SIZES.map((size) => (
                       <option key={size} value={size} className="bg-[#141414] text-white">
@@ -333,7 +333,7 @@ export default function ProfilePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                  <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                     Years Experience
                   </label>
                   <input
@@ -342,24 +342,24 @@ export default function ProfilePage() {
                     max={80}
                     value={yearsExperience}
                     onChange={(e) => setYearsExperience(Number(e.target.value))}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                    className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                   />
                 </div>
               </div>
             </div>
 
             {/* ── Divider ── */}
-            <div className="border-t border-white/[0.06] my-8" />
+            <div className="border-t border-white/[0.10] my-8" />
 
             {/* ── Location ── */}
             <div>
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-5">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-5">
                 Location
               </p>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                  <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                     Country
                   </label>
                   <input
@@ -367,11 +367,11 @@ export default function ProfilePage() {
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
                     placeholder="United States"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                    className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                  <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                     City
                   </label>
                   <input
@@ -379,27 +379,27 @@ export default function ProfilePage() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="New York"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                    className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                   />
                 </div>
               </div>
             </div>
 
             {/* ── Divider ── */}
-            <div className="border-t border-white/[0.06] my-8" />
+            <div className="border-t border-white/[0.10] my-8" />
 
             {/* ── About ── */}
             <div>
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-5">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-5">
                 About
               </p>
 
               <div>
                 <div className="mb-1.5 flex items-center justify-between">
-                  <label className="text-[12px] font-medium text-white/50">
+                  <label className="text-[12px] font-medium text-white/70">
                     Bio
                   </label>
-                  <span className={`text-[11px] font-mono ${bio.length > 480 ? 'text-red-400/70' : 'text-white/20'}`}>
+                  <span className={`text-[11px] font-mono ${bio.length > 480 ? 'text-red-400/70' : 'text-white/40'}`}>
                     {bio.length}/500
                   </span>
                 </div>
@@ -410,22 +410,22 @@ export default function ProfilePage() {
                   }}
                   placeholder="Tell clients about your design philosophy, notable projects, and expertise..."
                   rows={4}
-                  className="w-full resize-none rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] leading-[1.7] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                  className="w-full resize-none rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] leading-[1.7] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                 />
               </div>
             </div>
 
             {/* ── Divider ── */}
-            <div className="border-t border-white/[0.06] my-8" />
+            <div className="border-t border-white/[0.10] my-8" />
 
             {/* ── Specializations ── */}
             <div>
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-5">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-5">
                 Specializations
               </p>
 
               <div>
-                <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                   Add specializations (comma-separated)
                 </label>
                 <input
@@ -433,20 +433,20 @@ export default function ProfilePage() {
                   value={specializationsInput}
                   onChange={(e) => handleSpecializationsChange(e.target.value)}
                   placeholder="Residential, Healthcare, Sustainable Design, Adaptive Reuse"
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                  className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                 />
                 {specializations.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {specializations.map((spec, i) => (
                       <span
                         key={`${spec}-${i}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-[11px] text-white/60"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-3 py-1 text-[11px] text-white/80"
                       >
                         {spec}
                         <button
                           type="button"
                           onClick={() => removeSpecialization(i)}
-                          className="ml-0.5 text-white/25 transition-colors hover:text-white/60"
+                          className="ml-0.5 text-white/45 transition-colors hover:text-white/80"
                         >
                           <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
                             <path d="M2.5 2.5l5 5M7.5 2.5l-5 5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
@@ -460,18 +460,18 @@ export default function ProfilePage() {
             </div>
 
             {/* ── Divider ── */}
-            <div className="border-t border-white/[0.06] my-8" />
+            <div className="border-t border-white/[0.10] my-8" />
 
             {/* ── Links ── */}
             <div>
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-5">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-5">
                 Links
               </p>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-white/50">
-                    <span className="text-white/30"><GlobeIcon /></span>
+                  <label className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-white/70">
+                    <span className="text-white/50"><GlobeIcon /></span>
                     Website URL
                   </label>
                   <input
@@ -479,12 +479,12 @@ export default function ProfilePage() {
                     value={websiteUrl}
                     onChange={(e) => setWebsiteUrl(e.target.value)}
                     placeholder="https://yourfirm.com"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                    className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-white/50">
-                    <span className="text-white/30"><LinkedInIcon /></span>
+                  <label className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-white/70">
+                    <span className="text-white/50"><LinkedInIcon /></span>
                     LinkedIn URL
                   </label>
                   <input
@@ -492,21 +492,21 @@ export default function ProfilePage() {
                     value={linkedinUrl}
                     onChange={(e) => setLinkedinUrl(e.target.value)}
                     placeholder="https://linkedin.com/in/yourname"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                    className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                   />
                 </div>
               </div>
             </div>
 
             {/* ── Divider ── */}
-            <div className="border-t border-white/[0.06] my-8" />
+            <div className="border-t border-white/[0.10] my-8" />
 
             {/* ── Save Button ── */}
             <div className="flex items-center gap-4">
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="inline-flex items-center gap-2.5 rounded-lg bg-[#EBFA13] px-6 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#d9e812] disabled:opacity-50"
+                className="inline-flex items-center gap-2.5 rounded-lg bg-[#FFFFFF] px-6 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#E5E5E5] disabled:opacity-50"
               >
                 {saving ? (
                   <svg className="h-3.5 w-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
@@ -520,7 +520,7 @@ export default function ProfilePage() {
               </button>
 
               {saved && (
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#EBFA13]/80">
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#FFFFFF]/80">
                   <CheckCircleIcon />
                   Saved
                 </span>
@@ -532,15 +532,15 @@ export default function ProfilePage() {
         {/* ═══ RIGHT COLUMN: Preview Card (35%) ═══ */}
         <div className="w-full lg:w-[35%]">
           <div className="sticky top-8">
-            <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-4">
+            <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-4">
               Public Preview
             </p>
 
-            <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6">
+            <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6">
               {/* Avatar + Name */}
               <div className="flex items-center gap-4 mb-5">
                 {avatarUrl ? (
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-white/[0.08]">
+                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-white/[0.12]">
                     <img
                       src={avatarUrl}
                       alt={name}
@@ -551,7 +551,7 @@ export default function ProfilePage() {
                         const parent = img.parentElement;
                         if (parent) {
                           const fallback = document.createElement('div');
-                          fallback.className = 'h-full w-full flex items-center justify-center bg-white/[0.06] text-[18px] font-semibold text-white/40';
+                          fallback.className = 'h-full w-full flex items-center justify-center bg-white/[0.06] text-[18px] font-semibold text-white/60';
                           fallback.textContent = initial;
                           parent.appendChild(fallback);
                         }
@@ -559,8 +559,8 @@ export default function ProfilePage() {
                     />
                   </div>
                 ) : (
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.06]">
-                    <span className="text-[18px] font-semibold text-white/40">{initial}</span>
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.06]">
+                    <span className="text-[18px] font-semibold text-white/60">{initial}</span>
                   </div>
                 )}
                 <div className="min-w-0">
@@ -568,10 +568,10 @@ export default function ProfilePage() {
                     {name || 'Your Name'}
                   </h3>
                   {firmName && (
-                    <p className="text-[12px] text-white/40 truncate">{firmName}</p>
+                    <p className="text-[12px] text-white/60 truncate">{firmName}</p>
                   )}
                   {(city || country) && (
-                    <p className="text-[11px] text-white/25 truncate">
+                    <p className="text-[11px] text-white/45 truncate">
                       {[city, country].filter(Boolean).join(', ')}
                     </p>
                   )}
@@ -580,7 +580,7 @@ export default function ProfilePage() {
 
               {/* Bio excerpt */}
               {bio && (
-                <p className="mb-5 text-[12px] leading-[1.7] text-white/35 font-light line-clamp-3">
+                <p className="mb-5 text-[12px] leading-[1.7] text-white/55 font-light line-clamp-3">
                   {bio}
                 </p>
               )}
@@ -591,13 +591,13 @@ export default function ProfilePage() {
                   {specializations.slice(0, 6).map((spec, i) => (
                     <span
                       key={`preview-${spec}-${i}`}
-                      className="rounded-full border border-white/[0.06] bg-white/[0.03] px-2.5 py-0.5 text-[10px] text-white/40"
+                      className="rounded-full border border-white/[0.10] bg-white/[0.03] px-2.5 py-0.5 text-[10px] text-white/60"
                     >
                       {spec}
                     </span>
                   ))}
                   {specializations.length > 6 && (
-                    <span className="rounded-full px-2.5 py-0.5 text-[10px] text-white/20">
+                    <span className="rounded-full px-2.5 py-0.5 text-[10px] text-white/40">
                       +{specializations.length - 6}
                     </span>
                   )}
@@ -607,8 +607,8 @@ export default function ProfilePage() {
               {/* Quality Score */}
               <div className="mb-5">
                 <div className="mb-1.5 flex items-center justify-between">
-                  <span className="text-[11px] text-white/30">Quality Score</span>
-                  <span className="text-[11px] font-mono font-medium text-white/60">
+                  <span className="text-[11px] text-white/50">Quality Score</span>
+                  <span className="text-[11px] font-mono font-medium text-white/80">
                     {qualityScore}/100
                   </span>
                 </div>
@@ -617,7 +617,7 @@ export default function ProfilePage() {
                     className="h-full rounded-full transition-all duration-500"
                     style={{
                       width: `${qualityScore}%`,
-                      background: qualityScore >= 70 ? '#EBFA13' : qualityScore >= 40 ? '#f59e0b' : '#ef4444',
+                      background: qualityScore >= 70 ? '#FFFFFF' : qualityScore >= 40 ? '#f59e0b' : '#ef4444',
                       opacity: 0.8,
                     }}
                   />
@@ -625,7 +625,7 @@ export default function ProfilePage() {
               </div>
 
               {/* Divider */}
-              <div className="border-t border-white/[0.06] my-5" />
+              <div className="border-t border-white/[0.10] my-5" />
 
               {/* Stats */}
               <div className="grid grid-cols-3 gap-4">
@@ -633,35 +633,35 @@ export default function ProfilePage() {
                   <p className="text-[18px] font-semibold tracking-[-0.02em] text-white">
                     {totalSubmissions}
                   </p>
-                  <p className="text-[10px] text-white/25 mt-0.5">Submissions</p>
+                  <p className="text-[10px] text-white/45 mt-0.5">Submissions</p>
                 </div>
                 <div className="text-center">
                   <p className="text-[18px] font-semibold tracking-[-0.02em] text-white">
                     {totalWins}
                   </p>
-                  <p className="text-[10px] text-white/25 mt-0.5">Wins</p>
+                  <p className="text-[10px] text-white/45 mt-0.5">Wins</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-[18px] font-semibold tracking-[-0.02em] text-[#EBFA13]">
+                  <p className="text-[18px] font-semibold tracking-[-0.02em] text-[#FFFFFF]">
                     {winRate}%
                   </p>
-                  <p className="text-[10px] text-white/25 mt-0.5">Win Rate</p>
+                  <p className="text-[10px] text-white/45 mt-0.5">Win Rate</p>
                 </div>
               </div>
 
               {/* Links preview */}
               {(websiteUrl || linkedinUrl) && (
                 <>
-                  <div className="border-t border-white/[0.06] my-5" />
+                  <div className="border-t border-white/[0.10] my-5" />
                   <div className="flex flex-col gap-2">
                     {websiteUrl && (
                       <a
                         href={websiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-[11px] text-white/30 transition-colors hover:text-white/50"
+                        className="inline-flex items-center gap-2 text-[11px] text-white/50 transition-colors hover:text-white/70"
                       >
-                        <span className="text-white/20"><GlobeIcon /></span>
+                        <span className="text-white/40"><GlobeIcon /></span>
                         <span className="truncate">{websiteUrl.replace(/^https?:\/\//, '')}</span>
                       </a>
                     )}
@@ -670,9 +670,9 @@ export default function ProfilePage() {
                         href={linkedinUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-[11px] text-white/30 transition-colors hover:text-white/50"
+                        className="inline-flex items-center gap-2 text-[11px] text-white/50 transition-colors hover:text-white/70"
                       >
-                        <span className="text-white/20"><LinkedInIcon /></span>
+                        <span className="text-white/40"><LinkedInIcon /></span>
                         <span className="truncate">LinkedIn</span>
                       </a>
                     )}
@@ -683,10 +683,10 @@ export default function ProfilePage() {
 
             {/* Empty state hint */}
             {!bio && specializations.length === 0 && (
-              <div className="mt-4 rounded-lg border border-white/[0.04] bg-white/[0.02] px-4 py-3">
+              <div className="mt-4 rounded-lg border border-white/[0.12] bg-white/[0.02] px-4 py-3">
                 <div className="flex items-start gap-2.5">
-                  <span className="mt-0.5 shrink-0 text-white/15"><UserIcon /></span>
-                  <p className="text-[11px] leading-[1.6] text-white/20">
+                  <span className="mt-0.5 shrink-0 text-white/30"><UserIcon /></span>
+                  <p className="text-[11px] leading-[1.6] text-white/40">
                     Complete your bio and specializations to improve your visibility in architect matching.
                   </p>
                 </div>

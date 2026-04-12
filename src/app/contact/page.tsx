@@ -20,7 +20,7 @@ const ROLES = [
   { value: 'architect', label: 'Architect' },
   { value: 'client', label: 'Client / Developer' },
   { value: 'institution', label: 'Institution' },
-  { value: 'jury', label: 'Jury Member' },
+  { value: 'developer', label: 'Developer' },
   { value: 'other', label: 'Other' },
 ];
 
@@ -77,9 +77,9 @@ export default function ContactPage() {
 
   /* ─── Shared input classes ─────────────────────────────── */
   const inputBase =
-    'w-full bg-[#0d0d0d] border border-white/[0.08] rounded-lg px-4 py-3.5 text-[13px] text-white placeholder:text-white/25 font-sans tracking-[-0.01em] transition-all duration-200 focus:outline-none focus:border-[#EBFA13]/40 focus:ring-1 focus:ring-[#EBFA13]/20';
+    'w-full bg-[#0d0d0d] border border-white/[0.12] rounded-lg px-4 py-3.5 text-[13px] text-white placeholder:text-white/45 font-sans tracking-[-0.01em] transition-all duration-200 focus:outline-none focus:border-[#FFFFFF]/40 focus:ring-1 focus:ring-[#FFFFFF]/20';
   const labelBase =
-    'block font-mono text-[10px] tracking-[0.18em] text-white/40 uppercase mb-2.5';
+    'block font-mono text-[10px] tracking-[0.18em] text-white/60 uppercase mb-2.5';
   const errorBase = 'mt-1.5 text-[11px] text-red-400/80 font-sans';
 
   return (
@@ -95,12 +95,12 @@ export default function ContactPage() {
         <div
           className="pointer-events-none absolute top-0 right-0 h-[600px] w-[600px] opacity-[0.04]"
           style={{
-            background: 'radial-gradient(circle at center, #EBFA13 0%, transparent 70%)',
+            background: 'radial-gradient(circle at center, #FFFFFF 0%, transparent 70%)',
           }}
         />
 
         <div className="relative z-10 px-5 sm:px-10 lg:px-14 max-w-[1280px] mx-auto">
-          <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-8">
+          <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-8">
             Get in Touch
           </p>
           <h1
@@ -110,7 +110,7 @@ export default function ContactPage() {
             Let&apos;s Build Something<br />
             Remarkable.
           </h1>
-          <p className="mt-6 max-w-[480px] text-[14px] leading-[1.8] text-white/40 font-light tracking-[0.005em]">
+          <p className="mt-6 max-w-[480px] text-[14px] leading-[1.8] text-white/60 font-light tracking-[0.005em]">
             Whether you are an architect looking to compete, a client with a vision,
             or an institution shaping the built environment — we would like to hear from you.
           </p>
@@ -132,12 +132,12 @@ export default function ContactPage() {
 
               {/* General Inquiries */}
               <div>
-                <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-4">
+                <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-4">
                   General Inquiries
                 </p>
                 <a
                   href="mailto:hello@archion.io"
-                  className="text-[15px] text-white/70 hover:text-[#EBFA13] transition-colors duration-300 font-light tracking-[-0.01em]"
+                  className="text-[15px] text-white/85 hover:text-[#FFFFFF] transition-colors duration-300 font-light tracking-[-0.01em]"
                 >
                   hello@archion.io
                 </a>
@@ -145,12 +145,12 @@ export default function ContactPage() {
 
               {/* Partnerships */}
               <div>
-                <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-4">
+                <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-4">
                   Partnerships
                 </p>
                 <a
                   href="mailto:partnerships@archion.io"
-                  className="text-[15px] text-white/70 hover:text-[#EBFA13] transition-colors duration-300 font-light tracking-[-0.01em]"
+                  className="text-[15px] text-white/85 hover:text-[#FFFFFF] transition-colors duration-300 font-light tracking-[-0.01em]"
                 >
                   partnerships@archion.io
                 </a>
@@ -158,12 +158,12 @@ export default function ContactPage() {
 
               {/* Press */}
               <div>
-                <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-4">
+                <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-4">
                   Press
                 </p>
                 <a
                   href="mailto:press@archion.io"
-                  className="text-[15px] text-white/70 hover:text-[#EBFA13] transition-colors duration-300 font-light tracking-[-0.01em]"
+                  className="text-[15px] text-white/85 hover:text-[#FFFFFF] transition-colors duration-300 font-light tracking-[-0.01em]"
                 >
                   press@archion.io
                 </a>
@@ -171,7 +171,7 @@ export default function ContactPage() {
 
               {/* Social links */}
               <div>
-                <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-5">
+                <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-5">
                   Connect
                 </p>
                 <div className="flex flex-col gap-3.5">
@@ -185,9 +185,9 @@ export default function ContactPage() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-3 text-[13px] text-white/50 hover:text-white transition-colors duration-300"
+                      className="group flex items-center gap-3 text-[13px] text-white/70 hover:text-white transition-colors duration-300"
                     >
-                      <span className="inline-block h-px w-4 bg-white/20 group-hover:w-6 group-hover:bg-[#EBFA13] transition-all duration-300" />
+                      <span className="inline-block h-px w-4 bg-white/20 group-hover:w-6 group-hover:bg-[#FFFFFF] transition-all duration-300" />
                       {link.label}
                     </a>
                   ))}
@@ -195,11 +195,11 @@ export default function ContactPage() {
               </div>
 
               {/* Office location hint */}
-              <div className="mt-2 rounded-2xl border border-white/[0.08] bg-[#141414] p-6">
-                <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-3">
+              <div className="mt-2 rounded-2xl border border-white/[0.12] bg-[#141414] p-6">
+                <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-3">
                   Headquarters
                 </p>
-                <p className="text-[13px] text-white/50 leading-[1.7] font-light">
+                <p className="text-[13px] text-white/70 leading-[1.7] font-light">
                   London, United Kingdom<br />
                   Operating globally across<br />
                   80+ countries
@@ -209,14 +209,14 @@ export default function ContactPage() {
 
             {/* ── RIGHT COLUMN: Contact form ── */}
             <div className="lg:col-span-8">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#141414] p-6 sm:p-10 lg:p-12">
+              <div className="rounded-2xl border border-white/[0.12] bg-[#141414] p-6 sm:p-10 lg:p-12">
 
                 {/* Form header */}
                 <div className="mb-10">
-                  <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-3">
+                  <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-3">
                     Send a Message
                   </p>
-                  <p className="text-[13px] text-white/40 font-light leading-[1.7]">
+                  <p className="text-[13px] text-white/60 font-light leading-[1.7]">
                     Fill out the form below and our team will respond within 2 business days.
                   </p>
                 </div>
@@ -225,11 +225,11 @@ export default function ContactPage() {
                 {submitState === 'success' ? (
                   <div className="flex flex-col items-center justify-center py-16 text-center">
                     {/* Checkmark circle */}
-                    <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#EBFA13]/30 bg-[#EBFA13]/[0.06]">
+                    <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#FFFFFF]/30 bg-[#FFFFFF]/[0.06]">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <path
                           d="M6 12.5L10.5 17L18 7"
-                          stroke="#EBFA13"
+                          stroke="#FFFFFF"
                           strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -242,13 +242,13 @@ export default function ContactPage() {
                     >
                       Message Received.
                     </h3>
-                    <p className="text-[13px] text-white/40 font-light max-w-[360px] leading-[1.7]">
+                    <p className="text-[13px] text-white/60 font-light max-w-[360px] leading-[1.7]">
                       Thank you for reaching out. Our team will review your message
                       and get back to you within 2 business days.
                     </p>
                     <button
                       onClick={() => setSubmitState('idle')}
-                      className="mt-8 text-[11px] tracking-[0.18em] uppercase text-white/40 hover:text-white transition-colors duration-300 font-sans"
+                      className="mt-8 text-[11px] tracking-[0.18em] uppercase text-white/60 hover:text-white transition-colors duration-300 font-sans"
                     >
                       Send another message
                     </button>
@@ -293,7 +293,7 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="company" className={labelBase}>
-                          Company <span className="text-white/20">(optional)</span>
+                          Company <span className="text-white/40">(optional)</span>
                         </label>
                         <input
                           id="company"
@@ -325,7 +325,7 @@ export default function ContactPage() {
                           </select>
                           {/* Chevron icon */}
                           <svg
-                            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/30"
+                            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50"
                             viewBox="0 0 16 16"
                             fill="none"
                           >
@@ -380,13 +380,13 @@ export default function ContactPage() {
 
                     {/* Submit */}
                     <div className="flex items-center justify-between pt-2">
-                      <p className="hidden sm:block text-[11px] text-white/20 font-light">
+                      <p className="hidden sm:block text-[11px] text-white/40 font-light">
                         All fields marked are required unless noted.
                       </p>
                       <button
                         type="submit"
                         disabled={submitState === 'submitting'}
-                        className="group inline-flex items-center gap-3 bg-[#EBFA13] hover:bg-[#d4e211] disabled:opacity-50 disabled:cursor-not-allowed text-black text-[11px] tracking-[0.18em] uppercase font-sans font-semibold px-8 py-4 rounded-full transition-all duration-300"
+                        className="group inline-flex items-center gap-3 bg-[#FFFFFF] hover:bg-[#d4e211] disabled:opacity-50 disabled:cursor-not-allowed text-black text-[11px] tracking-[0.18em] uppercase font-sans font-semibold px-8 py-4 rounded-full transition-all duration-300"
                       >
                         {submitState === 'submitting' ? (
                           <>
@@ -427,19 +427,19 @@ export default function ContactPage() {
       {/* ════════════════════════════════════════════════════════
           BOTTOM CTA STRIP
       ════════════════════════════════════════════════════════ */}
-      <section className="w-full border-t border-white/[0.06] bg-[#0a0a0a] px-5 sm:px-10 lg:px-14 py-16 lg:py-20">
+      <section className="w-full border-t border-white/[0.10] bg-[#0a0a0a] px-5 sm:px-10 lg:px-14 py-16 lg:py-20">
         <div className="mx-auto max-w-[1280px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-3">
+            <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-3">
               Prefer to compete?
             </p>
-            <p className="text-[14px] text-white/50 font-light leading-[1.7] max-w-[400px]">
+            <p className="text-[14px] text-white/70 font-light leading-[1.7] max-w-[400px]">
               Explore active architecture competitions and submit your vision to the world.
             </p>
           </div>
           <a
             href="/products"
-            className="inline-flex items-center gap-3 border border-white/[0.18] hover:border-white/[0.55] text-white/50 hover:text-white text-[11px] tracking-[0.18em] uppercase font-sans px-8 py-4 rounded-full transition-all duration-300 shrink-0"
+            className="inline-flex items-center gap-3 border border-white/[0.18] hover:border-white/[0.55] text-white/70 hover:text-white text-[11px] tracking-[0.18em] uppercase font-sans px-8 py-4 rounded-full transition-all duration-300 shrink-0"
           >
             View Competitions
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none">

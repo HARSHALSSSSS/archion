@@ -14,8 +14,8 @@ interface NotificationSettings {
 /* ─── SVG Icons (inline, no lucide) ──────────────────── */
 const CheckCircleIcon = () => (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-    <circle cx="7" cy="7" r="6" stroke="#EBFA13" strokeWidth="1.2" />
-    <path d="M4.5 7l1.8 1.8L9.5 5.5" stroke="#EBFA13" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="7" cy="7" r="6" stroke="#FFFFFF" strokeWidth="1.2" />
+    <path d="M4.5 7l1.8 1.8L9.5 5.5" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -59,7 +59,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
       aria-checked={checked}
       onClick={() => onChange(!checked)}
       className="relative inline-flex h-[22px] w-[40px] shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200"
-      style={{ backgroundColor: checked ? '#EBFA13' : 'rgba(255,255,255,0.1)' }}
+      style={{ backgroundColor: checked ? '#FFFFFF' : 'rgba(255,255,255,0.1)' }}
     >
       <span
         className="inline-block h-[16px] w-[16px] rounded-full bg-white shadow-sm transition-transform duration-200"
@@ -81,13 +81,13 @@ const TIER_CONFIG: Record<string, { label: string; price: string; description: s
     label: 'Pro',
     price: '$29/mo',
     description: 'Unlimited competition entries, AI submission feedback, direct client messaging, and priority matching.',
-    color: '#EBFA13',
+    color: '#FFFFFF',
   },
   enterprise: {
     label: 'Enterprise',
     price: 'Custom',
     description: 'Unlimited team seats, dedicated account manager, API access, and advanced reporting for your firm.',
-    color: '#EBFA13',
+    color: '#FFFFFF',
   },
 };
 
@@ -160,11 +160,11 @@ export default function SettingsPage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <svg className="h-5 w-5 animate-spin text-white/30" viewBox="0 0 24 24" fill="none">
+          <svg className="h-5 w-5 animate-spin text-white/50" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2.5" className="opacity-20" />
             <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
-          <span className="text-[12px] text-white/25">Loading settings...</span>
+          <span className="text-[12px] text-white/45">Loading settings...</span>
         </div>
       </div>
     );
@@ -173,7 +173,7 @@ export default function SettingsPage() {
   if (!user) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-[13px] text-white/40">Please sign in to access settings.</p>
+        <p className="text-[13px] text-white/60">Please sign in to access settings.</p>
       </div>
     );
   }
@@ -182,7 +182,7 @@ export default function SettingsPage() {
     <div className="min-h-screen bg-[#0a0a0a] px-6 py-8 lg:px-10 lg:py-10">
       {/* Header */}
       <div className="mb-10">
-        <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+        <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
           Account
         </p>
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
@@ -191,7 +191,7 @@ export default function SettingsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="mb-8 flex items-center gap-1 overflow-x-auto border-b border-white/[0.06] pb-px">
+      <div className="mb-8 flex items-center gap-1 overflow-x-auto border-b border-white/[0.10] pb-px">
         {SECTIONS.map((section) => (
           <button
             key={section}
@@ -201,7 +201,7 @@ export default function SettingsPage() {
                 ? 'text-white'
                 : section === 'Danger Zone'
                 ? 'text-red-400/40 hover:text-red-400/60'
-                : 'text-white/30 hover:text-white/50'
+                : 'text-white/50 hover:text-white/70'
             }`}
           >
             {section}
@@ -217,16 +217,16 @@ export default function SettingsPage() {
       ═══════════════════════════════════════════════════ */}
       {activeSection === 'Account' && (
         <div className="max-w-[640px]">
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6 lg:p-8">
-            <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-6">
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6 lg:p-8">
+            <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-6">
               Account Details
             </p>
 
             <div className="flex flex-col gap-5">
               {/* Email (read-only) */}
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-white/50">
-                  <span className="text-white/25"><MailIcon /></span>
+                <label className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-white/70">
+                  <span className="text-white/45"><MailIcon /></span>
                   Email
                 </label>
                 <div className="flex items-center gap-3">
@@ -234,9 +234,9 @@ export default function SettingsPage() {
                     type="email"
                     value={user.email}
                     readOnly
-                    className="w-full rounded-lg border border-white/[0.05] bg-white/[0.02] px-4 py-2.5 text-[13px] text-white/40 cursor-not-allowed outline-none"
+                    className="w-full rounded-lg border border-white/[0.05] bg-white/[0.02] px-4 py-2.5 text-[13px] text-white/60 cursor-not-allowed outline-none"
                   />
-                  <span className="shrink-0 rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-[10px] font-mono text-white/20">
+                  <span className="shrink-0 rounded-md border border-white/[0.10] bg-white/[0.03] px-2.5 py-1 text-[10px] font-mono text-white/40">
                     Read-only
                   </span>
                 </div>
@@ -244,7 +244,7 @@ export default function SettingsPage() {
 
               {/* Name (editable) */}
               <div>
-                <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                   Display Name
                 </label>
                 <input
@@ -252,31 +252,31 @@ export default function SettingsPage() {
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]"
+                  className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]"
                 />
               </div>
 
               {/* Role */}
               <div>
-                <label className="mb-1.5 block text-[12px] font-medium text-white/50">
+                <label className="mb-1.5 block text-[12px] font-medium text-white/70">
                   Role
                 </label>
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-medium text-white/60 capitalize">
+                  <span className="inline-flex items-center rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-medium text-white/80 capitalize">
                     {user.role || 'Architect'}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="border-t border-white/[0.06] my-6" />
+            <div className="border-t border-white/[0.10] my-6" />
 
             {/* Save */}
             <div className="flex items-center gap-4">
               <button
                 onClick={handleSaveName}
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#EBFA13] px-5 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#d9e812] disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FFFFFF] px-5 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#E5E5E5] disabled:opacity-50"
               >
                 {saving ? (
                   <svg className="h-3.5 w-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
@@ -288,7 +288,7 @@ export default function SettingsPage() {
                 )}
               </button>
               {saved && (
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#EBFA13]/80">
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#FFFFFF]/80">
                   <CheckCircleIcon />
                   Saved
                 </span>
@@ -306,11 +306,11 @@ export default function SettingsPage() {
           {/* Current plan card */}
           <div
             className="rounded-xl border p-6 bg-[#141414]"
-            style={{ borderColor: isFree ? 'rgba(255,255,255,0.08)' : 'rgba(235,250,19,0.25)' }}
+            style={{ borderColor: isFree ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.25)' }}
           >
             <div className="flex items-start justify-between mb-4">
               <div>
-                <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-3">
+                <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-3">
                   Current Plan
                 </p>
                 <div className="flex items-center gap-3">
@@ -320,7 +320,7 @@ export default function SettingsPage() {
                   {!isFree && (
                     <span
                       className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em]"
-                      style={{ backgroundColor: 'rgba(235,250,19,0.12)', color: '#EBFA13' }}
+                      style={{ backgroundColor: 'rgba(255,255,255,0.12)', color: '#FFFFFF' }}
                     >
                       <CrownIcon />
                       Active
@@ -328,12 +328,12 @@ export default function SettingsPage() {
                   )}
                 </div>
               </div>
-              <span className="text-[22px] font-semibold tracking-[-0.03em] text-white/70">
+              <span className="text-[22px] font-semibold tracking-[-0.03em] text-white/85">
                 {tierInfo.price}
               </span>
             </div>
 
-            <p className="text-[13px] leading-[1.7] text-white/35 font-light mb-5">
+            <p className="text-[13px] leading-[1.7] text-white/55 font-light mb-5">
               {tierInfo.description}
             </p>
 
@@ -344,37 +344,37 @@ export default function SettingsPage() {
                   key={t}
                   className="h-1 flex-1 rounded-full transition-all"
                   style={{
-                    backgroundColor: t === tier ? '#EBFA13' :
-                      ['free', 'pro', 'enterprise'].indexOf(t) <= ['free', 'pro', 'enterprise'].indexOf(tier) ? 'rgba(235,250,19,0.3)' : 'rgba(255,255,255,0.06)',
+                    backgroundColor: t === tier ? '#FFFFFF' :
+                      ['free', 'pro', 'enterprise'].indexOf(t) <= ['free', 'pro', 'enterprise'].indexOf(tier) ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.06)',
                   }}
                 />
               ))}
             </div>
 
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-mono text-white/20 uppercase tracking-[0.15em]">Free</span>
+              <span className="text-[10px] font-mono text-white/40 uppercase tracking-[0.15em]">Free</span>
               <span className="flex-1" />
-              <span className="text-[10px] font-mono text-white/20 uppercase tracking-[0.15em]">Pro</span>
+              <span className="text-[10px] font-mono text-white/40 uppercase tracking-[0.15em]">Pro</span>
               <span className="flex-1" />
-              <span className="text-[10px] font-mono text-white/20 uppercase tracking-[0.15em]">Enterprise</span>
+              <span className="text-[10px] font-mono text-white/40 uppercase tracking-[0.15em]">Enterprise</span>
             </div>
           </div>
 
           {/* Upgrade CTA for Free users */}
           {isFree && (
-            <div className="mt-6 rounded-xl border border-white/[0.06] bg-[#111111] p-6">
+            <div className="mt-6 rounded-xl border border-white/[0.10] bg-[#111111] p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h4 className="text-[15px] font-semibold text-white mb-1.5">
                     Unlock your full potential
                   </h4>
-                  <p className="text-[12px] text-white/35 leading-[1.6]">
+                  <p className="text-[12px] text-white/55 leading-[1.6]">
                     Upgrade to Pro for unlimited competition entries, AI-powered submission feedback, and priority architect matching.
                   </p>
                 </div>
                 <a
                   href="/pricing"
-                  className="inline-flex shrink-0 items-center gap-2.5 rounded-lg bg-[#EBFA13] px-6 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#d9e812]"
+                  className="inline-flex shrink-0 items-center gap-2.5 rounded-lg bg-[#FFFFFF] px-6 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#E5E5E5]"
                 >
                   View Plans
                   <ArrowRightIcon />
@@ -385,10 +385,10 @@ export default function SettingsPage() {
 
           {/* Manage subscription for paid users */}
           {!isFree && (
-            <div className="mt-6 rounded-xl border border-white/[0.06] bg-[#111111] p-6">
-              <p className="text-[13px] text-white/40">
+            <div className="mt-6 rounded-xl border border-white/[0.10] bg-[#111111] p-6">
+              <p className="text-[13px] text-white/60">
                 To manage billing, change plans, or cancel your subscription, contact{' '}
-                <a href="mailto:support@archion.com" className="text-white/60 underline underline-offset-2 hover:text-white/80 transition-colors">
+                <a href="mailto:support@archion.com" className="text-white/80 underline underline-offset-2 hover:text-white/90 transition-colors">
                   support@archion.com
                 </a>
               </p>
@@ -402,11 +402,11 @@ export default function SettingsPage() {
       ═══════════════════════════════════════════════════ */}
       {activeSection === 'Notifications' && (
         <div className="max-w-[640px]">
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6 lg:p-8">
-            <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6 lg:p-8">
+            <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
               Email Notifications
             </p>
-            <p className="text-[12px] text-white/30 mb-8">
+            <p className="text-[12px] text-white/50 mb-8">
               Choose which email notifications you want to receive.
             </p>
 
@@ -417,7 +417,7 @@ export default function SettingsPage() {
                   <h4 className="text-[13px] font-medium text-white mb-1">
                     Competition Deadlines
                   </h4>
-                  <p className="text-[11px] text-white/25 leading-[1.5]">
+                  <p className="text-[11px] text-white/45 leading-[1.5]">
                     Get reminded before submission deadlines for competitions you are tracking or entered.
                   </p>
                 </div>
@@ -433,7 +433,7 @@ export default function SettingsPage() {
                   <h4 className="text-[13px] font-medium text-white mb-1">
                     Submission Updates
                   </h4>
-                  <p className="text-[11px] text-white/25 leading-[1.5]">
+                  <p className="text-[11px] text-white/45 leading-[1.5]">
                     Receive notifications when your submissions are reviewed, shortlisted, or awarded.
                   </p>
                 </div>
@@ -449,7 +449,7 @@ export default function SettingsPage() {
                   <h4 className="text-[13px] font-medium text-white mb-1">
                     New Competitions Matching Profile
                   </h4>
-                  <p className="text-[11px] text-white/25 leading-[1.5]">
+                  <p className="text-[11px] text-white/45 leading-[1.5]">
                     Get notified when new competitions match your specializations and experience level.
                   </p>
                 </div>
@@ -465,7 +465,7 @@ export default function SettingsPage() {
                   <h4 className="text-[13px] font-medium text-white mb-1">
                     Platform News
                   </h4>
-                  <p className="text-[11px] text-white/25 leading-[1.5]">
+                  <p className="text-[11px] text-white/45 leading-[1.5]">
                     Occasional updates about new features, platform improvements, and architectural industry news.
                   </p>
                 </div>
@@ -485,19 +485,19 @@ export default function SettingsPage() {
       {activeSection === 'Danger Zone' && (
         <div className="max-w-[640px]">
           {/* Sign Out */}
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6 mb-5">
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6 mb-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h4 className="text-[15px] font-semibold text-white mb-1">
                   Sign Out
                 </h4>
-                <p className="text-[12px] text-white/30 leading-[1.6]">
+                <p className="text-[12px] text-white/50 leading-[1.6]">
                   Sign out of your Archion account on this device.
                 </p>
               </div>
               <button
                 onClick={handleSignOut}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-[12px] font-medium text-white/60 transition-all hover:border-white/[0.2] hover:text-white"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-[12px] font-medium text-white/80 transition-all hover:border-white/[0.2] hover:text-white"
               >
                 <SignOutIcon />
                 Sign Out
@@ -512,7 +512,7 @@ export default function SettingsPage() {
                 <h4 className="text-[15px] font-semibold text-red-400/70 mb-1">
                   Delete Account
                 </h4>
-                <p className="text-[12px] text-white/30 leading-[1.6]">
+                <p className="text-[12px] text-white/50 leading-[1.6]">
                   Permanently delete your account, profile, and all submission history. This action cannot be undone.
                 </p>
               </div>
@@ -524,11 +524,11 @@ export default function SettingsPage() {
                   <TrashIcon />
                   Delete Account
                 </button>
-                <span className="text-[10px] text-white/20">
+                <span className="text-[10px] text-white/40">
                   Contact{' '}
                   <a
                     href="mailto:support@archion.com"
-                    className="text-white/30 underline underline-offset-2 hover:text-white/50 transition-colors"
+                    className="text-white/50 underline underline-offset-2 hover:text-white/70 transition-colors"
                   >
                     support@archion.com
                   </a>

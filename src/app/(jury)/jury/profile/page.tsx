@@ -20,7 +20,7 @@ export default function JuryProfilePage() {
   if (authLoading || loading) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <div className="h-6 w-6 border-2 border-white/10 border-t-[#EBFA13] rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-white/10 border-t-[#FFFFFF] rounded-full animate-spin" />
       </div>
     );
   }
@@ -29,10 +29,10 @@ export default function JuryProfilePage() {
     <div>
       <div className="mb-8">
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-white">Jury Profile</h1>
-        <p className="text-[13px] text-white/30 mt-1">Your evaluator profile and credentials</p>
+        <p className="text-[13px] text-white/50 mt-1">Your evaluator profile and credentials</p>
       </div>
 
-      <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6">
+      <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6">
         <div className="flex items-center gap-4">
           {profile?.avatarUrl ? (
             <img src={profile.avatarUrl} alt={profile.name} className="h-14 w-14 rounded-full object-cover" />
@@ -43,7 +43,7 @@ export default function JuryProfilePage() {
           )}
           <div>
             <p className="text-[16px] font-semibold text-white">{profile?.name || user?.name}</p>
-            <p className="text-[13px] text-white/30">{profile?.email || user?.email}</p>
+            <p className="text-[13px] text-white/50">{profile?.email || user?.email}</p>
             <span className="mt-1 inline-flex items-center rounded-full bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-amber-400">
               Jury Member
             </span>

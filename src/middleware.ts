@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 // Routes that require authentication
 // In demo mode, we check for the archion_user_id cookie
 // When Clerk is integrated, this will use Clerk's middleware
-const PROTECTED_PREFIXES = ['/dashboard', '/client', '/admin'];
+const PROTECTED_PREFIXES = ['/dashboard', '/client', '/admin', '/developer'];
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -30,5 +30,6 @@ export const config = {
     '/dashboard/:path*',
     '/client/:path*',
     '/admin/:path*',
+    '/developer/:path*',
   ],
 };

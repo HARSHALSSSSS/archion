@@ -24,7 +24,7 @@ export default function ClientSubmissionsPage() {
   if (authLoading || loading) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <div className="h-6 w-6 border-2 border-white/10 border-t-[#EBFA13] rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-white/10 border-t-[#FFFFFF] rounded-full animate-spin" />
       </div>
     );
   }
@@ -33,8 +33,8 @@ export default function ClientSubmissionsPage() {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
         <div className="text-center space-y-3">
-          <p className="text-white/40 text-sm">{error}</p>
-          <button onClick={() => window.location.reload()} className="text-[#EBFA13] text-sm hover:underline">Retry</button>
+          <p className="text-white/60 text-sm">{error}</p>
+          <button onClick={() => window.location.reload()} className="text-[#FFFFFF] text-sm hover:underline">Retry</button>
         </div>
       </div>
     );
@@ -44,26 +44,26 @@ export default function ClientSubmissionsPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-white">Submissions</h1>
-        <p className="text-[13px] text-white/30 mt-1">Track entries submitted to competitions</p>
+        <p className="text-[13px] text-white/50 mt-1">Track entries submitted to competitions</p>
       </div>
 
       {submissions.length === 0 ? (
-        <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-12 text-center">
-          <p className="text-white/30 text-[14px] mb-2">No submissions yet</p>
-          <p className="text-white/20 text-[12px]">Submissions will appear here.</p>
+        <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-12 text-center">
+          <p className="text-white/50 text-[14px] mb-2">No submissions yet</p>
+          <p className="text-white/40 text-[12px]">Submissions will appear here.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {submissions.map((sub) => (
-            <div key={sub.id} className="rounded-xl border border-white/[0.06] bg-[#111111] p-5 flex items-center justify-between">
+            <div key={sub.id} className="rounded-xl border border-white/[0.10] bg-[#111111] p-5 flex items-center justify-between">
               <div>
                 <p className="text-[14px] font-medium text-white">{sub.title || 'Untitled'}</p>
-                <p className="text-[12px] text-white/30 mt-0.5">{sub.competition?.title}</p>
+                <p className="text-[12px] text-white/50 mt-0.5">{sub.competition?.title}</p>
               </div>
               <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
                 sub.status === 'submitted' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' :
                 sub.status === 'draft' ? 'bg-yellow-500/10 border-yellow-500/20 text-yellow-400' :
-                'bg-white/[0.06] border-white/[0.08] text-white/40'
+                'bg-white/[0.06] border-white/[0.12] text-white/60'
               }`}>
                 {sub.status}
               </span>

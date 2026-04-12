@@ -90,8 +90,8 @@ export default function JuryCompetitionsPage() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <p className="text-white/40 text-sm">{error}</p>
-          <button onClick={() => window.location.reload()} className="text-[#EBFA13] text-sm hover:underline">
+          <p className="text-white/60 text-sm">{error}</p>
+          <button onClick={() => window.location.reload()} className="text-[#FFFFFF] text-sm hover:underline">
             Retry
           </button>
         </div>
@@ -114,7 +114,7 @@ export default function JuryCompetitionsPage() {
             <h1 className="text-[24px] font-light text-white tracking-[-0.02em]">
               Assigned Competitions
             </h1>
-            <p className="font-mono text-[11px] tracking-[0.08em] text-white/25 uppercase">
+            <p className="font-mono text-[11px] tracking-[0.08em] text-white/45 uppercase">
               {data?.competitions?.length ?? 0} competition{(data?.competitions?.length ?? 0) !== 1 ? 's' : ''} assigned to you
             </p>
           </>
@@ -125,7 +125,7 @@ export default function JuryCompetitionsPage() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="bg-[#111111] border border-white/[0.06] rounded-xl p-6 space-y-4">
+            <div key={i} className="bg-[#111111] border border-white/[0.10] rounded-xl p-6 space-y-4">
               <Skeleton className="h-5 w-48" />
               <Skeleton className="h-3 w-32" />
               <Skeleton className="h-3 w-full" />
@@ -149,15 +149,15 @@ export default function JuryCompetitionsPage() {
               <div
                 key={comp.id}
                 className={`bg-[#111111] border rounded-xl p-6 transition-colors ${
-                  isCompleted ? 'border-[#EBFA13]/20' : 'border-white/[0.06] hover:border-white/[0.12]'
+                  isCompleted ? 'border-[#FFFFFF]/20' : 'border-white/[0.10] hover:border-white/[0.12]'
                 }`}
               >
                 {/* Type badge + Deadline */}
                 <div className="flex items-center justify-between mb-3">
-                  <span className="inline-block rounded-full bg-white/[0.06] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-white/40">
+                  <span className="inline-block rounded-full bg-white/[0.06] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-white/60">
                     {comp.type}
                   </span>
-                  <div className="flex items-center gap-1.5 text-white/25">
+                  <div className="flex items-center gap-1.5 text-white/45">
                     <IconCalendar />
                     <span className="font-mono text-[10px]">
                       {daysLeft > 0 ? `${daysLeft}d left` : 'Closed'}
@@ -173,13 +173,13 @@ export default function JuryCompetitionsPage() {
                 {/* Stats row */}
                 <div className="flex items-center gap-4 mb-4">
                   <div>
-                    <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/20 mb-0.5">Total</p>
+                    <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/40 mb-0.5">Total</p>
                     <p className="text-[16px] font-light text-white">{total}</p>
                   </div>
                   <div className="h-8 w-px bg-white/[0.06]" />
                   <div>
-                    <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/20 mb-0.5">Scored</p>
-                    <p className="text-[16px] font-light text-[#EBFA13]">{scored}</p>
+                    <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/40 mb-0.5">Scored</p>
+                    <p className="text-[16px] font-light text-[#FFFFFF]">{scored}</p>
                   </div>
                   <div className="h-8 w-px bg-white/[0.06]" />
                   <div>
@@ -191,15 +191,15 @@ export default function JuryCompetitionsPage() {
                 {/* Progress bar */}
                 <div className="space-y-1.5 mb-5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] text-white/25">Progress</span>
-                    <span className="font-mono text-[10px] text-white/25">{pct}%</span>
+                    <span className="font-mono text-[10px] text-white/45">Progress</span>
+                    <span className="font-mono text-[10px] text-white/45">{pct}%</span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-700 ease-out"
                       style={{
                         width: `${pct}%`,
-                        backgroundColor: isCompleted ? '#EBFA13' : '#f59e0b',
+                        backgroundColor: isCompleted ? '#FFFFFF' : '#f59e0b',
                       }}
                     />
                   </div>
@@ -207,7 +207,7 @@ export default function JuryCompetitionsPage() {
 
                 {/* Action button */}
                 {isCompleted ? (
-                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#EBFA13]/10 px-4 py-2.5 text-[12px] font-semibold text-[#EBFA13]">
+                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFFFFF]/10 px-4 py-2.5 text-[12px] font-semibold text-[#FFFFFF]">
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.2" />
                       <path d="M4.5 7l1.8 1.8L9.5 5.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -217,7 +217,7 @@ export default function JuryCompetitionsPage() {
                 ) : (
                   <a
                     href="/jury/scoring"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#EBFA13] px-4 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#d9e812]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#FFFFFF] px-4 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#E5E5E5]"
                   >
                     Start Scoring
                     <IconArrowRight />
@@ -228,13 +228,13 @@ export default function JuryCompetitionsPage() {
           })}
         </div>
       ) : (
-        <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-12 text-center">
+        <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-12 text-center">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto mb-4 text-white/[0.06]">
             <path d="M12 8h16v8a8 8 0 01-16 0V8z" stroke="currentColor" strokeWidth="1.5" />
             <path d="M20 22v6M14 32h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
-          <p className="text-[15px] text-white/30 mb-1">No competitions assigned</p>
-          <p className="text-[12px] text-white/15">You will be notified when competitions are assigned to you for review.</p>
+          <p className="text-[15px] text-white/50 mb-1">No competitions assigned</p>
+          <p className="text-[12px] text-white/30">You will be notified when competitions are assigned to you for review.</p>
         </div>
       )}
     </div>

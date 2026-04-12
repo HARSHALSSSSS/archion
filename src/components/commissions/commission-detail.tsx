@@ -45,10 +45,10 @@ interface CommissionDetailProps {
    ═══════════════════════════════════════════════════ */
 
 const MILESTONE_STATUS_STYLES: Record<string, string> = {
-  pending: 'bg-white/10 text-white/40',
+  pending: 'bg-white/10 text-white/60',
   in_progress: 'bg-blue-500/20 text-blue-400',
   submitted: 'bg-amber-500/20 text-amber-400',
-  approved: 'bg-[#EBFA13]/20 text-[#EBFA13]',
+  approved: 'bg-[#FFFFFF]/20 text-[#FFFFFF]',
   paid: 'bg-emerald-500/20 text-emerald-400',
   revision_requested: 'bg-red-500/20 text-red-400',
 };
@@ -57,13 +57,13 @@ const MILESTONE_DOT_COLORS: Record<string, string> = {
   pending: 'bg-white/20',
   in_progress: 'bg-blue-400',
   submitted: 'bg-amber-400',
-  approved: 'bg-[#EBFA13]',
+  approved: 'bg-[#FFFFFF]',
   paid: 'bg-emerald-400',
   revision_requested: 'bg-red-400',
 };
 
 const COMMISSION_STATUS_STYLES: Record<string, string> = {
-  draft: 'bg-white/10 text-white/40',
+  draft: 'bg-white/10 text-white/60',
   active: 'bg-blue-500/20 text-blue-400',
   in_progress: 'bg-blue-500/20 text-blue-400',
   completed: 'bg-emerald-500/20 text-emerald-400',
@@ -167,7 +167,7 @@ function MilestoneSkeleton() {
         <Skeleton className="w-3 h-3 rounded-full" />
         <Skeleton className="w-0.5 h-20 mt-2 rounded-full" />
       </div>
-      <div className="flex-1 bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-3">
+      <div className="flex-1 bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-3">
         <Skeleton className="h-4 w-32" />
         <Skeleton className="h-3 w-20" />
         <Skeleton className="h-3 w-40" />
@@ -178,7 +178,7 @@ function MilestoneSkeleton() {
 
 function SummarySkeleton() {
   return (
-    <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-6 space-y-4">
+    <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-6 space-y-4">
       <Skeleton className="h-4 w-32" />
       <Skeleton className="h-8 w-24" />
       <Skeleton className="h-3 w-full" />
@@ -217,7 +217,7 @@ function MilestoneCard({
       {/* Timeline connector */}
       <div className="flex flex-col items-center shrink-0 w-4">
         {/* Dot */}
-        <div className={`w-3 h-3 rounded-full mt-6 border-2 border-[#0a0a0a] ${dotColor} ${isActive ? 'ring-2 ring-[#EBFA13]/30' : ''}`} />
+        <div className={`w-3 h-3 rounded-full mt-6 border-2 border-[#0a0a0a] ${dotColor} ${isActive ? 'ring-2 ring-[#FFFFFF]/30' : ''}`} />
         {/* Vertical line */}
         {!isLast && (
           <div className="w-[2px] flex-1 mt-1 bg-white/[0.06]" />
@@ -228,15 +228,15 @@ function MilestoneCard({
       <div
         className={`flex-1 bg-[#111111] border rounded-xl p-5 mb-3 transition-colors ${
           isActive
-            ? 'border-l-2 border-l-[#EBFA13] border-t-white/[0.06] border-r-white/[0.06] border-b-white/[0.06]'
-            : 'border-white/[0.06]'
+            ? 'border-l-2 border-l-[#FFFFFF] border-t-white/[0.06] border-r-white/[0.06] border-b-white/[0.06]'
+            : 'border-white/[0.10]'
         } ${isCompleted ? 'opacity-60' : ''}`}
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="min-w-0 flex-1">
             <h4 className="text-[14px] font-medium text-white truncate">{milestone.title}</h4>
-            <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/25 mt-0.5 block">
+            <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/45 mt-0.5 block">
               {milestone.phase}
             </span>
           </div>
@@ -247,14 +247,14 @@ function MilestoneCard({
 
         {/* Description */}
         {milestone.description && (
-          <p className="text-[12px] text-white/30 leading-relaxed mb-3 line-clamp-2">
+          <p className="text-[12px] text-white/50 leading-relaxed mb-3 line-clamp-2">
             {milestone.description}
           </p>
         )}
 
         {/* Meta row */}
-        <div className="flex items-center gap-4 text-[11px] text-white/25 mb-3">
-          <span className="text-[#EBFA13]/80 font-medium">
+        <div className="flex items-center gap-4 text-[11px] text-white/45 mb-3">
+          <span className="text-[#FFFFFF]/80 font-medium">
             {formatCurrency(milestone.amount, 'USD')}
           </span>
           {milestone.dueDate && (
@@ -327,7 +327,7 @@ function MilestoneActions({
   if (buttons.length === 0) return null;
 
   const variantStyles = {
-    primary: 'bg-[#EBFA13] text-black hover:bg-[#d9e812]',
+    primary: 'bg-[#FFFFFF] text-black hover:bg-[#E5E5E5]',
     secondary: 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30',
     danger: 'bg-white/[0.06] text-red-400 hover:bg-red-500/10',
   };
@@ -370,16 +370,16 @@ function MilestoneProgress({ milestones }: { milestones: Milestone[] }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/25">
+        <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/45">
           Milestone Progress
         </span>
-        <span className="text-[11px] text-white/40">
+        <span className="text-[11px] text-white/60">
           {completed} / {total} completed
         </span>
       </div>
       <div className="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
         <div
-          className="h-full rounded-full bg-[#EBFA13] transition-all duration-700 ease-out"
+          className="h-full rounded-full bg-[#FFFFFF] transition-all duration-700 ease-out"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -396,15 +396,15 @@ function CommissionSummaryCard({ commission }: { commission: Commission }) {
   const netValue = commission.totalValue - feeAmount;
 
   return (
-    <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-6 space-y-5">
-      <h3 className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">
+    <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-6 space-y-5">
+      <h3 className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">
         Commission Summary
       </h3>
 
       {/* Total value */}
       <div className="space-y-1">
-        <span className="text-[11px] text-white/30">Total Value</span>
-        <p className="text-[28px] font-light text-[#EBFA13] leading-none">
+        <span className="text-[11px] text-white/50">Total Value</span>
+        <p className="text-[28px] font-light text-[#FFFFFF] leading-none">
           {formatCurrency(commission.totalValue, commission.currency)}
         </p>
       </div>
@@ -412,20 +412,20 @@ function CommissionSummaryCard({ commission }: { commission: Commission }) {
       {/* Key metrics */}
       <div className="space-y-3">
         <div className="flex items-center justify-between text-[12px]">
-          <span className="text-white/30">Escrow Balance</span>
-          <span className="text-white/70 font-medium">
+          <span className="text-white/50">Escrow Balance</span>
+          <span className="text-white/85 font-medium">
             {formatCurrency(commission.escrowBalance, commission.currency)}
           </span>
         </div>
         <div className="flex items-center justify-between text-[12px]">
-          <span className="text-white/30">Archion Fee</span>
-          <span className="text-white/50">
+          <span className="text-white/50">Archion Fee</span>
+          <span className="text-white/70">
             {commission.archionFeePercent}% ({formatCurrency(feeAmount, commission.currency)})
           </span>
         </div>
         <div className="flex items-center justify-between text-[12px]">
-          <span className="text-white/30">Net to Architect</span>
-          <span className="text-white/70 font-medium">
+          <span className="text-white/50">Net to Architect</span>
+          <span className="text-white/85 font-medium">
             {formatCurrency(netValue, commission.currency)}
           </span>
         </div>
@@ -434,22 +434,22 @@ function CommissionSummaryCard({ commission }: { commission: Commission }) {
 
         {/* Contract status */}
         <div className="flex items-center justify-between text-[12px]">
-          <span className="text-white/30 flex items-center gap-1.5">
+          <span className="text-white/50 flex items-center gap-1.5">
             <IconContract />
             Contract
           </span>
-          <span className={commission.contractSignedAt ? 'text-emerald-400' : 'text-white/30'}>
+          <span className={commission.contractSignedAt ? 'text-emerald-400' : 'text-white/50'}>
             {commission.contractSignedAt ? 'Signed' : 'Pending'}
           </span>
         </div>
 
         {/* Start date */}
         <div className="flex items-center justify-between text-[12px]">
-          <span className="text-white/30 flex items-center gap-1.5">
+          <span className="text-white/50 flex items-center gap-1.5">
             <IconCalendar />
             Started
           </span>
-          <span className="text-white/50">{formatDate(commission.startedAt)}</span>
+          <span className="text-white/70">{formatDate(commission.startedAt)}</span>
         </div>
       </div>
     </div>
@@ -471,14 +471,14 @@ function PaymentSummaryCard({ commission }: { commission: Commission }) {
   );
 
   return (
-    <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-6 space-y-5">
-      <h3 className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">
+    <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-6 space-y-5">
+      <h3 className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">
         Payment Summary
       </h3>
 
       <div className="space-y-3">
         <div className="flex items-center justify-between text-[12px]">
-          <span className="text-white/30 flex items-center gap-1.5">
+          <span className="text-white/50 flex items-center gap-1.5">
             <IconEscrow />
             Total Paid
           </span>
@@ -487,8 +487,8 @@ function PaymentSummaryCard({ commission }: { commission: Commission }) {
           </span>
         </div>
         <div className="flex items-center justify-between text-[12px]">
-          <span className="text-white/30">Remaining</span>
-          <span className="text-white/70">
+          <span className="text-white/50">Remaining</span>
+          <span className="text-white/85">
             {formatCurrency(totalRemaining, commission.currency)}
           </span>
         </div>
@@ -496,12 +496,12 @@ function PaymentSummaryCard({ commission }: { commission: Commission }) {
           <>
             <div className="h-px bg-white/[0.06]" />
             <div className="flex items-center justify-between text-[12px]">
-              <span className="text-white/30">Next Milestone</span>
-              <span className="text-[#EBFA13]/80 font-medium">
+              <span className="text-white/50">Next Milestone</span>
+              <span className="text-[#FFFFFF]/80 font-medium">
                 {formatCurrency(nextMilestone.amount, commission.currency)}
               </span>
             </div>
-            <p className="text-[11px] text-white/25 truncate">{nextMilestone.title}</p>
+            <p className="text-[11px] text-white/45 truncate">{nextMilestone.title}</p>
           </>
         )}
       </div>
@@ -523,21 +523,21 @@ function QuickLinksCard({ commission, userRole }: { commission: Commission; user
           href={commission.contractUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between bg-[#111111] border border-white/[0.06] rounded-xl px-5 py-3.5 hover:border-white/[0.12] transition-colors group"
+          className="flex items-center justify-between bg-[#111111] border border-white/[0.10] rounded-xl px-5 py-3.5 hover:border-white/[0.12] transition-colors group"
         >
-          <span className="flex items-center gap-2 text-[13px] text-white/70 group-hover:text-white transition-colors">
+          <span className="flex items-center gap-2 text-[13px] text-white/85 group-hover:text-white transition-colors">
             <IconContract />
             View Contract
           </span>
-          <span className="text-white/20 group-hover:text-white/40 transition-colors">
+          <span className="text-white/40 group-hover:text-white/60 transition-colors">
             <IconArrowRight />
           </span>
         </a>
       )}
 
       {!commission.contractUrl && (
-        <div className="flex items-center justify-between bg-[#111111] border border-white/[0.06] rounded-xl px-5 py-3.5 opacity-50 cursor-not-allowed">
-          <span className="flex items-center gap-2 text-[13px] text-white/40">
+        <div className="flex items-center justify-between bg-[#111111] border border-white/[0.10] rounded-xl px-5 py-3.5 opacity-50 cursor-not-allowed">
+          <span className="flex items-center gap-2 text-[13px] text-white/60">
             <IconContract />
             Contract Not Available
           </span>
@@ -546,13 +546,13 @@ function QuickLinksCard({ commission, userRole }: { commission: Commission; user
 
       <a
         href={messagesHref}
-        className="flex items-center justify-between bg-[#111111] border border-white/[0.06] rounded-xl px-5 py-3.5 hover:border-[#EBFA13]/30 hover:bg-[#EBFA13]/[0.03] transition-all group"
+        className="flex items-center justify-between bg-[#111111] border border-white/[0.10] rounded-xl px-5 py-3.5 hover:border-[#FFFFFF]/30 hover:bg-[#FFFFFF]/[0.03] transition-all group"
       >
-        <span className="flex items-center gap-2 text-[13px] text-white/70 group-hover:text-white transition-colors">
+        <span className="flex items-center gap-2 text-[13px] text-white/85 group-hover:text-white transition-colors">
           <IconMessage />
           Messages
         </span>
-        <span className="text-white/20 group-hover:text-[#EBFA13] transition-colors">
+        <span className="text-white/40 group-hover:text-[#FFFFFF] transition-colors">
           <IconArrowRight />
         </span>
       </a>
@@ -581,8 +581,8 @@ function CommissionListItem({
       onClick={onClick}
       className={`w-full text-left bg-[#111111] border rounded-xl px-5 py-4 transition-all ${
         isSelected
-          ? 'border-[#EBFA13]/40 bg-[#EBFA13]/[0.03]'
-          : 'border-white/[0.06] hover:border-white/[0.12]'
+          ? 'border-[#FFFFFF]/40 bg-[#FFFFFF]/[0.03]'
+          : 'border-white/[0.10] hover:border-white/[0.12]'
       }`}
     >
       <div className="flex items-start justify-between gap-3">
@@ -590,7 +590,7 @@ function CommissionListItem({
           <p className="text-[13px] font-medium text-white truncate">
             {commission.competition.title}
           </p>
-          <p className="text-[11px] text-white/25 mt-0.5 truncate">
+          <p className="text-[11px] text-white/45 mt-0.5 truncate">
             {commission.submission.title}
           </p>
         </div>
@@ -598,8 +598,8 @@ function CommissionListItem({
           {formatStatusLabel(commission.status)}
         </span>
       </div>
-      <div className="flex items-center gap-4 mt-2 text-[10px] text-white/20 font-mono">
-        <span className="text-[#EBFA13]/70">
+      <div className="flex items-center gap-4 mt-2 text-[10px] text-white/40 font-mono">
+        <span className="text-[#FFFFFF]/70">
           {formatCurrency(commission.totalValue, commission.currency)}
         </span>
         <span>
@@ -684,10 +684,10 @@ export default function CommissionDetail({ userId, userRole }: CommissionDetailP
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <p className="text-white/40 text-sm">{error}</p>
+          <p className="text-white/60 text-sm">{error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="text-[#EBFA13] text-sm hover:underline"
+            className="text-[#FFFFFF] text-sm hover:underline"
           >
             Retry
           </button>
@@ -724,12 +724,12 @@ export default function CommissionDetail({ userId, userRole }: CommissionDetailP
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-4">
-          <div className="mx-auto w-12 h-12 rounded-full bg-white/[0.04] flex items-center justify-center text-white/15">
+          <div className="mx-auto w-12 h-12 rounded-full bg-white/[0.04] flex items-center justify-center text-white/30">
             <IconContract />
           </div>
           <div className="space-y-1">
-            <p className="text-[14px] text-white/50">No commissions yet</p>
-            <p className="text-[12px] text-white/20 max-w-[320px]">
+            <p className="text-[14px] text-white/70">No commissions yet</p>
+            <p className="text-[12px] text-white/40 max-w-[320px]">
               {userRole === 'architect'
                 ? 'Win a competition to receive your first commission from a client.'
                 : 'Select a winning architect from one of your competitions to start a commission.'}
@@ -754,7 +754,7 @@ export default function CommissionDetail({ userId, userRole }: CommissionDetailP
       {/* ─── Commission selector (if multiple) ─── */}
       {commissions.length > 1 && (
         <div className="space-y-3">
-          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">
+          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">
             Your Commissions ({commissions.length})
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -780,10 +780,10 @@ export default function CommissionDetail({ userId, userRole }: CommissionDetailP
             {formatStatusLabel(commission.status)}
           </span>
         </div>
-        <p className="text-[12px] text-white/25">
+        <p className="text-[12px] text-white/45">
           {commission.submission.title}
-          <span className="mx-2 text-white/10">|</span>
-          <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-white/15">
+          <span className="mx-2 text-white/25">|</span>
+          <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-white/30">
             {commission.competition.type}
           </span>
         </p>

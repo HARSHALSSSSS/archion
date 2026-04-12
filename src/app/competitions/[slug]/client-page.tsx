@@ -61,11 +61,11 @@ function safeJsonParse<T>(str: string | null, fallback: T): T {
 
 function typeColor(type: string) {
   switch (type) {
-    case 'realization': return 'border-[#EBFA13]/40 text-[#EBFA13]';
+    case 'realization': return 'border-[#FFFFFF]/40 text-[#FFFFFF]';
     case 'ideas': return 'border-[#22d3ee]/40 text-[#22d3ee]';
     case 'student': return 'border-[#a78bfa]/40 text-[#a78bfa]';
-    case 'invited': return 'border-white/30 text-white/60';
-    default: return 'border-white/20 text-white/40';
+    case 'invited': return 'border-white/30 text-white/80';
+    default: return 'border-white/20 text-white/60';
   }
 }
 
@@ -106,8 +106,8 @@ export default function CompetitionDetailPage() {
         <Navbar />
         <div className="flex-1 flex items-center justify-center pt-40">
           <div className="flex flex-col items-center gap-4">
-            <div className="h-8 w-8 border-2 border-white/20 border-t-[#EBFA13] rounded-full animate-spin" />
-            <span className="font-mono text-[10px] text-white/30 uppercase tracking-[0.15em]">Loading competition</span>
+            <div className="h-8 w-8 border-2 border-white/20 border-t-[#FFFFFF] rounded-full animate-spin" />
+            <span className="font-mono text-[10px] text-white/50 uppercase tracking-[0.15em]">Loading competition</span>
           </div>
         </div>
       </div>
@@ -121,8 +121,8 @@ export default function CompetitionDetailPage() {
         <div className="flex-1 flex items-center justify-center pt-40">
           <div className="flex flex-col items-center gap-4 text-center">
             <span className="font-mono text-[80px] font-light text-white/[0.06]">404</span>
-            <p className="text-white/50 text-[14px]">Competition not found</p>
-            <a href="/competitions" className="text-[#EBFA13] text-[12px] font-mono uppercase tracking-[0.12em] mt-4 hover:underline">
+            <p className="text-white/70 text-[14px]">Competition not found</p>
+            <a href="/competitions" className="text-[#FFFFFF] text-[12px] font-mono uppercase tracking-[0.12em] mt-4 hover:underline">
               Back to competitions
             </a>
           </div>
@@ -140,10 +140,10 @@ export default function CompetitionDetailPage() {
         {comp.bannerUrl && (
           <img src={comp.bannerUrl} alt={comp.title} className="absolute inset-0 w-full h-full object-cover" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
         <div className="relative z-10 flex flex-col justify-end h-full min-h-[50vh] px-5 sm:px-10 lg:px-14 pb-12 pt-40">
           <div className="max-w-[1280px] mx-auto w-full">
-            <a href="/competitions" className="inline-flex items-center gap-2 text-white/40 hover:text-white/70 text-[11px] font-mono uppercase tracking-[0.12em] mb-8 transition-colors">
+            <a href="/competitions" className="inline-flex items-center gap-2 text-white/60 hover:text-white/85 text-[11px] font-mono uppercase tracking-[0.12em] mb-8 transition-colors">
               <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M10.5 6H1.5M5 2.5L1.5 6L5 9.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
               All Competitions
             </a>
@@ -152,15 +152,15 @@ export default function CompetitionDetailPage() {
                 {comp.type}
               </span>
               {comp.source !== 'archion' && (
-                <span className="text-[9px] font-mono text-white/30 uppercase tracking-[0.1em]">via {comp.source.replace('_', ' ')}</span>
+                <span className="text-[9px] font-mono text-white/50 uppercase tracking-[0.1em]">via {comp.source.replace('_', ' ')}</span>
               )}
             </div>
             <h1 className="font-serif text-white leading-[1.08] tracking-[-0.025em] max-w-[800px]" style={{ fontSize: 'clamp(1.8rem, 3.5vw, 3rem)' }}>
               {comp.title}
             </h1>
             {comp.organizerName && (
-              <p className="mt-4 font-mono text-[11px] text-white/40 uppercase tracking-[0.12em]">
-                Organized by {comp.organizerUrl ? <a href={comp.organizerUrl} target="_blank" rel="noopener" className="text-white/60 hover:text-white/80 transition-colors">{comp.organizerName}</a> : comp.organizerName}
+              <p className="mt-4 font-mono text-[11px] text-white/60 uppercase tracking-[0.12em]">
+                Organized by {comp.organizerUrl ? <a href={comp.organizerUrl} target="_blank" rel="noopener" className="text-white/80 hover:text-white/90 transition-colors">{comp.organizerName}</a> : comp.organizerName}
               </p>
             )}
           </div>
@@ -168,7 +168,7 @@ export default function CompetitionDetailPage() {
       </section>
 
       {/* Content */}
-      <section className="w-full bg-[#0a0a0a] border-t border-white/[0.06]">
+      <section className="w-full bg-[#0a0a0a] border-t border-white/[0.10]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16">
           <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
 
@@ -176,48 +176,48 @@ export default function CompetitionDetailPage() {
             <div className="w-full lg:w-[60%]">
               {/* Description */}
               <div className="mb-10">
-                <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-4">About This Competition</p>
-                <p className="text-[14px] text-white/60 leading-[1.8] font-light">{comp.description}</p>
+                <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-4">About This Competition</p>
+                <p className="text-[14px] text-white/80 leading-[1.8] font-light">{comp.description}</p>
               </div>
 
               {/* Full brief */}
               {comp.brief && (
                 <div className="mb-10">
-                  <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-4">Full Brief</p>
-                  <div className="text-[13px] text-white/50 leading-[1.85] font-light whitespace-pre-line">{comp.brief}</div>
+                  <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-4">Full Brief</p>
+                  <div className="text-[13px] text-white/70 leading-[1.85] font-light whitespace-pre-line">{comp.brief}</div>
                 </div>
               )}
 
               {/* Evaluation criteria */}
               {criteria.length > 0 && (
                 <div className="mb-10">
-                  <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-6">Evaluation Criteria</p>
+                  <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-6">Evaluation Criteria</p>
                   <div className="flex flex-col gap-4">
                     {criteria.map((c, i) => (
                       <div key={i} className="flex flex-col gap-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-[13px] text-white/70 font-medium">{c.name}</span>
-                          <span className="font-mono text-[11px] text-[#EBFA13]">{c.weight}%</span>
+                          <span className="text-[13px] text-white/85 font-medium">{c.name}</span>
+                          <span className="font-mono text-[11px] text-[#FFFFFF]">{c.weight}%</span>
                         </div>
                         <div className="h-1 bg-white/[0.06] rounded-full overflow-hidden">
-                          <div className="h-full bg-[#EBFA13]/40 rounded-full" style={{ width: `${c.weight}%` }} />
+                          <div className="h-full bg-[#FFFFFF]/40 rounded-full" style={{ width: `${c.weight}%` }} />
                         </div>
-                        {c.description && <p className="text-[11px] text-white/30 font-light">{c.description}</p>}
+                        {c.description && <p className="text-[11px] text-white/50 font-light">{c.description}</p>}
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              {/* Jury */}
+              {/* Panel */}
               {jury.length > 0 && (
                 <div className="mb-10">
-                  <p className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase mb-6">Jury</p>
+                  <p className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase mb-6">Panel</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {jury.map((j, i) => (
-                      <div key={i} className="flex flex-col gap-1 rounded-xl border border-white/[0.08] bg-[#111111] px-5 py-4">
+                      <div key={i} className="flex flex-col gap-1 rounded-xl border border-white/[0.12] bg-[#111111] px-5 py-4">
                         <span className="text-[14px] text-white font-medium">{j.name}</span>
-                        <span className="text-[11px] text-white/35 font-light">{j.title}</span>
+                        <span className="text-[11px] text-white/55 font-light">{j.title}</span>
                       </div>
                     ))}
                   </div>
@@ -228,7 +228,7 @@ export default function CompetitionDetailPage() {
               {tags.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {tags.map(tag => (
-                    <span key={tag} className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 text-[10px] font-mono text-white/35 uppercase tracking-[0.08em]">{tag}</span>
+                    <span key={tag} className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 text-[10px] font-mono text-white/55 uppercase tracking-[0.08em]">{tag}</span>
                   ))}
                 </div>
               )}
@@ -236,9 +236,9 @@ export default function CompetitionDetailPage() {
 
             {/* Right column — sidebar */}
             <div className="w-full lg:w-[40%]">
-              <div className="lg:sticky lg:top-8 rounded-2xl border border-white/[0.08] bg-[#111111] overflow-hidden">
+              <div className="lg:sticky lg:top-8 rounded-2xl border border-white/[0.12] bg-[#111111] overflow-hidden">
                 {/* Deadline banner */}
-                <div className="bg-[#EBFA13] px-6 py-4">
+                <div className="bg-[#FFFFFF] px-6 py-4">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-black/60">Submission Deadline</span>
                     <span className="font-mono text-[13px] font-bold text-black">{daysUntil(comp.submissionDeadline)}</span>
@@ -249,19 +249,19 @@ export default function CompetitionDetailPage() {
                 <div className="px-6 py-6 flex flex-col gap-5">
                   {/* Prize */}
                   <div>
-                    <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em]">Total Prize Pool</span>
+                    <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.15em]">Total Prize Pool</span>
                     <p className="text-[24px] font-light text-white tracking-[-0.02em] mt-1">{formatCurrency(comp.prizeTotal, comp.prizeCurrency)}</p>
                   </div>
 
                   {/* Prize breakdown */}
                   {prizes.length > 0 && (
-                    <div className="border-t border-white/[0.06] pt-4">
-                      <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em]">Prize Breakdown</span>
+                    <div className="border-t border-white/[0.10] pt-4">
+                      <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.15em]">Prize Breakdown</span>
                       <div className="flex flex-col gap-2 mt-3">
                         {prizes.map((p, i) => (
                           <div key={i} className="flex items-center justify-between">
-                            <span className="text-[12px] text-white/50">{p.place}</span>
-                            <span className="text-[12px] font-medium text-white/80">{formatCurrency(p.amount, comp.prizeCurrency)}</span>
+                            <span className="text-[12px] text-white/70">{p.place}</span>
+                            <span className="text-[12px] font-medium text-white/90">{formatCurrency(p.amount, comp.prizeCurrency)}</span>
                           </div>
                         ))}
                       </div>
@@ -269,48 +269,48 @@ export default function CompetitionDetailPage() {
                   )}
 
                   {/* Key dates */}
-                  <div className="border-t border-white/[0.06] pt-4">
-                    <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em]">Key Dates</span>
+                  <div className="border-t border-white/[0.10] pt-4">
+                    <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.15em]">Key Dates</span>
                     <div className="flex flex-col gap-2 mt-3">
                       {comp.registrationOpens && (
                         <div className="flex items-center justify-between">
-                          <span className="text-[12px] text-white/40">Registration Opens</span>
-                          <span className="text-[11px] font-mono text-white/60">{formatDate(comp.registrationOpens)}</span>
+                          <span className="text-[12px] text-white/60">Registration Opens</span>
+                          <span className="text-[11px] font-mono text-white/80">{formatDate(comp.registrationOpens)}</span>
                         </div>
                       )}
                       <div className="flex items-center justify-between">
-                        <span className="text-[12px] text-white/40">Submission Deadline</span>
-                        <span className="text-[11px] font-mono text-white/60">{formatDate(comp.submissionDeadline)}</span>
+                        <span className="text-[12px] text-white/60">Submission Deadline</span>
+                        <span className="text-[11px] font-mono text-white/80">{formatDate(comp.submissionDeadline)}</span>
                       </div>
                       {comp.resultsDate && (
                         <div className="flex items-center justify-between">
-                          <span className="text-[12px] text-white/40">Results</span>
-                          <span className="text-[11px] font-mono text-white/60">{formatDate(comp.resultsDate)}</span>
+                          <span className="text-[12px] text-white/60">Results</span>
+                          <span className="text-[11px] font-mono text-white/80">{formatDate(comp.resultsDate)}</span>
                         </div>
                       )}
                     </div>
                   </div>
 
                   {/* Details */}
-                  <div className="border-t border-white/[0.06] pt-4 flex flex-col gap-2">
+                  <div className="border-t border-white/[0.10] pt-4 flex flex-col gap-2">
                     {comp.location && (
                       <div className="flex items-center justify-between">
-                        <span className="text-[12px] text-white/40">Location</span>
-                        <span className="text-[12px] text-white/70">{comp.location}</span>
+                        <span className="text-[12px] text-white/60">Location</span>
+                        <span className="text-[12px] text-white/85">{comp.location}</span>
                       </div>
                     )}
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] text-white/40">Entry Fee</span>
-                      <span className="text-[12px] text-white/70">{comp.entryFee > 0 ? formatCurrency(comp.entryFee, comp.prizeCurrency) : 'Free'}</span>
+                      <span className="text-[12px] text-white/60">Entry Fee</span>
+                      <span className="text-[12px] text-white/85">{comp.entryFee > 0 ? formatCurrency(comp.entryFee, comp.prizeCurrency) : 'Free'}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] text-white/40">Discipline</span>
-                      <span className="text-[12px] text-white/70 capitalize">{comp.discipline}</span>
+                      <span className="text-[12px] text-white/60">Discipline</span>
+                      <span className="text-[12px] text-white/85 capitalize">{comp.discipline}</span>
                     </div>
                   </div>
 
                   {/* CTA */}
-                  <a href={`/dashboard/competitions/${comp.id}/submit`} className="mt-2 inline-flex items-center justify-center gap-3 bg-[#EBFA13] hover:bg-white text-black text-[11px] tracking-[0.18em] uppercase font-semibold px-6 py-3.5 rounded-full transition-all duration-300 w-full text-center">
+                  <a href={`/dashboard/competitions/${comp.id}/submit`} className="btn-primary mt-2 w-full justify-center">
                     Apply Now
                     <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M1.5 6H10.5M7 2.5L10.5 6L7 9.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </a>

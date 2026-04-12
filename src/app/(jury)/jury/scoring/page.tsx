@@ -88,8 +88,8 @@ function ScoringSlider({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-[12px] font-medium text-white/60">{label}</span>
-        <span className="font-mono text-[13px] font-semibold text-[#EBFA13]">{value}</span>
+        <span className="text-[12px] font-medium text-white/80">{label}</span>
+        <span className="font-mono text-[13px] font-semibold text-[#FFFFFF]">{value}</span>
       </div>
       <div className="relative">
         <input
@@ -101,7 +101,7 @@ function ScoringSlider({
           onChange={(e) => onChange(parseInt(e.target.value, 10))}
           className="scoring-slider w-full h-2 appearance-none rounded-full outline-none cursor-pointer"
           style={{
-            background: `linear-gradient(to right, #EBFA13 0%, #EBFA13 ${pct}%, rgba(255,255,255,0.06) ${pct}%, rgba(255,255,255,0.06) 100%)`,
+            background: `linear-gradient(to right, #FFFFFF 0%, #FFFFFF ${pct}%, rgba(255,255,255,0.06) ${pct}%, rgba(255,255,255,0.06) 100%)`,
           }}
         />
         {/* Tick marks */}
@@ -109,7 +109,7 @@ function ScoringSlider({
           {Array.from({ length: 10 }, (_, i) => (
             <span
               key={i}
-              className={`text-[8px] font-mono ${i + 1 === value ? 'text-[#EBFA13]' : 'text-white/10'}`}
+              className={`text-[8px] font-mono ${i + 1 === value ? 'text-[#FFFFFF]' : 'text-white/25'}`}
             >
               {i + 1}
             </span>
@@ -254,12 +254,12 @@ export default function ScoringPage() {
       <div className="w-full max-w-[1280px] mx-auto px-6 lg:px-10 py-8 space-y-6">
         <Skeleton className="h-7 w-48" />
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_0.65fr] gap-6">
-          <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-6 space-y-4">
+          <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-6 space-y-4">
             <Skeleton className="h-5 w-32" />
             <Skeleton className="h-4 w-64" />
             <Skeleton className="h-40 w-full" />
           </div>
-          <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-6 space-y-4">
+          <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-6 space-y-4">
             <Skeleton className="h-5 w-28" />
             {[0, 1, 2, 3, 4].map((i) => (
               <div key={i} className="space-y-2">
@@ -278,8 +278,8 @@ export default function ScoringPage() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <p className="text-white/40 text-sm">{error}</p>
-          <button onClick={() => { setError(null); fetchSubmissions(); }} className="text-[#EBFA13] text-sm hover:underline">
+          <p className="text-white/60 text-sm">{error}</p>
+          <button onClick={() => { setError(null); fetchSubmissions(); }} className="text-[#FFFFFF] text-sm hover:underline">
             Retry
           </button>
         </div>
@@ -292,13 +292,13 @@ export default function ScoringPage() {
     return (
       <div className="w-full max-w-[1280px] mx-auto px-6 lg:px-10 py-8">
         <h1 className="text-[24px] font-light text-white tracking-[-0.02em] mb-8">Scoring Queue</h1>
-        <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-12 text-center">
+        <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-12 text-center">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-auto mb-4 text-white/[0.06]">
             <circle cx="20" cy="20" r="16" stroke="currentColor" strokeWidth="1.5"/>
             <path d="M14 20l4 4 8-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
-          <p className="text-[15px] text-white/30 mb-1">All caught up</p>
-          <p className="text-[12px] text-white/15">No submissions are waiting for review right now.</p>
+          <p className="text-[15px] text-white/50 mb-1">All caught up</p>
+          <p className="text-[12px] text-white/30">No submissions are waiting for review right now.</p>
         </div>
       </div>
     );
@@ -311,7 +311,7 @@ export default function ScoringPage() {
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
           <h1 className="text-[24px] font-light text-white tracking-[-0.02em]">Scoring Queue</h1>
-          <p className="font-mono text-[11px] tracking-[0.08em] text-white/25 uppercase mt-1">
+          <p className="font-mono text-[11px] tracking-[0.08em] text-white/45 uppercase mt-1">
             {reviewedCount} of {totalPending} reviewed this session
           </p>
         </div>
@@ -320,18 +320,18 @@ export default function ScoringPage() {
           <button
             onClick={goToPrev}
             disabled={currentIndex === 0}
-            className="flex items-center gap-1 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-[12px] text-white/50 transition-colors hover:border-white/[0.15] hover:text-white/80 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex items-center gap-1 rounded-lg border border-white/[0.12] bg-white/[0.02] px-3 py-2 text-[12px] text-white/70 transition-colors hover:border-white/[0.15] hover:text-white/90 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <IconChevronLeft />
             <span>Previous</span>
           </button>
-          <span className="font-mono text-[11px] text-white/30 px-2">
+          <span className="font-mono text-[11px] text-white/50 px-2">
             {currentIndex + 1} / {totalPending}
           </span>
           <button
             onClick={goToNext}
             disabled={currentIndex >= submissions.length - 1}
-            className="flex items-center gap-1 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-[12px] text-white/50 transition-colors hover:border-white/[0.15] hover:text-white/80 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex items-center gap-1 rounded-lg border border-white/[0.12] bg-white/[0.02] px-3 py-2 text-[12px] text-white/70 transition-colors hover:border-white/[0.15] hover:text-white/90 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <span>Next</span>
             <IconChevronRight />
@@ -346,14 +346,14 @@ export default function ScoringPage() {
           {/* ═══ LEFT: Submission Viewer (60%) ═══ */}
           <div className="space-y-4">
             {/* Submission Header Card */}
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-6">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-6">
               {/* Anonymous code */}
               <div className="flex items-center gap-3 mb-4">
-                <span className="font-mono text-[18px] font-bold text-[#EBFA13] tracking-[0.04em]">
+                <span className="font-mono text-[18px] font-bold text-[#FFFFFF] tracking-[0.04em]">
                   {current.anonymousCode || current.id.slice(0, 8).toUpperCase()}
                 </span>
                 {scoredIds.has(current.id) && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#EBFA13]/15 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#EBFA13]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF]/15 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#FFFFFF]">
                     Scored
                   </span>
                 )}
@@ -365,25 +365,25 @@ export default function ScoringPage() {
               </h2>
 
               {/* Description */}
-              <p className="text-[13px] text-white/40 leading-[1.7]">
+              <p className="text-[13px] text-white/60 leading-[1.7]">
                 {current.description || 'No description provided for this submission.'}
               </p>
             </div>
 
             {/* File List */}
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-4">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-4">
                 Submitted Files
               </p>
               <div className="space-y-2">
                 {['Design_Drawings.pdf', 'Floor_Plans.dwg', 'Renders_3D.zip', 'Project_Statement.pdf'].map((file) => (
                   <div
                     key={file}
-                    className="flex items-center gap-3 rounded-lg bg-white/[0.02] px-3 py-2.5 border border-white/[0.04]"
+                    className="flex items-center gap-3 rounded-lg bg-white/[0.02] px-3 py-2.5 border border-white/[0.12]"
                   >
-                    <span className="text-white/20 flex-shrink-0"><IconFile /></span>
-                    <span className="text-[12px] text-white/50 flex-1 truncate">{file}</span>
-                    <span className="font-mono text-[9px] text-white/15">
+                    <span className="text-white/40 flex-shrink-0"><IconFile /></span>
+                    <span className="text-[12px] text-white/70 flex-1 truncate">{file}</span>
+                    <span className="font-mono text-[9px] text-white/30">
                       {(Math.random() * 10 + 1).toFixed(1)} MB
                     </span>
                   </div>
@@ -392,17 +392,17 @@ export default function ScoringPage() {
             </div>
 
             {/* Competition Brief */}
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-3">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-3">
                 Competition Brief
               </p>
               <h3 className="text-[14px] font-medium text-white mb-2">{current.competition?.title || 'Competition'}</h3>
               <div className="flex items-center gap-2 mb-3">
-                <span className="inline-block rounded-full bg-white/[0.06] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-white/40">
+                <span className="inline-block rounded-full bg-white/[0.06] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-white/60">
                   {current.competition?.type || 'Open'}
                 </span>
               </div>
-              <p className="text-[12px] text-white/30 leading-[1.7]">
+              <p className="text-[12px] text-white/50 leading-[1.7]">
                 {current.competition?.brief || current.competition?.description || 'Evaluate this submission based on design quality, innovation, feasibility, sustainability, and presentation. Consider how well the design responds to the brief requirements and site context.'}
               </p>
             </div>
@@ -412,8 +412,8 @@ export default function ScoringPage() {
           <div className="space-y-4">
 
             {/* Scores */}
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-6">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-6">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-6">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-6">
                 Evaluation Criteria
               </p>
 
@@ -446,12 +446,12 @@ export default function ScoringPage() {
               </div>
 
               {/* Total Score */}
-              <div className="mt-6 pt-5 border-t border-white/[0.06]">
+              <div className="mt-6 pt-5 border-t border-white/[0.10]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[13px] font-medium text-white/60">Total Score</span>
-                  <span className="font-mono text-[24px] font-bold text-[#EBFA13]">
+                  <span className="text-[13px] font-medium text-white/80">Total Score</span>
+                  <span className="font-mono text-[24px] font-bold text-[#FFFFFF]">
                     {totalScore}
-                    <span className="text-[13px] text-white/20 ml-1">/ 10</span>
+                    <span className="text-[13px] text-white/40 ml-1">/ 10</span>
                   </span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden mt-3">
@@ -459,7 +459,7 @@ export default function ScoringPage() {
                     className="h-full rounded-full transition-all duration-300 ease-out"
                     style={{
                       width: `${(totalScore / 10) * 100}%`,
-                      background: totalScore >= 7 ? '#EBFA13' : totalScore >= 4 ? '#f59e0b' : '#ef4444',
+                      background: totalScore >= 7 ? '#FFFFFF' : totalScore >= 4 ? '#f59e0b' : '#ef4444',
                     }}
                   />
                 </div>
@@ -467,8 +467,8 @@ export default function ScoringPage() {
             </div>
 
             {/* Comments */}
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-6">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-3">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-6">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-3">
                 Comments
               </p>
               <textarea
@@ -476,7 +476,7 @@ export default function ScoringPage() {
                 onChange={(e) => setComments(e.target.value)}
                 placeholder="Add your evaluation notes and feedback..."
                 rows={5}
-                className="w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-3 text-[13px] text-white/70 placeholder:text-white/20 outline-none resize-none transition-colors focus:border-white/[0.2] leading-relaxed"
+                className="w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-3 text-[13px] text-white/85 placeholder:text-white/40 outline-none resize-none transition-colors focus:border-white/[0.2] leading-relaxed"
               />
             </div>
 
@@ -486,10 +486,10 @@ export default function ScoringPage() {
               disabled={submitting || submitted}
               className={`w-full flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[13px] font-semibold tracking-[0.04em] transition-all ${
                 submitted
-                  ? 'bg-[#EBFA13]/20 text-[#EBFA13] cursor-default'
+                  ? 'bg-[#FFFFFF]/20 text-[#FFFFFF] cursor-default'
                   : submitting
-                  ? 'bg-[#EBFA13]/50 text-black/60 cursor-wait'
-                  : 'bg-[#EBFA13] text-black hover:bg-[#d9e812]'
+                  ? 'bg-[#FFFFFF]/50 text-black/60 cursor-wait'
+                  : 'bg-[#FFFFFF] text-black hover:bg-[#E5E5E5]'
               }`}
             >
               {submitted ? (
@@ -521,23 +521,23 @@ export default function ScoringPage() {
           width: 18px;
           height: 18px;
           border-radius: 50%;
-          background: #EBFA13;
+          background: #FFFFFF;
           cursor: pointer;
           border: 2px solid #0a0a0a;
-          box-shadow: 0 0 0 3px rgba(235, 250, 19, 0.2);
+          box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
           transition: box-shadow 0.15s ease;
         }
         .scoring-slider::-webkit-slider-thumb:hover {
-          box-shadow: 0 0 0 5px rgba(235, 250, 19, 0.3);
+          box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.3);
         }
         .scoring-slider::-moz-range-thumb {
           width: 18px;
           height: 18px;
           border-radius: 50%;
-          background: #EBFA13;
+          background: #FFFFFF;
           cursor: pointer;
           border: 2px solid #0a0a0a;
-          box-shadow: 0 0 0 3px rgba(235, 250, 19, 0.2);
+          box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
         }
         .scoring-slider::-moz-range-track {
           height: 8px;

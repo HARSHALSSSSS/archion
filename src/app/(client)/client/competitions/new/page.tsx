@@ -104,8 +104,8 @@ const CheckIcon = () => (
 
 const SuccessIcon = () => (
   <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-    <circle cx="24" cy="24" r="22" stroke="#EBFA13" strokeWidth="1.5" />
-    <path d="M15 24.5l6 6L33 18" stroke="#EBFA13" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="24" cy="24" r="22" stroke="#FFFFFF" strokeWidth="1.5" />
+    <path d="M15 24.5l6 6L33 18" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -121,7 +121,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
       aria-checked={checked}
       onClick={() => onChange(!checked)}
       className="relative inline-flex h-[22px] w-[40px] shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200"
-      style={{ backgroundColor: checked ? '#EBFA13' : 'rgba(255,255,255,0.1)' }}
+      style={{ backgroundColor: checked ? '#FFFFFF' : 'rgba(255,255,255,0.1)' }}
     >
       <span
         className="inline-block h-[16px] w-[16px] rounded-full bg-white shadow-sm transition-transform duration-200"
@@ -226,20 +226,20 @@ export default function CreateCompetitionPage() {
             <h2 className="text-[22px] font-semibold text-white tracking-[-0.02em]">
               Competition Published
             </h2>
-            <p className="text-[13px] text-white/40 leading-[1.7]">
+            <p className="text-[13px] text-white/60 leading-[1.7]">
               Your competition &ldquo;{form.title}&rdquo; has been created and is now live on the platform.
             </p>
           </div>
           <div className="flex items-center justify-center gap-3">
             <Link
               href="/client/competitions"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-[12px] font-medium text-white/60 transition-all hover:border-white/[0.2] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-[12px] font-medium text-white/80 transition-all hover:border-white/[0.2] hover:text-white"
             >
               View All Competitions
             </Link>
             <Link
               href="/client"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#EBFA13] px-5 py-2.5 text-[12px] font-semibold text-black transition-all hover:bg-[#d9e812]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#FFFFFF] px-5 py-2.5 text-[12px] font-semibold text-black transition-all hover:bg-[#E5E5E5]"
             >
               Back to Dashboard
             </Link>
@@ -250,9 +250,9 @@ export default function CreateCompetitionPage() {
   }
 
   /* Input field styling */
-  const inputClass = 'w-full rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/25 outline-none transition-colors focus:border-white/[0.2]';
-  const selectClass = 'w-full appearance-none rounded-lg border border-white/[0.08] bg-[#141414] px-4 py-2.5 text-[13px] text-white outline-none transition-colors focus:border-white/[0.2]';
-  const labelClass = 'mb-1.5 block text-[12px] font-medium text-white/50';
+  const inputClass = 'w-full rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white/[0.2]';
+  const selectClass = 'w-full appearance-none rounded-lg border border-white/[0.12] bg-[#141414] px-4 py-2.5 text-[13px] text-white outline-none transition-colors focus:border-white/[0.2]';
+  const labelClass = 'mb-1.5 block text-[12px] font-medium text-white/70';
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] p-6 sm:p-8 lg:p-10">
@@ -262,12 +262,12 @@ export default function CreateCompetitionPage() {
         <div className="mb-8">
           <Link
             href="/client/competitions"
-            className="inline-flex items-center gap-1 text-[12px] text-white/30 hover:text-white/50 transition-colors mb-4"
+            className="inline-flex items-center gap-1 text-[12px] text-white/50 hover:text-white/70 transition-colors mb-4"
           >
             <ChevronLeftIcon />
             Back to Competitions
           </Link>
-          <p className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase mb-2">
+          <p className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase mb-2">
             New Competition
           </p>
           <h1 className="text-[22px] sm:text-[26px] font-semibold text-white tracking-[-0.02em]">
@@ -291,20 +291,20 @@ export default function CreateCompetitionPage() {
                     <div
                       className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-semibold transition-all ${
                         isCompleted
-                          ? 'bg-[#EBFA13] text-black'
+                          ? 'bg-[#FFFFFF] text-black'
                           : isActive
                           ? 'bg-white/[0.1] text-white border border-white/[0.2]'
-                          : 'bg-white/[0.04] text-white/20'
+                          : 'bg-white/[0.04] text-white/40'
                       }`}
                     >
                       {isCompleted ? <CheckIcon /> : s.number}
                     </div>
-                    <span className={`hidden sm:block text-[11px] font-medium ${isActive ? 'text-white' : isCompleted ? 'text-white/50' : 'text-white/20'}`}>
+                    <span className={`hidden sm:block text-[11px] font-medium ${isActive ? 'text-white' : isCompleted ? 'text-white/70' : 'text-white/40'}`}>
                       {s.label}
                     </span>
                   </button>
                   {idx < STEPS.length - 1 && (
-                    <div className={`flex-1 h-px mx-3 transition-colors ${isCompleted ? 'bg-[#EBFA13]/40' : 'bg-white/[0.06]'}`} />
+                    <div className={`flex-1 h-px mx-3 transition-colors ${isCompleted ? 'bg-[#FFFFFF]/40' : 'bg-white/[0.06]'}`} />
                   )}
                 </div>
               );
@@ -313,12 +313,12 @@ export default function CreateCompetitionPage() {
         </div>
 
         {/* Step content */}
-        <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6 lg:p-8 mb-6">
+        <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6 lg:p-8 mb-6">
 
           {/* ── STEP 1: Basics ── */}
           {step === 1 && (
             <div className="space-y-6">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
                 Step 1 -- Basic Information
               </p>
 
@@ -343,14 +343,14 @@ export default function CreateCompetitionPage() {
                       onClick={() => updateField('type', t.value)}
                       className={`text-left rounded-xl border p-4 transition-all ${
                         form.type === t.value
-                          ? 'border-[#EBFA13]/50 bg-[#EBFA13]/[0.05]'
-                          : 'border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12]'
+                          ? 'border-[#FFFFFF]/50 bg-[#FFFFFF]/[0.05]'
+                          : 'border-white/[0.10] bg-white/[0.02] hover:border-white/[0.12]'
                       }`}
                     >
-                      <p className={`text-[13px] font-medium mb-1 ${form.type === t.value ? 'text-white' : 'text-white/60'}`}>
+                      <p className={`text-[13px] font-medium mb-1 ${form.type === t.value ? 'text-white' : 'text-white/80'}`}>
                         {t.label}
                       </p>
-                      <p className="text-[11px] text-white/25 leading-[1.5]">{t.description}</p>
+                      <p className="text-[11px] text-white/45 leading-[1.5]">{t.description}</p>
                     </button>
                   ))}
                 </div>
@@ -358,8 +358,8 @@ export default function CreateCompetitionPage() {
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-[12px] font-medium text-white/50">Description</label>
-                  <span className={`text-[11px] font-mono ${form.description.length > 1800 ? 'text-red-400/70' : 'text-white/20'}`}>
+                  <label className="text-[12px] font-medium text-white/70">Description</label>
+                  <span className={`text-[11px] font-mono ${form.description.length > 1800 ? 'text-red-400/70' : 'text-white/40'}`}>
                     {form.description.length}/2000
                   </span>
                 </div>
@@ -377,7 +377,7 @@ export default function CreateCompetitionPage() {
           {/* ── STEP 2: Details ── */}
           {step === 2 && (
             <div className="space-y-6">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
                 Step 2 -- Competition Details
               </p>
 
@@ -407,10 +407,10 @@ export default function CreateCompetitionPage() {
                 </div>
               </div>
 
-              <div className="border-t border-white/[0.06] my-2" />
+              <div className="border-t border-white/[0.10] my-2" />
 
               <div>
-                <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-4">
+                <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-4">
                   Prize Information
                 </p>
 
@@ -492,7 +492,7 @@ export default function CreateCompetitionPage() {
           {/* ── STEP 3: Timeline ── */}
           {step === 3 && (
             <div className="space-y-6">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
                 Step 3 -- Timeline
               </p>
 
@@ -505,7 +505,7 @@ export default function CreateCompetitionPage() {
                     onChange={e => updateField('registrationOpens', e.target.value)}
                     className={inputClass}
                   />
-                  <p className="text-[10px] text-white/20 mt-1.5">When participants can start registering</p>
+                  <p className="text-[10px] text-white/40 mt-1.5">When participants can start registering</p>
                 </div>
 
                 <div>
@@ -516,7 +516,7 @@ export default function CreateCompetitionPage() {
                     onChange={e => updateField('submissionDeadline', e.target.value)}
                     className={inputClass}
                   />
-                  <p className="text-[10px] text-white/20 mt-1.5">Final date for entries to be submitted</p>
+                  <p className="text-[10px] text-white/40 mt-1.5">Final date for entries to be submitted</p>
                 </div>
 
                 <div>
@@ -527,14 +527,14 @@ export default function CreateCompetitionPage() {
                     onChange={e => updateField('resultsDate', e.target.value)}
                     className={inputClass}
                   />
-                  <p className="text-[10px] text-white/20 mt-1.5">When winners will be announced</p>
+                  <p className="text-[10px] text-white/40 mt-1.5">When winners will be announced</p>
                 </div>
               </div>
 
               {/* Timeline visual */}
               {(form.registrationOpens || form.submissionDeadline || form.resultsDate) && (
-                <div className="mt-4 rounded-xl border border-white/[0.04] bg-white/[0.02] p-5">
-                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-4">Timeline Preview</p>
+                <div className="mt-4 rounded-xl border border-white/[0.12] bg-white/[0.02] p-5">
+                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-4">Timeline Preview</p>
                   <div className="flex items-center gap-0">
                     {[
                       { label: 'Registration', date: form.registrationOpens },
@@ -543,12 +543,12 @@ export default function CreateCompetitionPage() {
                     ].map((item, idx) => (
                       <div key={idx} className="flex items-center flex-1 last:flex-none">
                         <div className="flex flex-col items-center shrink-0">
-                          <div className={`w-3 h-3 rounded-full ${item.date ? 'bg-[#EBFA13]' : 'bg-white/[0.1]'}`} />
-                          <p className="text-[10px] text-white/40 mt-2 font-medium">{item.label}</p>
-                          <p className="text-[9px] text-white/20 font-mono">{item.date || '--'}</p>
+                          <div className={`w-3 h-3 rounded-full ${item.date ? 'bg-[#FFFFFF]' : 'bg-white/[0.1]'}`} />
+                          <p className="text-[10px] text-white/60 mt-2 font-medium">{item.label}</p>
+                          <p className="text-[9px] text-white/40 font-mono">{item.date || '--'}</p>
                         </div>
                         {idx < 2 && (
-                          <div className={`flex-1 h-px mx-2 ${item.date ? 'bg-[#EBFA13]/30' : 'bg-white/[0.06]'}`} />
+                          <div className={`flex-1 h-px mx-2 ${item.date ? 'bg-[#FFFFFF]/30' : 'bg-white/[0.06]'}`} />
                         )}
                       </div>
                     ))}
@@ -561,7 +561,7 @@ export default function CreateCompetitionPage() {
           {/* ── STEP 4: Requirements ── */}
           {step === 4 && (
             <div className="space-y-6">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
                 Step 4 -- Submission Requirements
               </p>
 
@@ -575,7 +575,7 @@ export default function CreateCompetitionPage() {
                     placeholder="PDF, DWG, JPG"
                     className={inputClass}
                   />
-                  <p className="text-[10px] text-white/20 mt-1.5">Comma-separated list of file extensions</p>
+                  <p className="text-[10px] text-white/40 mt-1.5">Comma-separated list of file extensions</p>
                 </div>
                 <div>
                   <label className={labelClass}>Max File Size (MB)</label>
@@ -599,17 +599,17 @@ export default function CreateCompetitionPage() {
                   placeholder="e.g. A1 Landscape, 2 boards max"
                   className={inputClass}
                 />
-                <p className="text-[10px] text-white/20 mt-1.5">Presentation board size and format requirements</p>
+                <p className="text-[10px] text-white/40 mt-1.5">Presentation board size and format requirements</p>
               </div>
 
-              <div className="border-t border-white/[0.06] my-2" />
+              <div className="border-t border-white/[0.10] my-2" />
 
               <div className="flex items-center justify-between py-2">
                 <div className="pr-6">
                   <h4 className="text-[13px] font-medium text-white mb-1">
                     Anonymous Submissions
                   </h4>
-                  <p className="text-[11px] text-white/25 leading-[1.5]">
+                  <p className="text-[11px] text-white/45 leading-[1.5]">
                     Require all entries to be anonymized with no identifying information visible to judges during review.
                   </p>
                 </div>
@@ -624,60 +624,60 @@ export default function CreateCompetitionPage() {
           {/* ── STEP 5: Review ── */}
           {step === 5 && (
             <div className="space-y-6">
-              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+              <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
                 Step 5 -- Review & Publish
               </p>
 
-              <p className="text-[13px] text-white/40 leading-[1.7]">
+              <p className="text-[13px] text-white/60 leading-[1.7]">
                 Please review all details before publishing. Your competition will go live immediately.
               </p>
 
               {/* Basics summary */}
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 space-y-3">
+              <div className="rounded-xl border border-white/[0.10] bg-white/[0.02] p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Basics</p>
-                  <button onClick={() => setStep(1)} className="text-[11px] text-[#EBFA13]/70 hover:text-[#EBFA13] transition-colors">Edit</button>
+                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Basics</p>
+                  <button onClick={() => setStep(1)} className="text-[11px] text-[#FFFFFF]/70 hover:text-[#FFFFFF] transition-colors">Edit</button>
                 </div>
                 <div className="space-y-2">
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Title</span>
-                    <span className="text-[13px] text-white/80">{form.title || '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Title</span>
+                    <span className="text-[13px] text-white/90">{form.title || '--'}</span>
                   </div>
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Type</span>
-                    <span className="text-[13px] text-white/80 capitalize">{form.type || '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Type</span>
+                    <span className="text-[13px] text-white/90 capitalize">{form.type || '--'}</span>
                   </div>
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Description</span>
-                    <span className="text-[13px] text-white/60 line-clamp-3">{form.description || '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Description</span>
+                    <span className="text-[13px] text-white/80 line-clamp-3">{form.description || '--'}</span>
                   </div>
                 </div>
               </div>
 
               {/* Details summary */}
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 space-y-3">
+              <div className="rounded-xl border border-white/[0.10] bg-white/[0.02] p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Details</p>
-                  <button onClick={() => setStep(2)} className="text-[11px] text-[#EBFA13]/70 hover:text-[#EBFA13] transition-colors">Edit</button>
+                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Details</p>
+                  <button onClick={() => setStep(2)} className="text-[11px] text-[#FFFFFF]/70 hover:text-[#FFFFFF] transition-colors">Edit</button>
                 </div>
                 <div className="space-y-2">
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Location</span>
-                    <span className="text-[13px] text-white/80">{form.location || '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Location</span>
+                    <span className="text-[13px] text-white/90">{form.location || '--'}</span>
                   </div>
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Discipline</span>
-                    <span className="text-[13px] text-white/80">{form.discipline || '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Discipline</span>
+                    <span className="text-[13px] text-white/90">{form.discipline || '--'}</span>
                   </div>
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Prize Total</span>
-                    <span className="text-[13px] text-[#EBFA13]/80 font-mono">
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Prize Total</span>
+                    <span className="text-[13px] text-[#FFFFFF]/80 font-mono">
                       {formatCurrency(form.prizeTotal, form.prizeCurrency)}
                     </span>
                   </div>
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Entry Fee</span>
-                    <span className="text-[13px] text-white/80">
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Entry Fee</span>
+                    <span className="text-[13px] text-white/90">
                       {form.entryFee && parseFloat(form.entryFee) > 0 ? formatCurrency(form.entryFee, form.prizeCurrency) : 'Free'}
                     </span>
                   </div>
@@ -685,49 +685,49 @@ export default function CreateCompetitionPage() {
               </div>
 
               {/* Timeline summary */}
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 space-y-3">
+              <div className="rounded-xl border border-white/[0.10] bg-white/[0.02] p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Timeline</p>
-                  <button onClick={() => setStep(3)} className="text-[11px] text-[#EBFA13]/70 hover:text-[#EBFA13] transition-colors">Edit</button>
+                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Timeline</p>
+                  <button onClick={() => setStep(3)} className="text-[11px] text-[#FFFFFF]/70 hover:text-[#FFFFFF] transition-colors">Edit</button>
                 </div>
                 <div className="space-y-2">
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Registration</span>
-                    <span className="text-[13px] text-white/80">{form.registrationOpens || '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Registration</span>
+                    <span className="text-[13px] text-white/90">{form.registrationOpens || '--'}</span>
                   </div>
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Deadline</span>
-                    <span className="text-[13px] text-white/80">{form.submissionDeadline || '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Deadline</span>
+                    <span className="text-[13px] text-white/90">{form.submissionDeadline || '--'}</span>
                   </div>
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Results</span>
-                    <span className="text-[13px] text-white/80">{form.resultsDate || '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Results</span>
+                    <span className="text-[13px] text-white/90">{form.resultsDate || '--'}</span>
                   </div>
                 </div>
               </div>
 
               {/* Requirements summary */}
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 space-y-3">
+              <div className="rounded-xl border border-white/[0.10] bg-white/[0.02] p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Requirements</p>
-                  <button onClick={() => setStep(4)} className="text-[11px] text-[#EBFA13]/70 hover:text-[#EBFA13] transition-colors">Edit</button>
+                  <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Requirements</p>
+                  <button onClick={() => setStep(4)} className="text-[11px] text-[#FFFFFF]/70 hover:text-[#FFFFFF] transition-colors">Edit</button>
                 </div>
                 <div className="space-y-2">
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">File Types</span>
-                    <span className="text-[13px] text-white/80">{form.fileTypes || '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">File Types</span>
+                    <span className="text-[13px] text-white/90">{form.fileTypes || '--'}</span>
                   </div>
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Max Size</span>
-                    <span className="text-[13px] text-white/80">{form.maxFileSize ? `${form.maxFileSize} MB` : '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Max Size</span>
+                    <span className="text-[13px] text-white/90">{form.maxFileSize ? `${form.maxFileSize} MB` : '--'}</span>
                   </div>
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Board Specs</span>
-                    <span className="text-[13px] text-white/80">{form.boardSpecs || '--'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Board Specs</span>
+                    <span className="text-[13px] text-white/90">{form.boardSpecs || '--'}</span>
                   </div>
                   <div className="flex items-start gap-4">
-                    <span className="text-[11px] text-white/25 w-20 shrink-0">Anonymized</span>
-                    <span className="text-[13px] text-white/80">{form.anonymized ? 'Yes' : 'No'}</span>
+                    <span className="text-[11px] text-white/45 w-20 shrink-0">Anonymized</span>
+                    <span className="text-[13px] text-white/90">{form.anonymized ? 'Yes' : 'No'}</span>
                   </div>
                 </div>
               </div>
@@ -741,7 +741,7 @@ export default function CreateCompetitionPage() {
             {step > 1 && (
               <button
                 onClick={() => setStep(step - 1)}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-[12px] font-medium text-white/60 transition-all hover:border-white/[0.2] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-[12px] font-medium text-white/80 transition-all hover:border-white/[0.2] hover:text-white"
               >
                 <ChevronLeftIcon />
                 Back
@@ -754,7 +754,7 @@ export default function CreateCompetitionPage() {
               <button
                 onClick={() => setStep(step + 1)}
                 disabled={!canAdvance()}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#EBFA13] px-6 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#d9e812] disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FFFFFF] px-6 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#E5E5E5] disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Continue
                 <ChevronRightIcon />
@@ -763,7 +763,7 @@ export default function CreateCompetitionPage() {
               <button
                 onClick={handlePublish}
                 disabled={publishing}
-                className="inline-flex items-center gap-2.5 rounded-lg bg-[#EBFA13] px-7 py-3 text-[13px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#d9e812] disabled:opacity-50"
+                className="inline-flex items-center gap-2.5 rounded-lg bg-[#FFFFFF] px-7 py-3 text-[13px] font-semibold tracking-[0.04em] text-black transition-all hover:bg-[#E5E5E5] disabled:opacity-50"
               >
                 {publishing ? (
                   <>

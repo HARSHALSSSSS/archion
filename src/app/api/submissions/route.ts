@@ -3,6 +3,18 @@ import { db } from '@/lib/db';
 
 export async function GET(request: NextRequest) {
   const userId = request.nextUrl.searchParams.get('userId');
+  const all = request.nextUrl.searchParams.get('all');
+
+  // If 'all' param is set, return all submissions (for developer/admin views)
+  if (all === 'true') {
+    const submissions = await db.submission.findMany({
+      include: { competition: true, user: { select: { id: true, name: true, email: true, avatarUrl: true } } },
+      orderBy: { createdAt: 'desc' },
+    });
+    return NextResponse.json(submissions);
+  }
+
+  // Otherwise require userId for architect-specific view
   if (!userId) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 
   const submissions = await db.submission.findMany({

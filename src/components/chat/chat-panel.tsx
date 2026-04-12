@@ -146,13 +146,13 @@ function roleBadgeStyle(role: string): string {
     case 'architect':
       return 'bg-blue-500/20 text-blue-400';
     case 'client':
-      return 'bg-[#EBFA13]/20 text-[#EBFA13]';
+      return 'bg-[#FFFFFF]/20 text-[#FFFFFF]';
     case 'admin':
       return 'bg-red-500/20 text-red-400';
     case 'juror':
       return 'bg-purple-500/20 text-purple-400';
     default:
-      return 'bg-white/10 text-white/40';
+      return 'bg-white/10 text-white/60';
   }
 }
 
@@ -178,7 +178,7 @@ function Avatar({ name, avatarUrl, size = 32 }: { name: string; avatarUrl: strin
   return (
     <div
       style={{ width: px, height: px, fontSize }}
-      className="rounded-full bg-white/[0.08] flex items-center justify-center text-white/50 font-semibold flex-shrink-0"
+      className="rounded-full bg-white/[0.08] flex items-center justify-center text-white/70 font-semibold flex-shrink-0"
     >
       {getInitial(name)}
     </div>
@@ -226,28 +226,28 @@ function ConversationItem({
     >
       {/* Active indicator - lime left border */}
       {active && (
-        <div className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#EBFA13]" />
+        <div className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#FFFFFF]" />
       )}
 
       <Avatar name={displayName} avatarUrl={other?.avatarUrl || null} size={36} />
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2">
-          <span className={`text-[13px] truncate ${hasUnread ? 'text-white font-medium' : 'text-white/70'}`}>
+          <span className={`text-[13px] truncate ${hasUnread ? 'text-white font-medium' : 'text-white/85'}`}>
             {displayName}
           </span>
           {lastMsg && (
-            <span className="font-mono text-[10px] text-white/25 flex-shrink-0">
+            <span className="font-mono text-[10px] text-white/45 flex-shrink-0">
               {timeAgo(lastMsg.createdAt)}
             </span>
           )}
         </div>
         <div className="flex items-center gap-2 mt-0.5">
-          <span className={`text-[12px] truncate flex-1 ${hasUnread ? 'text-white/50' : 'text-white/25'}`}>
+          <span className={`text-[12px] truncate flex-1 ${hasUnread ? 'text-white/70' : 'text-white/45'}`}>
             {truncate(preview, 40) || 'No messages yet'}
           </span>
           {hasUnread && (
-            <span className="w-2 h-2 rounded-full bg-[#EBFA13] flex-shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#FFFFFF] flex-shrink-0" />
           )}
         </div>
       </div>
@@ -272,7 +272,7 @@ function MessageBubble({
   if (message.messageType === 'system') {
     return (
       <div className="flex justify-center py-2">
-        <span className="text-white/30 font-mono text-[11px] text-center px-4">
+        <span className="text-white/50 font-mono text-[11px] text-center px-4">
           {message.content}
         </span>
       </div>
@@ -293,10 +293,10 @@ function MessageBubble({
           {/* Name + timestamp header */}
           {showHeader && (
             <div className={`flex items-center gap-2 mb-1 ${isOwn ? 'flex-row-reverse' : 'flex-row'}`}>
-              <span className="text-[12px] text-white/50 font-medium">
+              <span className="text-[12px] text-white/70 font-medium">
                 {isOwn ? 'You' : message.sender.name}
               </span>
-              <span className="font-mono text-[10px] text-white/25">
+              <span className="font-mono text-[10px] text-white/45">
                 {formatTimestamp(message.createdAt)}
               </span>
             </div>
@@ -306,8 +306,8 @@ function MessageBubble({
           <div
             className={`rounded-xl px-3.5 py-2 text-[13px] leading-relaxed break-words ${
               isOwn
-                ? 'bg-[#1a1a0d] text-white/80 rounded-tr-sm'
-                : 'bg-[#111111] text-white/70 rounded-tl-sm'
+                ? 'bg-[#1a1a0d] text-white/90 rounded-tr-sm'
+                : 'bg-[#111111] text-white/85 rounded-tl-sm'
             }`}
           >
             {message.content}
@@ -489,22 +489,22 @@ export default function ChatPanel({ userId }: ChatPanelProps) {
   const activeOther = activeConvo?.otherParticipants[0];
 
   return (
-    <div className="flex h-[calc(100vh-56px-48px)] max-h-[800px] min-h-[500px] rounded-xl border border-white/[0.06] overflow-hidden bg-[#0a0a0a]">
+    <div className="flex h-[calc(100vh-56px-48px)] max-h-[800px] min-h-[500px] rounded-xl border border-white/[0.10] overflow-hidden bg-[#0a0a0a]">
 
       {/* ═══════════════════════════════════════════ */}
       {/* LEFT: Conversation List                    */}
       {/* ═══════════════════════════════════════════ */}
       <div
-        className={`w-full md:w-[280px] md:min-w-[280px] flex-shrink-0 border-r border-white/[0.06] flex flex-col ${
+        className={`w-full md:w-[280px] md:min-w-[280px] flex-shrink-0 border-r border-white/[0.10] flex flex-col ${
           mobileShowThread ? 'hidden md:flex' : 'flex'
         }`}
       >
         {/* Header */}
-        <div className="px-3 pt-4 pb-3 space-y-3 border-b border-white/[0.06]">
+        <div className="px-3 pt-4 pb-3 space-y-3 border-b border-white/[0.10]">
           <div className="flex items-center justify-between px-1">
             <h2 className="text-[14px] font-medium text-white tracking-[-0.01em]">Messages</h2>
             <button
-              className="p-1.5 rounded-lg text-white/30 hover:text-white/60 hover:bg-white/[0.04] transition-colors"
+              className="p-1.5 rounded-lg text-white/50 hover:text-white/80 hover:bg-white/[0.04] transition-colors"
               title="New Conversation"
             >
               <IconPlus />
@@ -513,7 +513,7 @@ export default function ChatPanel({ userId }: ChatPanelProps) {
 
           {/* Search */}
           <div className="relative">
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-white/20 pointer-events-none">
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none">
               <IconSearch />
             </div>
             <input
@@ -521,7 +521,7 @@ export default function ChatPanel({ userId }: ChatPanelProps) {
               placeholder="Search conversations..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full bg-[#141414] border border-white/[0.08] rounded-lg pl-9 pr-3 py-2 text-[12px] text-white/70 placeholder:text-white/20 outline-none focus:border-white/[0.15] transition-colors"
+              className="w-full bg-[#141414] border border-white/[0.12] rounded-lg pl-9 pr-3 py-2 text-[12px] text-white/85 placeholder:text-white/40 outline-none focus:border-white/[0.15] transition-colors"
             />
           </div>
         </div>
@@ -538,10 +538,10 @@ export default function ChatPanel({ userId }: ChatPanelProps) {
             </div>
           ) : filteredConversations.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full px-6 text-center">
-              <span className="text-white/10 mb-3">
+              <span className="text-white/25 mb-3">
                 <IconChat />
               </span>
-              <p className="text-[13px] text-white/25">
+              <p className="text-[13px] text-white/45">
                 {searchQuery ? 'No conversations match your search' : 'No conversations yet'}
               </p>
             </div>
@@ -573,17 +573,17 @@ export default function ChatPanel({ userId }: ChatPanelProps) {
             <span className="text-white/[0.06] mb-4">
               <IconChat />
             </span>
-            <p className="text-[14px] text-white/25 mb-1">Select a conversation</p>
-            <p className="text-[12px] text-white/15">Choose from your existing conversations on the left</p>
+            <p className="text-[14px] text-white/45 mb-1">Select a conversation</p>
+            <p className="text-[12px] text-white/30">Choose from your existing conversations on the left</p>
           </div>
         ) : (
           <>
             {/* ── Thread Header ── */}
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.06] bg-[#0a0a0a] flex-shrink-0">
+            <div className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.10] bg-[#0a0a0a] flex-shrink-0">
               {/* Mobile back button */}
               <button
                 onClick={() => setMobileShowThread(false)}
-                className="p-1 rounded-md text-white/30 hover:text-white/60 transition-colors md:hidden"
+                className="p-1 rounded-md text-white/50 hover:text-white/80 transition-colors md:hidden"
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -607,7 +607,7 @@ export default function ChatPanel({ userId }: ChatPanelProps) {
                   )}
                 </div>
                 {activeConvo?.type && activeConvo.type !== 'direct' && (
-                  <span className="font-mono text-[10px] text-white/20 tracking-[0.06em]">
+                  <span className="font-mono text-[10px] text-white/40 tracking-[0.06em]">
                     {activeConvo.type.replace(/_/g, ' ')}
                   </span>
                 )}
@@ -625,8 +625,8 @@ export default function ChatPanel({ userId }: ChatPanelProps) {
                 </div>
               ) : messages.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center">
-                  <p className="text-[13px] text-white/20 mb-1">No messages yet</p>
-                  <p className="text-[11px] text-white/10">Send a message to start the conversation</p>
+                  <p className="text-[13px] text-white/40 mb-1">No messages yet</p>
+                  <p className="text-[11px] text-white/25">Send a message to start the conversation</p>
                 </div>
               ) : (
                 <>
@@ -656,10 +656,10 @@ export default function ChatPanel({ userId }: ChatPanelProps) {
 
             {/* ── Input Area ── */}
             <div className="flex-shrink-0 px-4 pb-4 pt-2">
-              <div className="flex items-center gap-2 bg-[#141414] border border-white/[0.08] rounded-xl px-3 py-2 focus-within:border-white/[0.15] transition-colors">
+              <div className="flex items-center gap-2 bg-[#141414] border border-white/[0.12] rounded-xl px-3 py-2 focus-within:border-white/[0.15] transition-colors">
                 {/* Attachment placeholder */}
                 <button
-                  className="p-1 rounded-md text-white/20 hover:text-white/40 transition-colors flex-shrink-0"
+                  className="p-1 rounded-md text-white/40 hover:text-white/60 transition-colors flex-shrink-0"
                   title="Attach file (coming soon)"
                 >
                   <IconAttach />
@@ -672,7 +672,7 @@ export default function ChatPanel({ userId }: ChatPanelProps) {
                   value={inputValue}
                   onChange={e => setInputValue(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  className="flex-1 bg-transparent text-[13px] text-white/80 placeholder:text-white/20 outline-none min-w-0"
+                  className="flex-1 bg-transparent text-[13px] text-white/90 placeholder:text-white/40 outline-none min-w-0"
                 />
 
                 {/* Send button */}
@@ -681,8 +681,8 @@ export default function ChatPanel({ userId }: ChatPanelProps) {
                   disabled={!inputValue.trim() || sending}
                   className={`p-2 rounded-lg transition-all flex-shrink-0 ${
                     inputValue.trim() && !sending
-                      ? 'bg-[#EBFA13] text-black hover:bg-[#d4e211]'
-                      : 'bg-white/[0.04] text-white/15 cursor-not-allowed'
+                      ? 'bg-[#FFFFFF] text-black hover:bg-[#d4e211]'
+                      : 'bg-white/[0.04] text-white/30 cursor-not-allowed'
                   }`}
                 >
                   <IconSend />

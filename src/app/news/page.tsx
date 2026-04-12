@@ -61,13 +61,13 @@ function categoryLabel(cat: string) {
 
 function categoryColor(cat: string) {
   switch (cat) {
-    case 'competitions': return 'border-[#EBFA13]/40 text-[#EBFA13]';
+    case 'competitions': return 'border-[#FFFFFF]/40 text-[#FFFFFF]';
     case 'buildings': return 'border-[#22d3ee]/40 text-[#22d3ee]';
     case 'technology': return 'border-[#a78bfa]/40 text-[#a78bfa]';
     case 'urban_design': return 'border-[#f97316]/40 text-[#f97316]';
     case 'sustainability': return 'border-[#34d399]/40 text-[#34d399]';
-    case 'materials': return 'border-white/30 text-white/60';
-    default: return 'border-white/20 text-white/40';
+    case 'materials': return 'border-white/30 text-white/80';
+    default: return 'border-white/20 text-white/60';
   }
 }
 
@@ -79,7 +79,7 @@ function sourceBadgeStyle(source: string) {
   if (s.includes('wallpaper')) return 'text-pink-400 border-pink-400/20';
   if (s.includes('techcrunch')) return 'text-green-400 border-green-400/20';
   if (s.includes('architect') && s.includes('newspaper')) return 'text-amber-400 border-amber-400/20';
-  return 'text-white/50 border-white/10';
+  return 'text-white/70 border-white/10';
 }
 
 /* ═══════════════════════════════════════════════════
@@ -105,7 +105,7 @@ const ArticleCard = ({ article }: { article: NewsArticle }) => (
     href={article.sourceUrl || '#'}
     target="_blank"
     rel="noopener noreferrer"
-    className="group relative flex flex-col rounded-xl border border-white/[0.06] bg-[#0d0d0d] overflow-hidden transition-all duration-500 hover:border-white/[0.14] hover:bg-[#111111] hover:-translate-y-[2px] hover:shadow-[0_8px_40px_-12px_rgba(0,0,0,0.8)]"
+    className="group relative flex flex-col rounded-xl border border-white/[0.10] bg-[#0d0d0d] overflow-hidden transition-all duration-500 hover:border-white/[0.14] hover:bg-[#111111] hover:-translate-y-[2px] hover:shadow-[0_8px_40px_-12px_rgba(0,0,0,0.8)]"
   >
     {/* Thumbnail */}
     <div className="relative w-full aspect-[3/2] overflow-hidden bg-[#080808]">
@@ -118,7 +118,7 @@ const ArticleCard = ({ article }: { article: NewsArticle }) => (
         />
       ) : (
         <div className="w-full h-full flex items-center justify-center">
-          <span className="font-mono text-[9px] text-white/15 uppercase tracking-[0.15em]">No Image</span>
+          <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em]">No Image</span>
         </div>
       )}
 
@@ -132,7 +132,7 @@ const ArticleCard = ({ article }: { article: NewsArticle }) => (
       {/* External link icon — appears on hover */}
       <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         <div className="flex items-center justify-center w-7 h-7 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
-          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="text-white/60">
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="text-white/80">
             <path d="M3.5 1.5H10.5V8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M10.5 1.5L1.5 10.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -143,7 +143,7 @@ const ArticleCard = ({ article }: { article: NewsArticle }) => (
     {/* Content */}
     <div className="flex flex-col flex-1 p-5">
       {/* Category tag — tiny mono above title */}
-      <span className={`font-mono text-[8px] uppercase tracking-[0.2em] mb-2.5 ${categoryColor(article.category).split(' ').find(c => c.startsWith('text-')) || 'text-white/40'}`}>
+      <span className={`font-mono text-[8px] uppercase tracking-[0.2em] mb-2.5 ${categoryColor(article.category).split(' ').find(c => c.startsWith('text-')) || 'text-white/60'}`}>
         {categoryLabel(article.category)}
       </span>
 
@@ -153,7 +153,7 @@ const ArticleCard = ({ article }: { article: NewsArticle }) => (
       </h3>
 
       {/* Summary */}
-      <p className="text-[12px] text-white/35 leading-[1.65] font-light line-clamp-2 mb-4">
+      <p className="text-[12px] text-white/55 leading-[1.65] font-light line-clamp-2 mb-4">
         {article.summary}
       </p>
 
@@ -161,12 +161,12 @@ const ArticleCard = ({ article }: { article: NewsArticle }) => (
       <div className="flex-1" />
 
       {/* Meta row: author . date */}
-      <div className="flex items-center gap-0 pt-3.5 border-t border-white/[0.06]">
-        <span className="font-mono text-[10px] text-white/20 tracking-[0.06em]">
+      <div className="flex items-center gap-0 pt-3.5 border-t border-white/[0.10]">
+        <span className="font-mono text-[10px] text-white/40 tracking-[0.06em]">
           {article.author || article.source}
         </span>
-        <span className="font-mono text-[10px] text-white/10 mx-2">&middot;</span>
-        <span className="font-mono text-[10px] text-white/20 tracking-[0.06em]">
+        <span className="font-mono text-[10px] text-white/25 mx-2">&middot;</span>
+        <span className="font-mono text-[10px] text-white/40 tracking-[0.06em]">
           {formatDate(article.publishedAt)}
         </span>
       </div>
@@ -182,7 +182,7 @@ const FeaturedCardLarge = ({ article }: { article: NewsArticle }) => (
     href={article.sourceUrl || '#'}
     target="_blank"
     rel="noopener noreferrer"
-    className="group relative flex flex-col rounded-xl border border-white/[0.06] bg-[#0d0d0d] overflow-hidden transition-all duration-500 hover:border-white/[0.14] hover:-translate-y-[2px] hover:shadow-[0_12px_48px_-12px_rgba(0,0,0,0.9)]"
+    className="group relative flex flex-col rounded-xl border border-white/[0.10] bg-[#0d0d0d] overflow-hidden transition-all duration-500 hover:border-white/[0.14] hover:-translate-y-[2px] hover:shadow-[0_12px_48px_-12px_rgba(0,0,0,0.9)]"
   >
     {/* Full image with overlay */}
     <div className="relative w-full aspect-[2/1] overflow-hidden bg-[#080808]">
@@ -195,7 +195,7 @@ const FeaturedCardLarge = ({ article }: { article: NewsArticle }) => (
         />
       ) : (
         <div className="w-full h-full flex items-center justify-center bg-[#0a0a0a]">
-          <span className="font-mono text-[9px] text-white/15 uppercase tracking-[0.15em]">No Image</span>
+          <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em]">No Image</span>
         </div>
       )}
 
@@ -211,7 +211,7 @@ const FeaturedCardLarge = ({ article }: { article: NewsArticle }) => (
 
       {/* Featured badge — top-left next to source */}
       <div className="absolute top-4 right-4 z-10">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBFA13] px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-black">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-black">
           <span className="w-1.5 h-1.5 rounded-full bg-black/40" />
           Featured
         </span>
@@ -231,17 +231,17 @@ const FeaturedCardLarge = ({ article }: { article: NewsArticle }) => (
         </h3>
 
         {/* Summary */}
-        <p className="text-[13px] text-white/45 leading-[1.7] font-light line-clamp-2 mb-5 max-w-[640px]">
+        <p className="text-[13px] text-white/65 leading-[1.7] font-light line-clamp-2 mb-5 max-w-[640px]">
           {article.summary}
         </p>
 
         {/* Author + date bottom row */}
         <div className="flex items-center gap-0">
-          <span className="font-mono text-[10px] text-white/30 tracking-[0.06em]">
+          <span className="font-mono text-[10px] text-white/50 tracking-[0.06em]">
             {article.author || article.source}
           </span>
-          <span className="font-mono text-[10px] text-white/15 mx-2">&middot;</span>
-          <span className="font-mono text-[10px] text-white/30 tracking-[0.06em]">
+          <span className="font-mono text-[10px] text-white/30 mx-2">&middot;</span>
+          <span className="font-mono text-[10px] text-white/50 tracking-[0.06em]">
             {formatDate(article.publishedAt)}
           </span>
         </div>
@@ -258,7 +258,7 @@ const FeaturedCardCompact = ({ article }: { article: NewsArticle }) => (
     href={article.sourceUrl || '#'}
     target="_blank"
     rel="noopener noreferrer"
-    className="group relative flex flex-row rounded-xl border border-white/[0.06] bg-[#0d0d0d] overflow-hidden transition-all duration-500 hover:border-white/[0.14] hover:bg-[#111111] hover:-translate-y-[1px] hover:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.8)] h-full"
+    className="group relative flex flex-row rounded-xl border border-white/[0.10] bg-[#0d0d0d] overflow-hidden transition-all duration-500 hover:border-white/[0.14] hover:bg-[#111111] hover:-translate-y-[1px] hover:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.8)] h-full"
   >
     {/* Thumbnail — left side */}
     <div className="relative w-[140px] sm:w-[200px] shrink-0 overflow-hidden bg-[#080808]">
@@ -271,7 +271,7 @@ const FeaturedCardCompact = ({ article }: { article: NewsArticle }) => (
         />
       ) : (
         <div className="w-full h-full flex items-center justify-center">
-          <span className="font-mono text-[9px] text-white/15 uppercase tracking-[0.15em]">No Image</span>
+          <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em]">No Image</span>
         </div>
       )}
 
@@ -286,7 +286,7 @@ const FeaturedCardCompact = ({ article }: { article: NewsArticle }) => (
     {/* Content — right side */}
     <div className="flex flex-col flex-1 p-4 sm:p-5 justify-between">
       {/* Category tag */}
-      <span className={`font-mono text-[7px] uppercase tracking-[0.2em] mb-2 ${categoryColor(article.category).split(' ').find(c => c.startsWith('text-')) || 'text-white/40'}`}>
+      <span className={`font-mono text-[7px] uppercase tracking-[0.2em] mb-2 ${categoryColor(article.category).split(' ').find(c => c.startsWith('text-')) || 'text-white/60'}`}>
         {categoryLabel(article.category)}
       </span>
 
@@ -296,17 +296,17 @@ const FeaturedCardCompact = ({ article }: { article: NewsArticle }) => (
       </h3>
 
       {/* Summary */}
-      <p className="text-[11px] text-white/35 leading-[1.6] font-light line-clamp-2 mb-3">
+      <p className="text-[11px] text-white/55 leading-[1.6] font-light line-clamp-2 mb-3">
         {article.summary}
       </p>
 
       {/* Meta */}
       <div className="flex items-center gap-0">
-        <span className="font-mono text-[9px] text-white/20 tracking-[0.06em]">
+        <span className="font-mono text-[9px] text-white/40 tracking-[0.06em]">
           {article.author || article.source}
         </span>
-        <span className="font-mono text-[9px] text-white/10 mx-2">&middot;</span>
-        <span className="font-mono text-[9px] text-white/20 tracking-[0.06em]">
+        <span className="font-mono text-[9px] text-white/25 mx-2">&middot;</span>
+        <span className="font-mono text-[9px] text-white/40 tracking-[0.06em]">
           {formatDate(article.publishedAt)}
         </span>
       </div>
@@ -314,7 +314,7 @@ const FeaturedCardCompact = ({ article }: { article: NewsArticle }) => (
 
     {/* External link on hover */}
     <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="text-white/30">
+      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="text-white/50">
         <path d="M3.5 1.5H10.5V8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M10.5 1.5L1.5 10.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -326,14 +326,14 @@ const FeaturedCardCompact = ({ article }: { article: NewsArticle }) => (
    SKELETON CARD — Shimmer gradient animation
 ═══════════════════════════════════════════════════ */
 const SkeletonCard = () => (
-  <div className="rounded-xl border border-white/[0.04] bg-[#0d0d0d] overflow-hidden">
+  <div className="rounded-xl border border-white/[0.12] bg-[#0d0d0d] overflow-hidden">
     <ShimmerBlock className="w-full aspect-[3/2] rounded-none" />
     <div className="p-5 space-y-3">
       <ShimmerBlock className="h-2.5 rounded w-16" />
       <ShimmerBlock className="h-4 rounded w-full" />
       <ShimmerBlock className="h-4 rounded w-3/4" />
       <ShimmerBlock className="h-3 rounded w-2/3" />
-      <div className="pt-3 border-t border-white/[0.04] flex justify-between">
+      <div className="pt-3 border-t border-white/[0.12] flex justify-between">
         <ShimmerBlock className="h-2.5 rounded w-20" />
         <ShimmerBlock className="h-2.5 rounded w-16" />
       </div>
@@ -347,13 +347,13 @@ const SkeletonCard = () => (
 const FeaturedSkeleton = () => (
   <div className="space-y-6 mb-16">
     {/* Lead */}
-    <div className="rounded-xl border border-white/[0.04] bg-[#0d0d0d] overflow-hidden">
+    <div className="rounded-xl border border-white/[0.12] bg-[#0d0d0d] overflow-hidden">
       <ShimmerBlock className="w-full aspect-[2/1] rounded-none" />
     </div>
     {/* Secondary row */}
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
       {[0, 1].map(i => (
-        <div key={i} className="flex flex-row rounded-xl border border-white/[0.04] bg-[#0d0d0d] overflow-hidden h-[160px]">
+        <div key={i} className="flex flex-row rounded-xl border border-white/[0.12] bg-[#0d0d0d] overflow-hidden h-[160px]">
           <ShimmerBlock className="w-[200px] shrink-0 h-full rounded-none" />
           <div className="p-5 space-y-3 flex-1">
             <ShimmerBlock className="h-2 rounded w-16" />
@@ -431,30 +431,28 @@ export default function NewsPage() {
 
       {/* ── HERO — Intelligence Terminal ── */}
       <section className="relative w-full bg-black pt-40 sm:pt-48 pb-16 sm:pb-20 px-5 sm:px-10 lg:px-14 overflow-hidden">
-        {/* Subtle grid pattern */}
-        <div className="absolute inset-0 opacity-[0.02]"
-          style={{
-            backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-          }}
+        {/* Background image */}
+        <img
+          src="https://images.unsplash.com/photo-1504297050568-910d24c426d3?w=1600&h=900&fit=crop&q=80"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        {/* Top-right glow */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#EBFA13]/[0.02] rounded-full blur-[200px] pointer-events-none" />
+        <div className="absolute inset-0 bg-black/65" />
 
         <div className="max-w-[1280px] mx-auto relative">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
             <div className="flex flex-col gap-6">
               {/* Terminal label + LIVE indicator */}
               <div className="flex items-center gap-4">
-                <p className="font-mono text-[9px] tracking-[0.3em] text-white/20 uppercase">
+                <p className="font-mono text-[9px] tracking-[0.3em] text-white/40 uppercase">
                   Architecture Intelligence Terminal
                 </p>
-                <div className="flex items-center gap-1.5 rounded-full border border-[#EBFA13]/20 bg-[#EBFA13]/[0.06] px-2.5 py-0.5">
+                <div className="flex items-center gap-1.5 rounded-full border border-[#FFFFFF]/20 bg-[#FFFFFF]/[0.06] px-2.5 py-0.5">
                   <span
-                    className="w-1.5 h-1.5 rounded-full bg-[#EBFA13]"
+                    className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF]"
                     style={{ animation: 'pulse-live 2s ease-in-out infinite' }}
                   />
-                  <span className="font-mono text-[8px] text-[#EBFA13]/80 uppercase tracking-[0.15em]">Live</span>
+                  <span className="font-mono text-[8px] text-[#FFFFFF]/80 uppercase tracking-[0.15em]">Live</span>
                 </div>
               </div>
 
@@ -468,18 +466,18 @@ export default function NewsPage() {
               </h1>
 
               {/* Description */}
-              <p className="text-white/40 text-[14px] leading-[1.7] font-light max-w-[520px]">
+              <p className="text-white/90 text-[14px] leading-[1.7] font-medium max-w-[520px]">
                 Competition results, building news, technology, and urban design — aggregated from the world&#39;s leading sources in real time.
               </p>
 
               {/* Last updated */}
               {latestArticle && (
                 <div className="flex items-center gap-2 mt-1">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/20">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/40">
                     <path d="M1 4v6h6" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  <span className="font-mono text-[10px] text-white/25 tracking-[0.04em]">
+                  <span className="font-mono text-[10px] text-white/45 tracking-[0.04em]">
                     Last updated: {timeAgo(latestArticle.publishedAt)}
                   </span>
                 </div>
@@ -488,27 +486,27 @@ export default function NewsPage() {
 
             {/* Stats — glass cards */}
             <div className="flex gap-4 shrink-0">
-              <div className="flex flex-col gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm px-6 py-5">
-                <span className="font-mono text-[32px] sm:text-[38px] font-light text-[#EBFA13] tracking-[-0.03em] leading-none">
+              <div className="flex flex-col gap-2 rounded-xl border border-white/[0.10] bg-white/[0.02] backdrop-blur-sm px-6 py-5">
+                <span className="font-mono text-[32px] sm:text-[38px] font-light text-[#FFFFFF] tracking-[-0.03em] leading-none">
                   {totalArticles}
                 </span>
-                <span className="font-mono text-[9px] text-white/20 uppercase tracking-[0.3em]">
+                <span className="font-mono text-[9px] text-white/40 uppercase tracking-[0.3em]">
                   Articles
                 </span>
               </div>
-              <div className="flex flex-col gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm px-6 py-5">
+              <div className="flex flex-col gap-2 rounded-xl border border-white/[0.10] bg-white/[0.02] backdrop-blur-sm px-6 py-5">
                 <span className="font-mono text-[32px] sm:text-[38px] font-light text-white tracking-[-0.03em] leading-none">
                   {sourceCount}
                 </span>
-                <span className="font-mono text-[9px] text-white/20 uppercase tracking-[0.3em]">
+                <span className="font-mono text-[9px] text-white/40 uppercase tracking-[0.3em]">
                   Sources
                 </span>
               </div>
-              <div className="flex flex-col gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm px-6 py-5">
-                <span className="font-mono text-[32px] sm:text-[38px] font-light text-white/60 tracking-[-0.03em] leading-none">
+              <div className="flex flex-col gap-2 rounded-xl border border-white/[0.10] bg-white/[0.02] backdrop-blur-sm px-6 py-5">
+                <span className="font-mono text-[32px] sm:text-[38px] font-light text-white/80 tracking-[-0.03em] leading-none">
                   {CATEGORIES.length - 1}
                 </span>
-                <span className="font-mono text-[9px] text-white/20 uppercase tracking-[0.3em]">
+                <span className="font-mono text-[9px] text-white/40 uppercase tracking-[0.3em]">
                   Categories
                 </span>
               </div>
@@ -518,7 +516,7 @@ export default function NewsPage() {
       </section>
 
       {/* ── CATEGORY FILTERS — Sticky bar with counts ── */}
-      <section className="w-full border-t border-b border-white/[0.06] sticky top-0 z-40 backdrop-blur-xl bg-black/80">
+      <section className="w-full border-t border-b border-white/[0.10] sticky top-0 z-40 backdrop-blur-xl bg-black/80">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 py-3.5 flex items-center gap-2 overflow-x-auto scrollbar-none">
           {CATEGORIES.map(c => {
             const count = categoryCountMap[c.value] || 0;
@@ -529,12 +527,12 @@ export default function NewsPage() {
                 onClick={() => setActiveCategory(c.value)}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-medium tracking-[0.02em] transition-all duration-200 border ${
                   isActive
-                    ? 'bg-[#EBFA13] text-black border-[#EBFA13] shadow-[0_0_20px_-4px_rgba(235,250,19,0.4)]'
-                    : 'bg-transparent text-white/50 border-white/[0.08] hover:border-white/[0.2] hover:text-white/80'
+                    ? 'bg-[#FFFFFF] text-black border-[#FFFFFF] shadow-[0_0_20px_-4px_rgba(255,255,255,0.4)]'
+                    : 'bg-transparent text-white/70 border-white/[0.12] hover:border-white/[0.2] hover:text-white/90'
                 }`}
               >
                 {c.label}
-                <span className={`ml-1.5 font-mono text-[9px] ${isActive ? 'text-black/50' : 'text-white/25'}`}>
+                <span className={`ml-1.5 font-mono text-[9px] ${isActive ? 'text-black/50' : 'text-white/45'}`}>
                   ({count})
                 </span>
               </button>
@@ -543,7 +541,7 @@ export default function NewsPage() {
 
           {/* Filtered count */}
           <div className="ml-auto shrink-0 pl-4">
-            <span className="font-mono text-[10px] text-white/20 tracking-[0.06em]">
+            <span className="font-mono text-[10px] text-white/40 tracking-[0.06em]">
               {filtered.length} result{filtered.length !== 1 ? 's' : ''}
             </span>
           </div>
@@ -571,10 +569,10 @@ export default function NewsPage() {
               {/* Section label */}
               <div className="flex items-center gap-3 mb-8">
                 <span
-                  className="w-2 h-2 rounded-full bg-[#EBFA13]"
+                  className="w-2 h-2 rounded-full bg-[#FFFFFF]"
                   style={{ animation: 'pulse-live 2s ease-in-out infinite' }}
                 />
-                <span className="font-mono text-[9px] tracking-[0.3em] text-white/20 uppercase">
+                <span className="font-mono text-[9px] tracking-[0.3em] text-white/40 uppercase">
                   Featured Stories
                 </span>
                 <div className="flex-1 h-px bg-gradient-to-r from-white/[0.06] to-transparent ml-2" />
@@ -605,10 +603,10 @@ export default function NewsPage() {
               {/* Section label */}
               <div className="flex items-center gap-3 mb-8">
                 <span className="w-2 h-2 rounded-full bg-white/30" />
-                <span className="font-mono text-[9px] tracking-[0.3em] text-white/20 uppercase">
+                <span className="font-mono text-[9px] tracking-[0.3em] text-white/40 uppercase">
                   Latest Intelligence
                 </span>
-                <span className="font-mono text-[10px] text-white/15 ml-2">({allArticles.length})</span>
+                <span className="font-mono text-[10px] text-white/30 ml-2">({allArticles.length})</span>
                 <div className="flex-1 h-px bg-gradient-to-r from-white/[0.06] to-transparent ml-2" />
               </div>
 
@@ -624,8 +622,8 @@ export default function NewsPage() {
           {!loading && filtered.length === 0 && (
             <div className="flex flex-col items-center justify-center py-32 text-center">
               {/* Archion-style icon */}
-              <div className="relative h-20 w-20 rounded-2xl border border-white/[0.06] bg-white/[0.02] flex items-center justify-center mb-8">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="text-white/15">
+              <div className="relative h-20 w-20 rounded-2xl border border-white/[0.10] bg-white/[0.02] flex items-center justify-center mb-8">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="text-white/30">
                   <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
                   <path d="M18 14h-8" />
                   <path d="M15 18h-5" />
@@ -635,21 +633,21 @@ export default function NewsPage() {
                 <div className="absolute -top-px -right-px w-3 h-3 border-t border-r border-white/[0.1] rounded-tr-2xl" />
                 <div className="absolute -bottom-px -left-px w-3 h-3 border-b border-l border-white/[0.1] rounded-bl-2xl" />
               </div>
-              <p className="font-serif italic font-light text-white/50 text-[18px] tracking-[-0.02em] mb-2">No articles found</p>
-              <p className="text-white/20 text-[12px] font-light font-mono tracking-[0.06em]">Try selecting a different category</p>
+              <p className="font-serif italic font-light text-white/70 text-[18px] tracking-[-0.02em] mb-2">No articles found</p>
+              <p className="text-white/40 text-[12px] font-light font-mono tracking-[0.06em]">Try selecting a different category</p>
             </div>
           )}
         </div>
       </main>
 
       {/* ── BOTTOM CTA — Newsletter signup / Stay Informed ── */}
-      <section className="w-full bg-black border-t border-white/[0.06] px-5 sm:px-10 lg:px-14 py-20 sm:py-28 relative overflow-hidden">
+      <section className="w-full bg-black border-t border-white/[0.10] px-5 sm:px-10 lg:px-14 py-20 sm:py-28 relative overflow-hidden">
         {/* Background glow */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#EBFA13]/[0.02] rounded-full blur-[180px] pointer-events-none" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#FFFFFF]/[0.02] rounded-full blur-[180px] pointer-events-none" />
 
         <div className="max-w-[640px] mx-auto text-center relative">
           {/* Section label */}
-          <p className="font-mono text-[9px] tracking-[0.3em] text-white/20 uppercase mb-6">
+          <p className="font-mono text-[9px] tracking-[0.3em] text-white/40 uppercase mb-6">
             Stay Informed
           </p>
 
@@ -662,7 +660,7 @@ export default function NewsPage() {
           </h4>
 
           {/* Description */}
-          <p className="text-white/35 text-[14px] font-light leading-[1.7] max-w-[440px] mx-auto mb-10">
+          <p className="text-white/55 text-[14px] font-light leading-[1.7] max-w-[440px] mx-auto mb-10">
             Get weekly briefings on new competitions, results, and architecture industry news delivered to your inbox.
           </p>
 
@@ -674,12 +672,12 @@ export default function NewsPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
-                className="w-full h-[52px] bg-white/[0.04] border border-white/[0.08] rounded-xl px-5 text-[13px] text-white font-light tracking-[0.02em] placeholder:text-white/20 focus:outline-none focus:border-white/[0.16] focus:bg-white/[0.06] transition-all duration-300"
+                className="w-full h-[52px] bg-white/[0.04] border border-white/[0.12] rounded-xl px-5 text-[13px] text-white font-light tracking-[0.02em] placeholder:text-white/40 focus:outline-none focus:border-white/[0.16] focus:bg-white/[0.06] transition-all duration-300"
               />
             </div>
             <a
               href="/contact"
-              className="shrink-0 inline-flex items-center justify-center gap-2.5 bg-[#EBFA13] hover:bg-white text-black text-[10px] tracking-[0.2em] uppercase font-semibold px-7 h-[52px] rounded-xl transition-all duration-300 hover:shadow-[0_0_30px_-6px_rgba(235,250,19,0.3)]"
+              className="shrink-0 inline-flex items-center justify-center gap-2.5 bg-[#FFFFFF] hover:bg-white text-black text-[10px] tracking-[0.2em] uppercase font-semibold px-7 h-[52px] rounded-xl transition-all duration-300 hover:shadow-[0_0_30px_-6px_rgba(255,255,255,0.3)]"
             >
               Subscribe
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
@@ -689,7 +687,7 @@ export default function NewsPage() {
           </div>
 
           {/* Trust line */}
-          <p className="font-mono text-[9px] text-white/15 tracking-[0.15em] uppercase mt-6">
+          <p className="font-mono text-[9px] text-white/30 tracking-[0.15em] uppercase mt-6">
             No spam. Unsubscribe anytime.
           </p>
         </div>

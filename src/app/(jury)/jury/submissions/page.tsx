@@ -45,7 +45,7 @@ export default function JurySubmissionsPage() {
   if (authLoading || loading) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
-        <div className="h-6 w-6 border-2 border-white/10 border-t-[#EBFA13] rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-white/10 border-t-[#FFFFFF] rounded-full animate-spin" />
       </div>
     );
   }
@@ -54,8 +54,8 @@ export default function JurySubmissionsPage() {
     return (
       <div className="flex min-h-[40vh] items-center justify-center">
         <div className="text-center space-y-3">
-          <p className="text-white/40 text-sm">{error}</p>
-          <button onClick={() => window.location.reload()} className="text-[#EBFA13] text-sm hover:underline">Retry</button>
+          <p className="text-white/60 text-sm">{error}</p>
+          <button onClick={() => window.location.reload()} className="text-[#FFFFFF] text-sm hover:underline">Retry</button>
         </div>
       </div>
     );
@@ -65,23 +65,23 @@ export default function JurySubmissionsPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-white">Submissions to Review</h1>
-        <p className="text-[13px] text-white/30 mt-1">Anonymized entries for evaluation</p>
+        <p className="text-[13px] text-white/50 mt-1">Anonymized entries for evaluation</p>
       </div>
 
       {submissions.length === 0 ? (
-        <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-12 text-center">
-          <p className="text-white/30 text-[14px] mb-2">No submissions to review</p>
-          <p className="text-white/20 text-[12px]">Submissions assigned for your review will appear here.</p>
+        <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-12 text-center">
+          <p className="text-white/50 text-[14px] mb-2">No submissions to review</p>
+          <p className="text-white/40 text-[12px]">Submissions assigned for your review will appear here.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {submissions.map((sub) => (
-            <div key={sub.id} className="rounded-xl border border-white/[0.06] bg-[#111111] p-5 flex items-center justify-between">
+            <div key={sub.id} className="rounded-xl border border-white/[0.10] bg-[#111111] p-5 flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-[11px] text-[#EBFA13]/60">{sub.anonymousCode}</span>
+                  <span className="font-mono text-[11px] text-[#FFFFFF]/60">{sub.anonymousCode}</span>
                 </div>
-                <p className="text-[12px] text-white/30">{sub.competitionTitle}</p>
+                <p className="text-[12px] text-white/50">{sub.competitionTitle}</p>
               </div>
               <div className="flex items-center gap-3">
                 {sub.finalScore != null && <span className="text-[14px] font-medium text-white">{sub.finalScore.toFixed(1)}</span>}

@@ -156,10 +156,10 @@ function IconDot() {
    ═══════════════════════════════════════════════════ */
 
 const statusStyles: Record<string, string> = {
-  draft: 'bg-white/10 text-white/40',
+  draft: 'bg-white/10 text-white/60',
   submitted: 'bg-blue-500/20 text-blue-400',
   under_review: 'bg-amber-500/20 text-amber-400',
-  scored: 'bg-[#EBFA13]/20 text-[#EBFA13]',
+  scored: 'bg-[#FFFFFF]/20 text-[#FFFFFF]',
   winner: 'bg-amber-400/20 text-amber-300',
 };
 
@@ -183,7 +183,7 @@ function Skeleton({ className = '' }: { className?: string }) {
 
 function StatCardSkeleton() {
   return (
-    <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-3">
+    <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-3">
       <Skeleton className="h-3 w-20" />
       <Skeleton className="h-8 w-16" />
       <Skeleton className="h-1.5 w-full" />
@@ -193,7 +193,7 @@ function StatCardSkeleton() {
 
 function CompetitionCardSkeleton() {
   return (
-    <div className="bg-[#111111] border border-white/[0.06] rounded-xl overflow-hidden flex">
+    <div className="bg-[#111111] border border-white/[0.10] rounded-xl overflow-hidden flex">
       <Skeleton className="w-[120px] h-[90px] rounded-none" />
       <div className="flex-1 p-4 space-y-2">
         <Skeleton className="h-3 w-24" />
@@ -206,7 +206,7 @@ function CompetitionCardSkeleton() {
 
 function SubmissionRowSkeleton() {
   return (
-    <div className="flex items-center gap-4 py-3 border-b border-white/[0.04]">
+    <div className="flex items-center gap-4 py-3 border-b border-white/[0.12]">
       <Skeleton className="h-4 w-40 flex-1" />
       <Skeleton className="h-4 w-24" />
       <Skeleton className="h-5 w-16 rounded-full" />
@@ -268,13 +268,13 @@ function NotificationIcon({ type }: { type: string }) {
   switch (type) {
     case 'score':
     case 'result':
-      return <span className={`${base} bg-[#EBFA13]/15 text-[#EBFA13]`}><IconTrophy /></span>;
+      return <span className={`${base} bg-[#FFFFFF]/15 text-[#FFFFFF]`}><IconTrophy /></span>;
     case 'deadline':
       return <span className={`${base} bg-amber-500/15 text-amber-400`}><IconCalendar /></span>;
     case 'submission':
       return <span className={`${base} bg-blue-500/15 text-blue-400`}><IconCheck /></span>;
     default:
-      return <span className={`${base} bg-white/[0.06] text-white/40`}><IconBell /></span>;
+      return <span className={`${base} bg-white/[0.06] text-white/60`}><IconBell /></span>;
   }
 }
 
@@ -349,10 +349,10 @@ export default function DashboardPage() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <p className="text-white/40 text-sm">{error}</p>
+          <p className="text-white/60 text-sm">{error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="text-[#EBFA13] text-sm hover:underline"
+            className="text-[#FFFFFF] text-sm hover:underline"
           >
             Retry
           </button>
@@ -376,7 +376,7 @@ export default function DashboardPage() {
             <h1 className="text-[24px] font-light text-white tracking-[-0.02em]">
               Welcome back, <span className="text-white/90">{user?.name ?? 'Architect'}</span>
             </h1>
-            <p className="font-mono text-[11px] tracking-[0.08em] text-white/25 uppercase">
+            <p className="font-mono text-[11px] tracking-[0.08em] text-white/45 uppercase">
               {todayStr}
             </p>
           </>
@@ -395,8 +395,8 @@ export default function DashboardPage() {
         ) : (
           <>
             {/* Total Submissions */}
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-white/25">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-2">
+              <div className="flex items-center gap-2 text-white/45">
                 <IconSubmissions />
                 <span className="font-mono text-[9px] tracking-[0.22em] uppercase">
                   Total Submissions
@@ -408,8 +408,8 @@ export default function DashboardPage() {
             </div>
 
             {/* Win Rate */}
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-white/25">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-2">
+              <div className="flex items-center gap-2 text-white/45">
                 <IconTrophy />
                 <span className="font-mono text-[9px] tracking-[0.22em] uppercase">
                   Win Rate
@@ -420,14 +420,14 @@ export default function DashboardPage() {
                   ? `${Math.round((data.stats.totalWins / data.stats.totalSubmissions) * 100)}%`
                   : '0%'}
               </p>
-              <p className="font-mono text-[9px] tracking-[0.12em] text-white/20">
+              <p className="font-mono text-[9px] tracking-[0.12em] text-white/40">
                 {data?.stats.totalWins ?? 0} win{(data?.stats.totalWins ?? 0) !== 1 ? 's' : ''}
               </p>
             </div>
 
             {/* Active Entries */}
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-white/25">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-2">
+              <div className="flex items-center gap-2 text-white/45">
                 <IconActive />
                 <span className="font-mono text-[9px] tracking-[0.22em] uppercase">
                   Active Entries
@@ -439,8 +439,8 @@ export default function DashboardPage() {
             </div>
 
             {/* Quality Score */}
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-white/25">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5 space-y-2">
+              <div className="flex items-center gap-2 text-white/45">
                 <IconQuality />
                 <span className="font-mono text-[9px] tracking-[0.22em] uppercase">
                   Quality Score
@@ -448,7 +448,7 @@ export default function DashboardPage() {
               </div>
               <p className="text-[28px] font-light text-white leading-none">
                 {data?.stats.qualityScore?.toFixed(1) ?? '0.0'}
-                <span className="text-[13px] text-white/20 ml-1">/ 10</span>
+                <span className="text-[13px] text-white/40 ml-1">/ 10</span>
               </p>
               <div className="h-1.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
                 <div
@@ -457,7 +457,7 @@ export default function DashboardPage() {
                     width: `${((data?.stats.qualityScore ?? 0) / 10) * 100}%`,
                     background:
                       (data?.stats.qualityScore ?? 0) >= 7
-                        ? '#EBFA13'
+                        ? '#FFFFFF'
                         : (data?.stats.qualityScore ?? 0) >= 4
                         ? '#f59e0b'
                         : '#ef4444',
@@ -481,7 +481,7 @@ export default function DashboardPage() {
               <h2 className="text-[15px] font-semibold text-white">Recommended Competitions</h2>
               <Link
                 href="/competitions"
-                className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/30 hover:text-[#EBFA13] transition-colors flex items-center gap-1"
+                className="font-mono text-[9px] tracking-[0.18em] uppercase text-white/50 hover:text-[#FFFFFF] transition-colors flex items-center gap-1"
               >
                 View all <IconArrowRight />
               </Link>
@@ -504,7 +504,7 @@ export default function DashboardPage() {
                     <Link
                       key={comp.id}
                       href={`/competitions/${comp.slug}`}
-                      className="group bg-[#111111] border border-white/[0.06] rounded-xl overflow-hidden flex hover:border-white/[0.12] transition-colors"
+                      className="group bg-[#111111] border border-white/[0.10] rounded-xl overflow-hidden flex hover:border-white/[0.12] transition-colors"
                     >
                       {/* Thumbnail */}
                       <div className="w-[120px] h-[90px] shrink-0 bg-white/[0.03] overflow-hidden">
@@ -515,7 +515,7 @@ export default function DashboardPage() {
                             className="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-white/10">
+                          <div className="w-full h-full flex items-center justify-center text-white/25">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                               <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.2" />
                               <circle cx="8.5" cy="10.5" r="2" stroke="currentColor" strokeWidth="1" />
@@ -528,11 +528,11 @@ export default function DashboardPage() {
                       {/* Details */}
                       <div className="flex-1 p-4 flex flex-col justify-center gap-1.5 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="inline-block rounded-full bg-white/[0.06] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-white/40">
+                          <span className="inline-block rounded-full bg-white/[0.06] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-white/60">
                             {comp.type}
                           </span>
                           {comp.location && (
-                            <span className="font-mono text-[9px] text-white/20 tracking-[0.06em] truncate">
+                            <span className="font-mono text-[9px] text-white/40 tracking-[0.06em] truncate">
                               {comp.location}
                             </span>
                           )}
@@ -540,8 +540,8 @@ export default function DashboardPage() {
                         <p className="text-[13px] text-white font-medium truncate group-hover:text-white/90 transition-colors">
                           {comp.title}
                         </p>
-                        <div className="flex items-center gap-3 text-[10px] text-white/30 font-mono">
-                          <span className="text-[#EBFA13]/80">
+                        <div className="flex items-center gap-3 text-[10px] text-white/50 font-mono">
+                          <span className="text-[#FFFFFF]/80">
                             {formatPrize(comp.prizeTotal, comp.prizeCurrency)}
                           </span>
                           <span>
@@ -555,7 +555,7 @@ export default function DashboardPage() {
                       </div>
 
                       {/* Arrow */}
-                      <div className="flex items-center pr-4 text-white/10 group-hover:text-white/30 transition-colors">
+                      <div className="flex items-center pr-4 text-white/25 group-hover:text-white/50 transition-colors">
                         <IconArrowRight />
                       </div>
                     </Link>
@@ -563,8 +563,8 @@ export default function DashboardPage() {
                 })}
               </div>
             ) : (
-              <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-8 text-center">
-                <p className="text-white/20 text-sm">No recommended competitions right now.</p>
+              <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-8 text-center">
+                <p className="text-white/40 text-sm">No recommended competitions right now.</p>
               </div>
             )}
           </section>
@@ -574,23 +574,23 @@ export default function DashboardPage() {
             <h2 className="text-[15px] font-semibold text-white">Your Submissions</h2>
 
             {isLoading ? (
-              <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5">
+              <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5">
                 <SubmissionRowSkeleton />
                 <SubmissionRowSkeleton />
                 <SubmissionRowSkeleton />
                 <SubmissionRowSkeleton />
               </div>
             ) : allSubmissions.length ? (
-              <div className="bg-[#111111] border border-white/[0.06] rounded-xl overflow-hidden">
+              <div className="bg-[#111111] border border-white/[0.10] rounded-xl overflow-hidden">
                 {/* Table header */}
-                <div className="grid grid-cols-[1fr_1fr_100px] gap-4 px-5 py-3 border-b border-white/[0.04]">
-                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">
+                <div className="grid grid-cols-[1fr_1fr_100px] gap-4 px-5 py-3 border-b border-white/[0.12]">
+                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">
                     Title
                   </span>
-                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">
+                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">
                     Competition
                   </span>
-                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 text-right">
+                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 text-right">
                     Status
                   </span>
                 </div>
@@ -599,10 +599,10 @@ export default function DashboardPage() {
                 {allSubmissions.map((s) => (
                   <div
                     key={s.id}
-                    className="grid grid-cols-[1fr_1fr_100px] gap-4 px-5 py-3 border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.02] transition-colors"
+                    className="grid grid-cols-[1fr_1fr_100px] gap-4 px-5 py-3 border-b border-white/[0.12] last:border-b-0 hover:bg-white/[0.02] transition-colors"
                   >
-                    <span className="text-[13px] text-white/80 truncate">{s.title}</span>
-                    <span className="text-[12px] text-white/30 truncate">{s.competitionTitle}</span>
+                    <span className="text-[13px] text-white/90 truncate">{s.title}</span>
+                    <span className="text-[12px] text-white/50 truncate">{s.competitionTitle}</span>
                     <span className="text-right">
                       <StatusBadge status={s.status} />
                     </span>
@@ -610,8 +610,8 @@ export default function DashboardPage() {
                 ))}
               </div>
             ) : (
-              <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-8 text-center">
-                <p className="text-white/20 text-sm">No submissions yet.</p>
+              <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-8 text-center">
+                <p className="text-white/40 text-sm">No submissions yet.</p>
               </div>
             )}
           </section>
@@ -624,7 +624,7 @@ export default function DashboardPage() {
           <section className="space-y-4">
             <h2 className="text-[15px] font-semibold text-white">Upcoming Deadlines</h2>
 
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5">
               {isLoading ? (
                 <TimelineSkeleton />
               ) : upcomingDeadlines.length ? (
@@ -643,16 +643,16 @@ export default function DashboardPage() {
                         )}
 
                         {/* Dot */}
-                        <div className={`mt-[6px] shrink-0 ${isUrgent ? 'text-[#EBFA13]' : 'text-white/15'}`}>
+                        <div className={`mt-[6px] shrink-0 ${isUrgent ? 'text-[#FFFFFF]' : 'text-white/30'}`}>
                           <IconDot />
                         </div>
 
                         {/* Content */}
                         <div className="pb-5 min-w-0">
-                          <p className="text-[13px] text-white/70 truncate leading-snug">
+                          <p className="text-[13px] text-white/85 truncate leading-snug">
                             {s.competition.title}
                           </p>
-                          <p className={`font-mono text-[10px] tracking-[0.06em] mt-0.5 ${isUrgent ? 'text-[#EBFA13]/70' : 'text-white/20'}`}>
+                          <p className={`font-mono text-[10px] tracking-[0.06em] mt-0.5 ${isUrgent ? 'text-[#FFFFFF]/70' : 'text-white/40'}`}>
                             {format(deadline, 'MMM d, yyyy')}
                             {daysLeft >= 0 && (
                               <span className="ml-2">
@@ -666,7 +666,7 @@ export default function DashboardPage() {
                   })}
                 </div>
               ) : (
-                <p className="text-white/20 text-sm text-center py-4">No upcoming deadlines.</p>
+                <p className="text-white/40 text-sm text-center py-4">No upcoming deadlines.</p>
               )}
             </div>
           </section>
@@ -675,7 +675,7 @@ export default function DashboardPage() {
           <section className="space-y-4">
             <h2 className="text-[15px] font-semibold text-white">Recent Notifications</h2>
 
-            <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5">
+            <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5">
               {isLoading ? (
                 <NotificationSkeleton />
               ) : data?.notifications?.length ? (
@@ -690,15 +690,15 @@ export default function DashboardPage() {
                     >
                       <NotificationIcon type={n.type} />
                       <div className="flex-1 min-w-0">
-                        <p className="text-[13px] text-white/70 truncate leading-snug">
+                        <p className="text-[13px] text-white/85 truncate leading-snug">
                           {n.title}
                         </p>
-                        <p className="font-mono text-[9px] tracking-[0.06em] text-white/20 mt-0.5">
+                        <p className="font-mono text-[9px] tracking-[0.06em] text-white/40 mt-0.5">
                           {formatDistanceToNow(new Date(n.createdAt), { addSuffix: true })}
                         </p>
                       </div>
                       {!n.read && (
-                        <div className="mt-2 shrink-0 text-[#EBFA13]">
+                        <div className="mt-2 shrink-0 text-[#FFFFFF]">
                           <IconDot />
                         </div>
                       )}
@@ -706,7 +706,7 @@ export default function DashboardPage() {
                   ))}
                 </div>
               ) : (
-                <p className="text-white/20 text-sm text-center py-4">No notifications.</p>
+                <p className="text-white/40 text-sm text-center py-4">No notifications.</p>
               )}
             </div>
           </section>
@@ -718,12 +718,12 @@ export default function DashboardPage() {
             <div className="flex flex-col gap-2">
               <Link
                 href="/competitions"
-                className="flex items-center justify-between bg-[#111111] border border-white/[0.06] rounded-xl px-5 py-3.5 hover:border-[#EBFA13]/30 hover:bg-[#EBFA13]/[0.03] transition-all group"
+                className="flex items-center justify-between bg-[#111111] border border-white/[0.10] rounded-xl px-5 py-3.5 hover:border-[#FFFFFF]/30 hover:bg-[#FFFFFF]/[0.03] transition-all group"
               >
-                <span className="text-[13px] text-white/70 group-hover:text-white transition-colors">
+                <span className="text-[13px] text-white/85 group-hover:text-white transition-colors">
                   Browse Competitions
                 </span>
-                <span className="text-white/20 group-hover:text-[#EBFA13] transition-colors">
+                <span className="text-white/40 group-hover:text-[#FFFFFF] transition-colors">
                   <IconArrowRight />
                 </span>
               </Link>
@@ -731,17 +731,17 @@ export default function DashboardPage() {
               {firstDraft && (
                 <Link
                   href={`/dashboard/competitions/${firstDraft.competitionId}/submit`}
-                  className="flex items-center justify-between bg-[#111111] border border-white/[0.06] rounded-xl px-5 py-3.5 hover:border-[#EBFA13]/30 hover:bg-[#EBFA13]/[0.03] transition-all group"
+                  className="flex items-center justify-between bg-[#111111] border border-white/[0.10] rounded-xl px-5 py-3.5 hover:border-[#FFFFFF]/30 hover:bg-[#FFFFFF]/[0.03] transition-all group"
                 >
                   <div className="min-w-0">
-                    <span className="text-[13px] text-white/70 group-hover:text-white transition-colors block truncate">
+                    <span className="text-[13px] text-white/85 group-hover:text-white transition-colors block truncate">
                       Continue Draft
                     </span>
-                    <span className="font-mono text-[9px] tracking-[0.06em] text-white/20 truncate block mt-0.5">
+                    <span className="font-mono text-[9px] tracking-[0.06em] text-white/40 truncate block mt-0.5">
                       {firstDraft.competition.title}
                     </span>
                   </div>
-                  <span className="text-white/20 group-hover:text-[#EBFA13] transition-colors shrink-0 ml-3">
+                  <span className="text-white/40 group-hover:text-[#FFFFFF] transition-colors shrink-0 ml-3">
                     <IconArrowRight />
                   </span>
                 </Link>
@@ -750,12 +750,12 @@ export default function DashboardPage() {
               {!firstDraft && !isLoading && (
                 <Link
                   href="/competitions"
-                  className="flex items-center justify-between bg-[#111111] border border-white/[0.06] rounded-xl px-5 py-3.5 hover:border-[#EBFA13]/30 hover:bg-[#EBFA13]/[0.03] transition-all group"
+                  className="flex items-center justify-between bg-[#111111] border border-white/[0.10] rounded-xl px-5 py-3.5 hover:border-[#FFFFFF]/30 hover:bg-[#FFFFFF]/[0.03] transition-all group"
                 >
-                  <span className="text-[13px] text-white/70 group-hover:text-white transition-colors">
+                  <span className="text-[13px] text-white/85 group-hover:text-white transition-colors">
                     Start New Submission
                   </span>
-                  <span className="text-white/20 group-hover:text-[#EBFA13] transition-colors">
+                  <span className="text-white/40 group-hover:text-[#FFFFFF] transition-colors">
                     <IconArrowRight />
                   </span>
                 </Link>

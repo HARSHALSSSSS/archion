@@ -543,7 +543,7 @@ async function main() {
       slug: 'archion-launches-ai-competition-platform',
       title: 'Archion Launches AI-Powered Platform to Transform Architecture Competitions',
       summary: 'A new platform aims to bridge the gap between competition winners and commissioned projects, using artificial intelligence to match architects with opportunities and reduce competition management costs by 60%.',
-      content: 'Architecture competitions have long been the proving ground for visionary design, but the pipeline from winning entry to built project remains broken. Archion, a new AI-powered marketplace launching in 2026, aims to fix that by managing the full lifecycle — from brief generation to commission management. The platform uses machine learning to match architect capabilities with competition requirements, pre-screen submissions for compliance, and calibrate jury scoring for bias. Early pilot results show a 94% match relevance accuracy.',
+      content: 'Architecture competitions have long been the proving ground for visionary design, but the pipeline from winning entry to built project remains broken. Archion, a new AI-powered marketplace launching in 2026, aims to fix that by managing the full lifecycle — from brief generation to commission management. The platform uses machine learning to match architect capabilities with competition requirements, pre-screen submissions for compliance, and calibrate evaluation scoring for bias. Early pilot results show a 94% match relevance accuracy.',
       source: 'Dezeen',
       sourceUrl: 'https://www.dezeen.com',
       author: 'Amy Frearson',
@@ -986,23 +986,23 @@ async function main() {
   console.log('Seeded admin user');
 
   // ═══════════════════════════════════════════════════════════════
-  // DEMO JURY USER
+  // DEMO DEVELOPER USER
   // ═══════════════════════════════════════════════════════════════
 
-  const juryUser = await prisma.user.create({
+  const developerUser = await prisma.user.create({
     data: {
-      id: 'demo-jury-001',
-      email: 'jury@archion.com',
+      id: 'demo-developer-001',
+      email: 'developer@archion.com',
       name: 'Prof. Marina Keller',
       avatarUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=face&q=80',
-      role: 'jury',
+      role: 'developer',
       status: 'active',
       subscriptionTier: 'enterprise',
       onboardingDone: true,
       lastLoginAt: new Date(),
     },
   });
-  console.log('Seeded jury user');
+  console.log('Seeded developer user');
 
   // ═══════════════════════════════════════════════════════════════
   // SCRAPER SOURCES

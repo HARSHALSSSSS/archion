@@ -32,13 +32,13 @@ interface ArchitectProfile {
    ═══════════════════════════════════════════════════ */
 
 const SearchIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/25">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/45">
     <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
   </svg>
 );
 
 const LocationIcon = () => (
-  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/30 shrink-0">
+  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/50 shrink-0">
     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
     <circle cx="12" cy="10" r="3" />
   </svg>
@@ -85,7 +85,7 @@ function Skeleton({ className = '' }: { className?: string }) {
 
 function CardSkeleton() {
   return (
-    <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-6 space-y-4 animate-pulse">
+    <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-6 space-y-4 animate-pulse">
       <div className="flex items-center gap-3">
         <Skeleton className="h-12 w-12 rounded-full" />
         <div className="space-y-2 flex-1">
@@ -158,13 +158,13 @@ export default function ArchitectDirectoryPage() {
             ═══════════════════════════════════════════ */}
         <section className="pt-36 sm:pt-44 pb-10 sm:pb-14 px-4">
           <div className="max-w-[1200px] mx-auto">
-            <p className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase mb-3">
+            <p className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase mb-3">
               Discover Talent
             </p>
             <h1 className="text-[32px] sm:text-[44px] font-semibold text-white tracking-[-0.03em] leading-[1.1] mb-4">
               Architect Directory
             </h1>
-            <p className="text-[15px] text-white/35 font-light max-w-[520px]">
+            <p className="text-[15px] text-white/55 font-light max-w-[520px]">
               Explore top architectural talent from around the world. Filter by specialization, search by name or location.
             </p>
           </div>
@@ -186,7 +186,7 @@ export default function ArchitectDirectoryPage() {
                 placeholder="Search by name, firm, location, or specialty..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full bg-[#111111] border border-white/[0.08] rounded-lg pl-10 pr-4 py-3 text-[13px] text-white placeholder:text-white/25 focus:outline-none focus:border-white/[0.2] transition-colors"
+                className="w-full bg-[#111111] border border-white/[0.12] rounded-lg pl-10 pr-4 py-3 text-[13px] text-white placeholder:text-white/45 focus:outline-none focus:border-white/[0.2] transition-colors"
               />
             </div>
 
@@ -198,8 +198,8 @@ export default function ArchitectDirectoryPage() {
                   onClick={() => setActiveSpec(spec)}
                   className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-medium tracking-[0.02em] transition-all duration-200 border ${
                     activeSpec === spec
-                      ? 'bg-[#EBFA13] text-black border-[#EBFA13]'
-                      : 'bg-transparent text-white/40 border-white/[0.08] hover:border-white/[0.2] hover:text-white/70'
+                      ? 'bg-[#FFFFFF] text-black border-[#FFFFFF]'
+                      : 'bg-transparent text-white/60 border-white/[0.12] hover:border-white/[0.2] hover:text-white/85'
                   }`}
                 >
                   {spec}
@@ -218,7 +218,7 @@ export default function ArchitectDirectoryPage() {
             {/* Results count */}
             {!loading && (
               <div className="flex items-center gap-2 mb-6">
-                <span className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase">
+                <span className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase">
                   {filtered.length} Architect{filtered.length !== 1 ? 's' : ''} Found
                 </span>
                 <div className="flex-1 h-px bg-white/[0.06]" />
@@ -250,12 +250,12 @@ export default function ArchitectDirectoryPage() {
                   return (
                     <div
                       key={architect.userId}
-                      className="group bg-[#111111] border border-white/[0.06] rounded-xl p-6 hover:border-white/[0.14] transition-all duration-200"
+                      className="group bg-[#111111] border border-white/[0.10] rounded-xl p-6 hover:border-white/[0.14] transition-all duration-200"
                     >
                       {/* Avatar + Name */}
                       <div className="flex items-center gap-3.5 mb-4">
                         {architect.user.avatarUrl ? (
-                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-white/[0.08]">
+                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-white/[0.12]">
                             <img
                               src={architect.user.avatarUrl}
                               alt={architect.user.name}
@@ -263,8 +263,8 @@ export default function ArchitectDirectoryPage() {
                             />
                           </div>
                         ) : (
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.06]">
-                            <span className="text-[16px] font-semibold text-white/40">{initial}</span>
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.06]">
+                            <span className="text-[16px] font-semibold text-white/60">{initial}</span>
                           </div>
                         )}
                         <div className="min-w-0">
@@ -272,12 +272,12 @@ export default function ArchitectDirectoryPage() {
                             {architect.user.name}
                           </h3>
                           {architect.firmName && (
-                            <p className="text-[11px] text-white/35 truncate">{architect.firmName}</p>
+                            <p className="text-[11px] text-white/55 truncate">{architect.firmName}</p>
                           )}
                           {locationStr && (
                             <div className="flex items-center gap-1 mt-0.5">
                               <LocationIcon />
-                              <span className="text-[10px] text-white/25 truncate">{locationStr}</span>
+                              <span className="text-[10px] text-white/45 truncate">{locationStr}</span>
                             </div>
                           )}
                         </div>
@@ -285,7 +285,7 @@ export default function ArchitectDirectoryPage() {
 
                       {/* Bio excerpt */}
                       {architect.bio && (
-                        <p className="text-[11px] leading-[1.6] text-white/30 font-light mb-4 line-clamp-2">
+                        <p className="text-[11px] leading-[1.6] text-white/50 font-light mb-4 line-clamp-2">
                           {architect.bio}
                         </p>
                       )}
@@ -293,10 +293,10 @@ export default function ArchitectDirectoryPage() {
                       {/* Quality score bar */}
                       <div className="mb-4">
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="font-mono text-[9px] tracking-[0.15em] uppercase text-white/25">
+                          <span className="font-mono text-[9px] tracking-[0.15em] uppercase text-white/45">
                             Quality Score
                           </span>
-                          <span className="font-mono text-[10px] text-white/50">
+                          <span className="font-mono text-[10px] text-white/70">
                             {architect.qualityScore}/100
                           </span>
                         </div>
@@ -305,7 +305,7 @@ export default function ArchitectDirectoryPage() {
                             className="h-full rounded-full transition-all duration-500"
                             style={{
                               width: `${architect.qualityScore}%`,
-                              background: architect.qualityScore >= 70 ? '#EBFA13' : architect.qualityScore >= 40 ? '#f59e0b' : '#ef4444',
+                              background: architect.qualityScore >= 70 ? '#FFFFFF' : architect.qualityScore >= 40 ? '#f59e0b' : '#ef4444',
                               opacity: 0.8,
                             }}
                           />
@@ -314,15 +314,15 @@ export default function ArchitectDirectoryPage() {
 
                       {/* Stats row */}
                       <div className="flex items-center gap-4 mb-4">
-                        <div className="flex items-center gap-1.5 text-white/30">
+                        <div className="flex items-center gap-1.5 text-white/50">
                           <TrophyIcon />
                           <span className="text-[10px] font-mono">{architect.totalWins} win{architect.totalWins !== 1 ? 's' : ''}</span>
                         </div>
-                        <span className="text-[10px] text-white/20 font-mono">
+                        <span className="text-[10px] text-white/40 font-mono">
                           {architect.totalSubmissions} submission{architect.totalSubmissions !== 1 ? 's' : ''}
                         </span>
                         {winRate > 0 && (
-                          <span className="text-[10px] text-[#EBFA13]/60 font-mono">
+                          <span className="text-[10px] text-[#FFFFFF]/60 font-mono">
                             {winRate}% win rate
                           </span>
                         )}
@@ -334,13 +334,13 @@ export default function ArchitectDirectoryPage() {
                           {specs.slice(0, 4).map((spec, i) => (
                             <span
                               key={`${spec}-${i}`}
-                              className="rounded-full border border-white/[0.06] bg-white/[0.03] px-2.5 py-0.5 text-[9px] text-white/40"
+                              className="rounded-full border border-white/[0.10] bg-white/[0.03] px-2.5 py-0.5 text-[9px] text-white/60"
                             >
                               {spec}
                             </span>
                           ))}
                           {specs.length > 4 && (
-                            <span className="rounded-full px-2 py-0.5 text-[9px] text-white/20">
+                            <span className="rounded-full px-2 py-0.5 text-[9px] text-white/40">
                               +{specs.length - 4}
                             </span>
                           )}
@@ -348,17 +348,17 @@ export default function ArchitectDirectoryPage() {
                       )}
 
                       {/* Actions */}
-                      <div className="flex items-center gap-2 pt-4 border-t border-white/[0.06]">
+                      <div className="flex items-center gap-2 pt-4 border-t border-white/[0.10]">
                         <a
                           href={`/architects/${architect.user.id}`}
-                          className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] text-white/60 hover:text-white/90 text-[11px] font-medium py-2 transition-all duration-200"
+                          className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] text-white/80 hover:text-white/90 text-[11px] font-medium py-2 transition-all duration-200"
                         >
                           View Profile
                           <ArrowRightIcon />
                         </a>
                         <a
                           href="/auth/signin"
-                          className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-[#EBFA13] hover:bg-[#d9e812] text-black text-[11px] font-semibold py-2 transition-all duration-200"
+                          className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#E5E5E5] text-black text-[11px] font-semibold py-2 transition-all duration-200"
                         >
                           Invite
                         </a>
@@ -372,13 +372,13 @@ export default function ArchitectDirectoryPage() {
             {/* Empty state */}
             {!loading && filtered.length === 0 && (
               <div className="flex flex-col items-center justify-center py-24 text-center">
-                <div className="h-16 w-16 rounded-full border border-white/[0.08] flex items-center justify-center mb-6">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white/15">
+                <div className="h-16 w-16 rounded-full border border-white/[0.12] flex items-center justify-center mb-6">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white/30">
                     <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
                   </svg>
                 </div>
-                <p className="text-white/50 text-[15px] font-medium mb-1">No architects found</p>
-                <p className="text-white/25 text-[12px] font-light">Try adjusting your search or specialty filters</p>
+                <p className="text-white/70 text-[15px] font-medium mb-1">No architects found</p>
+                <p className="text-white/45 text-[12px] font-light">Try adjusting your search or specialty filters</p>
               </div>
             )}
           </div>

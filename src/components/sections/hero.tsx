@@ -66,10 +66,10 @@ const HeroSection = () => {
         </video>
         {/* Black bg shows while video loads, fades out when ready */}
         <div className={`absolute inset-0 bg-black transition-opacity duration-700 ${ready ? 'opacity-0 pointer-events-none' : 'opacity-100'}`} />
-        {/* Subtle overlay for legibility */}
-        <div className="absolute inset-0 bg-black/20"></div>
-        {/* Bottom gradient to anchor bottom text block */}
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/30 to-transparent"></div>
+        {/* Minimal overlay — just enough for text readability, video stays bright */}
+        <div className="absolute inset-0 bg-black/10"></div>
+        {/* Bottom gradient — subtle, only where text sits */}
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/20 to-transparent"></div>
       </div>
 
       {/* Grid/Layout Layer */}
@@ -77,7 +77,7 @@ const HeroSection = () => {
         {/* Main Headline Container */}
         <div className="flex flex-grow items-center">
           <div className="max-w-[1280px] w-full mx-auto">
-            <h1 className="hero-heading font-serif text-white max-w-5xl">
+            <h1 className="hero-heading font-serif text-black max-w-5xl drop-shadow-[0_2px_20px_rgba(0,0,0,0.15)]">
               <span className="block">Where Design</span>
               <span className="block">Competes To Be Built</span>
             </h1>
@@ -85,11 +85,11 @@ const HeroSection = () => {
         </div>
 
         {/* Bottom Right Information Block */}
-        <div className="absolute bottom-[60px] right-4 sm:right-12 lg:right-24 w-full max-w-[270px]">
-          <div className="border-t border-white/60 pt-3 flex flex-col space-y-[60px] sm:space-y-[80px]">
+        <div className="absolute bottom-[180px] right-4 sm:right-12 lg:right-24 w-full max-w-[270px]">
+          <div className="border-t border-black/40 pt-3 flex flex-col space-y-[60px] sm:space-y-[80px]">
             {/* Tagline */}
             <div>
-              <p className="font-sans text-[11px] leading-tight tracking-[0.25em] text-white m-0 uppercase font-semibold drop-shadow-[0_0_10px_rgba(255,255,255,0.6)]">
+              <p className="font-sans text-[14px] leading-tight tracking-[0.2em] text-black m-0 uppercase font-semibold">
                 From Competition <br />
                 To Commission
               </p>
@@ -97,7 +97,7 @@ const HeroSection = () => {
 
             {/* Description Paragraph */}
             <div>
-              <p className="font-sans text-[12px] leading-[1.7] tracking-[0.01em] text-white/75 m-0 font-light drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]">
+              <p className="font-sans text-[14px] leading-[1.7] tracking-[0.01em] text-black/70 m-0 font-light">
                 ARCHION connects visionary architects with landmark projects through AI-powered competitions.
                 The platform where great design gets built.
               </p>
@@ -106,8 +106,8 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Decorative Dither Overlay as per High Level Design System */}
-      <div className="absolute inset-0 z-10 pointer-events-none opacity-20 overflow-hidden">
+      {/* Subtle grain — barely visible */}
+      <div className="absolute inset-0 z-10 pointer-events-none opacity-[0.06] overflow-hidden">
         <div className="h-full w-full bg-[radial-gradient(circle,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:4px_4px]"></div>
       </div>
     </section>

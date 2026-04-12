@@ -1,184 +1,193 @@
-import React from 'react';
-import { Linkedin, Twitter } from 'lucide-react';
+'use client';
+
+import React, { useState } from 'react';
 
 const Footer = () => {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      setSubscribed(true);
+      setEmail('');
+      setTimeout(() => setSubscribed(false), 4000);
+    }
+  };
+
   return (
-    <footer className="w-full bg-[#000000] text-white pt-[50px] pb-12 sm:pt-[70px]">
-      <div className="container mx-auto px-4 sm:px-8 max-w-[1280px]">
-        {/* Main Footer Grid: Split into Logo/Links and Mailing List */}
-        <div className="flex flex-col lg:flex-row justify-between gap-12 mb-20 lg:mb-32">
+    <footer className="w-full bg-[#0a0a0a] text-white">
 
-          {/* Left Side: Logo and Link Columns */}
-          <div className="flex flex-col sm:flex-row w-full lg:w-2/3 gap-12 sm:gap-24 lg:gap-32">
-            {/* Logo Section */}
-            <div className="flex-shrink-0">
-              <a href="/" className="inline-flex items-center gap-2.5 select-none">
-                {/* Shield icon */}
-                <svg width="22" height="24" viewBox="0 0 20 22" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M10 1L1 4.6V11.2C1 16.28 5.08 21.02 10 22C14.92 21.02 19 16.28 19 11.2V4.6L10 1Z"
-                    stroke="white" strokeWidth="1.4" strokeLinejoin="round"
-                  />
-                  <path
-                    d="M6.5 11l2.8 2.8L14 8"
-                    stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"
-                  />
-                </svg>
-                <span
-                  style={{ fontFamily: "'Inter', system-ui, sans-serif", letterSpacing: '0.3em' }}
-                  className="text-white text-[13px] font-bold uppercase"
-                >
-                  ARCHION
-                </span>
-              </a>
-            </div>
-
-            {/* Links Columns */}
-            <div className="grid grid-cols-2 gap-x-12 sm:gap-x-24">
-              {/* Product Column */}
-              <div>
-                <h3 className="text-[10px] font-medium uppercase tracking-[0.05em] text-[#A1A1AA] mb-6">
-                  Platform
-                </h3>
-                <ul className="space-y-4">
-                  <li>
-                    <a
-                      href="/products"
-                      className="text-[12px] font-normal uppercase tracking-wide hover:text-[#A1A1AA] transition-colors duration-200"
-                    >
-                      Compete
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/products"
-                      className="text-[12px] font-normal uppercase tracking-wide hover:text-[#A1A1AA] transition-colors duration-200"
-                    >
-                      Connect
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/products"
-                      className="text-[12px] font-normal uppercase tracking-wide hover:text-[#A1A1AA] transition-colors duration-200"
-                    >
-                      Commission
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Company Column */}
-              <div>
-                <h3 className="text-[10px] font-medium uppercase tracking-[0.05em] text-[#A1A1AA] mb-6">
-                  Company
-                </h3>
-                <ul className="space-y-4">
-                  <li>
-                    <a
-                      href="/about"
-                      className="text-[12px] font-normal uppercase tracking-wide hover:text-[#A1A1AA] transition-colors duration-200"
-                    >
-                      About Us
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/competitions"
-                      className="text-[12px] font-normal uppercase tracking-wide hover:text-[#A1A1AA] transition-colors duration-200"
-                    >
-                      Competitions
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/news"
-                      className="text-[12px] font-normal uppercase tracking-wide hover:text-[#A1A1AA] transition-colors duration-200"
-                    >
-                      News
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/pricing"
-                      className="text-[12px] font-normal uppercase tracking-wide hover:text-[#A1A1AA] transition-colors duration-200"
-                    >
-                      Pricing
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/contact"
-                      className="text-[12px] font-normal uppercase tracking-wide hover:text-[#A1A1AA] transition-colors duration-200"
-                    >
-                      Contact
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/careers"
-                      className="text-[12px] font-normal uppercase tracking-wide hover:text-[#A1A1AA] transition-colors duration-200"
-                    >
-                      Careers
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Side: Mailing List Signup */}
-          <div className="w-full lg:w-[320px] shrink-0">
-            <h3 className="text-[10px] font-medium uppercase tracking-[0.05em] text-[#A1A1AA] mb-6">
-              Join Our Mailing List
-            </h3>
-            <form action="#" method="GET" className="flex gap-2">
+      {/* ═══ NEWSLETTER STRIP ═══ */}
+      <div className="border-t border-white/[0.12]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 py-10">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+            <p className="text-white/70 text-[14px] font-light">
+              Be the first to know when new competitions are launched
+            </p>
+            <form onSubmit={handleSubscribe} className="flex gap-0">
               <input
                 type="email"
-                placeholder="Email Address"
-                className="flex-1 bg-[#18181B] border-none rounded-md px-4 py-3 text-[13px] text-white focus:outline-none focus:ring-1 focus:ring-[#EBFA13] transition-all duration-200 placeholder:text-[#52525B]"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                className="w-[260px] bg-transparent border border-white/[0.15] border-r-0 px-4 py-2.5 text-[13px] text-white placeholder:text-white/45 focus:outline-none focus:border-white/40 transition-all"
               />
-              <button
-                type="submit"
-                className="shrink-0 rounded-md bg-[#EBFA13] px-4 py-3 text-[12px] font-semibold text-black transition-all hover:bg-[#d9e812]"
-              >
-                Subscribe
+              <button type="submit" className="border border-white/[0.15] bg-transparent hover:bg-white hover:text-black px-5 py-2.5 text-[13px] text-white font-normal transition-all duration-300">
+                {subscribed ? 'Subscribed' : 'Subscribe'}
               </button>
             </form>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Section: Copyright, Legal, and Socials */}
-        <div className="flex flex-col-reverse sm:flex-row justify-between items-center border-t border-[#27272A] pt-10 gap-8">
-          {/* Copyright + Legal */}
-          <div className="flex items-center gap-6">
-            <span className="text-[10px] font-medium uppercase tracking-[0.05em] text-[#A1A1AA]">
-              © 2026 ARCHION
-            </span>
-            <a href="/privacy" className="text-[10px] font-medium uppercase tracking-[0.05em] text-[#52525B] hover:text-[#A1A1AA] transition-colors">
-              Privacy
-            </a>
-            <a href="/terms" className="text-[10px] font-medium uppercase tracking-[0.05em] text-[#52525B] hover:text-[#A1A1AA] transition-colors">
-              Terms
-            </a>
+      {/* ═══ MAIN FOOTER ═══ */}
+      <div className="border-t border-white/[0.12]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 py-14 sm:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-14 lg:gap-20">
+
+            {/* Left — CTA */}
+            <div>
+              <h3 className="text-white text-[22px] sm:text-[26px] font-normal leading-[1.25] tracking-[-0.01em] mb-6">
+                Do you have a competition<br />idea of your own?
+              </h3>
+              <a
+                href="/contact"
+                className="inline-flex items-center border border-white/30 hover:bg-white hover:text-black px-6 py-3 text-[14px] text-white font-normal transition-all duration-300"
+              >
+                Launch a competition
+              </a>
+            </div>
+
+            {/* Right — Link columns */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-10">
+
+              {/* ARCHION FOR */}
+              <div>
+                <h4 className="text-[11px] text-white/60 uppercase tracking-[0.12em] mb-5 font-normal">Archion For</h4>
+                <ul className="space-y-3">
+                  {[
+                    { label: 'Government agencies', href: '/contact' },
+                    { label: 'Non-profit organizations', href: '/contact' },
+                    { label: 'Real estate developers', href: '/contact' },
+                    { label: 'Educational institutions', href: '/contact' },
+                    { label: 'Hospitality industries', href: '/contact' },
+                    { label: 'Cultural institutions', href: '/contact' },
+                    { label: 'Construction product brands', href: '/contact' },
+                  ].map(link => (
+                    <li key={link.label}>
+                      <a href={link.href} className="text-[14px] text-white/90 hover:text-white underline decoration-white/20 hover:decoration-white/60 underline-offset-[3px] transition-all duration-200 font-light">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* COMPETITIONS */}
+              <div>
+                <h4 className="text-[11px] text-white/60 uppercase tracking-[0.12em] mb-5 font-normal">Competitions</h4>
+                <ul className="space-y-3">
+                  {[
+                    { label: 'All open competitions', href: '/competitions' },
+                    { label: 'Ideas competitions', href: '/competitions' },
+                    { label: 'Realization projects', href: '/competitions' },
+                    { label: 'Student competitions', href: '/competitions' },
+                    { label: 'Invited competitions', href: '/competitions' },
+                    { label: 'Competition results', href: '/competitions' },
+                    { label: 'Guest jury', href: '/about' },
+                  ].map(link => (
+                    <li key={link.label}>
+                      <a href={link.href} className="text-[14px] text-white/90 hover:text-white underline decoration-white/20 hover:decoration-white/60 underline-offset-[3px] transition-all duration-200 font-light">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* RESOURCES */}
+              <div>
+                <h4 className="text-[11px] text-white/60 uppercase tracking-[0.12em] mb-5 font-normal">Resources</h4>
+                <ul className="space-y-3">
+                  {[
+                    { label: 'News & Insights', href: '/news' },
+                    { label: 'Architect directory', href: '/architects' },
+                    { label: 'Pricing', href: '/pricing' },
+                    { label: 'Platform guide', href: '/products' },
+                  ].map(link => (
+                    <li key={link.label}>
+                      <a href={link.href} className="text-[14px] text-white/90 hover:text-white underline decoration-white/20 hover:decoration-white/60 underline-offset-[3px] transition-all duration-200 font-light">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                <h4 className="text-[11px] text-white/60 uppercase tracking-[0.12em] mt-8 mb-5 font-normal">Get Inspired</h4>
+                <ul className="space-y-3">
+                  {[
+                    { label: 'Design projects archive', href: '/competitions' },
+                    { label: 'Video lectures', href: '#' },
+                    { label: 'Book store', href: '#' },
+                  ].map(link => (
+                    <li key={link.label}>
+                      <a href={link.href} className="text-[14px] text-white/90 hover:text-white underline decoration-white/20 hover:decoration-white/60 underline-offset-[3px] transition-all duration-200 font-light">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* ABOUT */}
+              <div>
+                <h4 className="text-[11px] text-white/60 uppercase tracking-[0.12em] mb-5 font-normal">About</h4>
+                <ul className="space-y-3">
+                  {[
+                    { label: 'About us', href: '/about' },
+                    { label: 'Competition integrity', href: '/about' },
+                    { label: 'Contact us', href: '/contact' },
+                    { label: 'Privacy policy', href: '/privacy' },
+                    { label: 'Terms of service', href: '/terms' },
+                  ].map(link => (
+                    <li key={link.label}>
+                      <a href={link.href} className="text-[14px] text-white/90 hover:text-white underline decoration-white/20 hover:decoration-white/60 underline-offset-[3px] transition-all duration-200 font-light">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ═══ BOTTOM BAR ═══ */}
+      <div className="border-t border-white/[0.12]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 py-6 flex flex-col-reverse sm:flex-row justify-between items-center gap-4">
+          <div className="flex items-center gap-2">
+            <svg width="16" height="18" viewBox="0 0 20 22" fill="none">
+              <path d="M10 1L1 4.6V11.2C1 16.28 5.08 21.02 10 22C14.92 21.02 19 16.28 19 11.2V4.6L10 1Z" stroke="white" strokeOpacity="0.4" strokeWidth="1" strokeLinejoin="round" />
+              <path d="M6.5 11l2.8 2.8L14 8" stroke="white" strokeOpacity="0.4" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="text-[12px] text-white/50 font-light tracking-wide">ARCHION</span>
+            <span className="text-[12px] text-white/30 mx-2">|</span>
+            <span className="text-[12px] text-white/40 font-light">&copy; 2026</span>
           </div>
 
-          {/* Social Icons */}
-          <div className="flex items-center space-x-6">
-            <a
-              href="https://linkedin.com/company/archion"
-              className="text-white hover:text-[#A1A1AA] transition-colors duration-200"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="h-4 w-4" />
-            </a>
-            <a
-              href="https://x.com/archion_hq"
-              className="text-white hover:text-[#A1A1AA] transition-colors duration-200"
-              aria-label="X"
-            >
-              <Twitter className="h-4 w-4" />
-            </a>
+          <div className="flex items-center gap-5">
+            {[
+              { label: 'LinkedIn', href: 'https://linkedin.com/company/archion', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg> },
+              { label: 'Instagram', href: 'https://instagram.com/archion_hq', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg> },
+              { label: 'X', href: 'https://x.com/archion_hq', icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> },
+              { label: 'YouTube', href: 'https://youtube.com/@archion', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> },
+            ].map(social => (
+              <a key={social.label} href={social.href} className="text-white/45 hover:text-white/80 transition-colors" aria-label={social.label} target="_blank" rel="noopener">
+                {social.icon}
+              </a>
+            ))}
           </div>
         </div>
       </div>

@@ -52,9 +52,9 @@ function typeBadgeClasses(type: string) {
     case 'student':
       return 'border-[#a78bfa]/40 text-[#a78bfa] bg-[#a78bfa]/10';
     case 'invited':
-      return 'border-white/30 text-white/60 bg-white/5';
+      return 'border-white/30 text-white/80 bg-white/5';
     default:
-      return 'border-white/20 text-white/40 bg-white/5';
+      return 'border-white/20 text-white/60 bg-white/5';
   }
 }
 
@@ -63,7 +63,7 @@ function FeaturedCard({ comp }: { comp: Competition }) {
   return (
     <a
       href={`/competitions/${comp.slug}`}
-      className="group relative flex-shrink-0 w-[340px] sm:w-[380px] snap-start flex flex-col rounded-2xl border border-white/[0.08] bg-[#111111] overflow-hidden transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151515]"
+      className="group relative flex-shrink-0 w-[340px] sm:w-[380px] snap-start flex flex-col rounded-2xl border border-white/[0.12] bg-[#111111] overflow-hidden transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151515]"
     >
       {/* Thumbnail */}
       <div className="relative w-full aspect-[3/2] overflow-hidden bg-[#0a0a0a]">
@@ -76,7 +76,7 @@ function FeaturedCard({ comp }: { comp: Competition }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#111] to-[#0a0a0a]">
-            <span className="font-mono text-[9px] text-white/15 uppercase tracking-[0.15em]">
+            <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em]">
               No Image
             </span>
           </div>
@@ -93,7 +93,7 @@ function FeaturedCard({ comp }: { comp: Competition }) {
 
         {/* Featured tag */}
         <div className="absolute bottom-3 left-3">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#EBFA13] px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.1em] text-black">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF] px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.1em] text-black">
             Featured
           </span>
         </div>
@@ -102,7 +102,7 @@ function FeaturedCard({ comp }: { comp: Competition }) {
       {/* Content */}
       <div className="flex flex-col flex-1 p-5">
         {comp.organizerName && (
-          <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em] mb-2">
+          <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.15em] mb-2">
             {comp.organizerName}
           </span>
         )}
@@ -114,20 +114,20 @@ function FeaturedCard({ comp }: { comp: Competition }) {
         <div className="flex-1" />
 
         {/* Meta row */}
-        <div className="flex items-center justify-between pt-4 border-t border-white/[0.06]">
+        <div className="flex items-center justify-between pt-4 border-t border-white/[0.10]">
           <div className="flex flex-col gap-0.5">
-            <span className="text-[10px] font-mono text-white/25 uppercase tracking-[0.1em]">
+            <span className="text-[10px] font-mono text-white/45 uppercase tracking-[0.1em]">
               Prize
             </span>
-            <span className="text-[13px] font-mono font-medium text-[#EBFA13] tracking-[-0.01em]">
+            <span className="text-[13px] font-mono font-medium text-[#FFFFFF] tracking-[-0.01em]">
               {formatCurrency(comp.prizeTotal, comp.prizeCurrency)}
             </span>
           </div>
           <div className="flex flex-col gap-0.5 items-end">
-            <span className="font-mono text-[10px] text-white/30 uppercase tracking-[0.1em]">
+            <span className="font-mono text-[10px] text-white/50 uppercase tracking-[0.1em]">
               Deadline
             </span>
-            <span className="font-mono text-[10px] text-white/30">
+            <span className="font-mono text-[10px] text-white/50">
               {daysUntil(comp.submissionDeadline)}
             </span>
           </div>
@@ -145,12 +145,12 @@ function FeaturedCard({ comp }: { comp: Competition }) {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="text-white/25"
+              className="text-white/45"
             >
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            <span className="text-[11px] text-white/30 font-light">
+            <span className="text-[11px] text-white/50 font-light">
               {comp.location}
             </span>
           </div>
@@ -165,7 +165,7 @@ function GridCard({ comp }: { comp: Competition }) {
   return (
     <a
       href={`/competitions/${comp.slug}`}
-      className="group relative flex flex-col rounded-2xl border border-white/[0.08] bg-[#111111] overflow-hidden transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151515]"
+      className="group relative flex flex-col rounded-2xl border border-white/[0.12] bg-[#111111] overflow-hidden transition-all duration-300 hover:border-white/[0.16] hover:bg-[#151515]"
     >
       {/* Thumbnail */}
       <div className="relative w-full aspect-[3/2] overflow-hidden bg-[#0a0a0a]">
@@ -178,7 +178,7 @@ function GridCard({ comp }: { comp: Competition }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#111] to-[#0a0a0a]">
-            <span className="font-mono text-[9px] text-white/15 uppercase tracking-[0.15em]">
+            <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em]">
               No Image
             </span>
           </div>
@@ -197,7 +197,7 @@ function GridCard({ comp }: { comp: Competition }) {
       {/* Content */}
       <div className="flex flex-col flex-1 p-5">
         {comp.organizerName && (
-          <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em] mb-2">
+          <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.15em] mb-2">
             {comp.organizerName}
           </span>
         )}
@@ -209,20 +209,20 @@ function GridCard({ comp }: { comp: Competition }) {
         <div className="flex-1" />
 
         {/* Meta row */}
-        <div className="flex items-center justify-between pt-4 border-t border-white/[0.06]">
+        <div className="flex items-center justify-between pt-4 border-t border-white/[0.10]">
           <div className="flex flex-col gap-0.5">
-            <span className="text-[10px] font-mono text-white/25 uppercase tracking-[0.1em]">
+            <span className="text-[10px] font-mono text-white/45 uppercase tracking-[0.1em]">
               Prize
             </span>
-            <span className="text-[13px] font-mono font-medium text-[#EBFA13] tracking-[-0.01em]">
+            <span className="text-[13px] font-mono font-medium text-[#FFFFFF] tracking-[-0.01em]">
               {formatCurrency(comp.prizeTotal, comp.prizeCurrency)}
             </span>
           </div>
           <div className="flex flex-col gap-0.5 items-end">
-            <span className="font-mono text-[10px] text-white/30 uppercase tracking-[0.1em]">
+            <span className="font-mono text-[10px] text-white/50 uppercase tracking-[0.1em]">
               Deadline
             </span>
-            <span className="font-mono text-[10px] text-white/30">
+            <span className="font-mono text-[10px] text-white/50">
               {daysUntil(comp.submissionDeadline)}
             </span>
           </div>
@@ -240,12 +240,12 @@ function GridCard({ comp }: { comp: Competition }) {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="text-white/25"
+              className="text-white/45"
             >
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            <span className="text-[11px] text-white/30 font-light">
+            <span className="text-[11px] text-white/50 font-light">
               {comp.location}
             </span>
           </div>
@@ -258,7 +258,7 @@ function GridCard({ comp }: { comp: Competition }) {
 /* ─── Loading skeleton ─── */
 function SkeletonCard() {
   return (
-    <div className="flex-shrink-0 w-[340px] sm:w-[380px] rounded-2xl border border-white/[0.06] bg-[#111111] overflow-hidden animate-pulse">
+    <div className="flex-shrink-0 w-[340px] sm:w-[380px] rounded-2xl border border-white/[0.10] bg-[#111111] overflow-hidden animate-pulse">
       <div className="w-full aspect-[3/2] bg-white/[0.04]" />
       <div className="p-5 space-y-3">
         <div className="h-2 bg-white/[0.06] rounded w-1/4" />
@@ -271,7 +271,7 @@ function SkeletonCard() {
 
 function GridSkeletonCard() {
   return (
-    <div className="rounded-2xl border border-white/[0.06] bg-[#111111] overflow-hidden animate-pulse">
+    <div className="rounded-2xl border border-white/[0.10] bg-[#111111] overflow-hidden animate-pulse">
       <div className="w-full aspect-[3/2] bg-white/[0.04]" />
       <div className="p-5 space-y-3">
         <div className="h-2 bg-white/[0.06] rounded w-1/4" />
@@ -314,7 +314,7 @@ export default function LiveCompetitions() {
       <div className="max-w-[1280px] mx-auto">
         {/* ── Section header ── */}
         <div className="flex flex-col gap-5 mb-14">
-          <span className="font-mono text-[10px] tracking-[0.28em] text-white/30 uppercase">
+          <span className="font-mono text-[10px] tracking-[0.28em] text-white/50 uppercase">
             Live from the platform
           </span>
 
@@ -329,7 +329,7 @@ export default function LiveCompetitions() {
               >
                 Open Competitions
               </h2>
-              <p className="text-white/35 text-[14px] leading-[1.7] font-light max-w-[520px]">
+              <p className="text-white/55 text-[14px] leading-[1.7] font-light max-w-[520px]">
                 Explore opportunities worldwide — from ideas prizes to fully
                 commissioned projects
               </p>
@@ -338,10 +338,10 @@ export default function LiveCompetitions() {
             {/* Active count */}
             {!loading && activeCount > 0 && (
               <div className="flex items-baseline gap-2 shrink-0">
-                <span className="font-mono text-[28px] sm:text-[32px] font-light text-[#EBFA13] tracking-[-0.03em] leading-none">
+                <span className="font-mono text-[28px] sm:text-[32px] font-light text-[#FFFFFF] tracking-[-0.03em] leading-none">
                   {activeCount}
                 </span>
-                <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.12em]">
+                <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.12em]">
                   Active Competitions
                 </span>
               </div>
@@ -353,8 +353,8 @@ export default function LiveCompetitions() {
         {(loading || featuredComps.length > 0) && (
           <div className="mb-16">
             <div className="flex items-center gap-2 mb-6">
-              <span className="h-[6px] w-[6px] rounded-full bg-[#EBFA13]" />
-              <span className="font-mono text-[10px] tracking-[0.22em] text-white/35 uppercase">
+              <span className="h-[6px] w-[6px] rounded-full bg-[#FFFFFF]" />
+              <span className="font-mono text-[10px] tracking-[0.22em] text-white/55 uppercase">
                 Featured
               </span>
               <div className="flex-1 h-px bg-white/[0.06] ml-3" />
@@ -390,7 +390,7 @@ export default function LiveCompetitions() {
           <div className="mb-14">
             <div className="flex items-center gap-2 mb-8">
               <span className="h-[6px] w-[6px] rounded-full bg-white/40" />
-              <span className="font-mono text-[10px] tracking-[0.22em] text-white/35 uppercase">
+              <span className="font-mono text-[10px] tracking-[0.22em] text-white/55 uppercase">
                 More Open Competitions
               </span>
               <div className="flex-1 h-px bg-white/[0.06] ml-3" />
@@ -410,7 +410,7 @@ export default function LiveCompetitions() {
         <div className="flex justify-center">
           <a
             href="/competitions"
-            className="inline-flex items-center gap-3 bg-[#EBFA13] hover:bg-white text-black text-[11px] tracking-[0.18em] uppercase font-semibold px-8 py-4 rounded-full transition-all duration-300"
+            className="inline-flex items-center gap-3 bg-[#FFFFFF] hover:bg-white text-black text-[11px] tracking-[0.18em] uppercase font-semibold px-8 py-4 rounded-full transition-all duration-300"
           >
             View All Competitions
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none">

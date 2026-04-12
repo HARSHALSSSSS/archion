@@ -36,7 +36,7 @@ interface Competition {
 
 function SearchIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/25">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/45">
       <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
     </svg>
   );
@@ -58,22 +58,22 @@ function DotsIcon() {
 
 function sourceColor(source: string) {
   switch (source) {
-    case 'archion': return 'bg-[#EBFA13]/15 text-[#EBFA13] border-[#EBFA13]/30';
+    case 'archion': return 'bg-[#FFFFFF]/15 text-[#FFFFFF] border-[#FFFFFF]/30';
     case 'buildner': return 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30';
     case 'malcolm_reading': return 'bg-purple-500/15 text-purple-400 border-purple-500/30';
     case 'riba': return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
-    default: return 'bg-white/10 text-white/40 border-white/20';
+    default: return 'bg-white/10 text-white/60 border-white/20';
   }
 }
 
 function statusTabColor(status: string, isActive: boolean) {
-  if (!isActive) return 'text-white/40 border-transparent hover:text-white/60';
+  if (!isActive) return 'text-white/60 border-transparent hover:text-white/80';
   switch (status) {
     case 'all': return 'text-white border-white';
     case 'open': return 'text-green-400 border-green-400';
-    case 'draft': return 'text-white/60 border-white/60';
+    case 'draft': return 'text-white/80 border-white/60';
     case 'judging': return 'text-amber-400 border-amber-400';
-    case 'archived': return 'text-white/30 border-white/30';
+    case 'archived': return 'text-white/50 border-white/30';
     default: return 'text-white border-white';
   }
 }
@@ -81,20 +81,20 @@ function statusTabColor(status: string, isActive: boolean) {
 function statusBadgeClass(status: string) {
   switch (status) {
     case 'open': return 'bg-green-500/15 text-green-400';
-    case 'draft': return 'bg-white/10 text-white/40';
+    case 'draft': return 'bg-white/10 text-white/60';
     case 'judging': return 'bg-amber-500/15 text-amber-400';
-    case 'archived': return 'bg-white/[0.06] text-white/25';
+    case 'archived': return 'bg-white/[0.06] text-white/45';
     case 'closed': return 'bg-red-500/15 text-red-400';
-    default: return 'bg-white/10 text-white/40';
+    default: return 'bg-white/10 text-white/60';
   }
 }
 
 function typeBadgeClass(type: string) {
   switch (type) {
-    case 'realization': return 'bg-[#EBFA13]/15 text-[#EBFA13] border-[#EBFA13]/30';
+    case 'realization': return 'bg-[#FFFFFF]/15 text-[#FFFFFF] border-[#FFFFFF]/30';
     case 'ideas': return 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30';
     case 'student': return 'bg-purple-500/15 text-purple-400 border-purple-500/30';
-    default: return 'bg-white/10 text-white/40 border-white/20';
+    default: return 'bg-white/10 text-white/60 border-white/20';
   }
 }
 
@@ -241,10 +241,10 @@ export default function AdminCompetitionsPage() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <p className="text-white/40 text-sm">{error}</p>
+          <p className="text-white/60 text-sm">{error}</p>
           <button
             onClick={() => { setError(null); fetchCompetitions(); }}
-            className="text-[#EBFA13] text-sm hover:underline"
+            className="text-[#FFFFFF] text-sm hover:underline"
           >
             Retry
           </button>
@@ -262,7 +262,7 @@ export default function AdminCompetitionsPage() {
           Competition Moderation
         </h1>
         {!loading && (
-          <p className="font-mono text-[11px] tracking-[0.08em] text-white/25 uppercase mt-1">
+          <p className="font-mono text-[11px] tracking-[0.08em] text-white/45 uppercase mt-1">
             {filtered.length} competition{filtered.length !== 1 ? 's' : ''}
             {activeTab !== 'all' ? ` (${activeTab})` : ''}
           </p>
@@ -272,7 +272,7 @@ export default function AdminCompetitionsPage() {
       {/* ─── FILTER BAR ─── */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
         {/* Status tabs */}
-        <div className="flex items-center gap-0 border-b border-white/[0.06]">
+        <div className="flex items-center gap-0 border-b border-white/[0.10]">
           {STATUS_TABS.map((tab) => (
             <button
               key={tab.value}
@@ -294,23 +294,23 @@ export default function AdminCompetitionsPage() {
             placeholder="Search competitions..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#141414] border border-white/[0.08] rounded-lg pl-9 pr-3 py-2 text-[13px] text-white placeholder:text-white/25 focus:outline-none focus:border-white/[0.2] transition-colors"
+            className="w-full bg-[#141414] border border-white/[0.12] rounded-lg pl-9 pr-3 py-2 text-[13px] text-white placeholder:text-white/45 focus:outline-none focus:border-white/[0.2] transition-colors"
           />
         </div>
       </div>
 
       {/* ─── TABLE ─── */}
-      <div className="bg-[#111111] border border-white/[0.06] rounded-xl overflow-hidden">
+      <div className="bg-[#111111] border border-white/[0.10] rounded-xl overflow-hidden">
 
         {/* Table header */}
-        <div className="grid grid-cols-[1.5fr_70px_90px_70px_60px_80px_85px_40px] gap-3 px-5 py-3 border-b border-white/[0.04]">
-          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Title</span>
-          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Type</span>
-          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Source</span>
-          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Status</span>
-          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 text-right">Entries</span>
-          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 text-right">Prize</span>
-          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25">Deadline</span>
+        <div className="grid grid-cols-[1.5fr_70px_90px_70px_60px_80px_85px_40px] gap-3 px-5 py-3 border-b border-white/[0.12]">
+          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Title</span>
+          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Type</span>
+          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Source</span>
+          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Status</span>
+          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 text-right">Entries</span>
+          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 text-right">Prize</span>
+          <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45">Deadline</span>
           <span />
         </div>
 
@@ -341,14 +341,14 @@ export default function AdminCompetitionsPage() {
           return (
             <div
               key={comp.id}
-              className="grid grid-cols-[1.5fr_70px_90px_70px_60px_80px_85px_40px] gap-3 px-5 py-3 border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.02] transition-colors items-center"
+              className="grid grid-cols-[1.5fr_70px_90px_70px_60px_80px_85px_40px] gap-3 px-5 py-3 border-b border-white/[0.12] last:border-b-0 hover:bg-white/[0.02] transition-colors items-center"
             >
               {/* Title + featured indicator */}
               <div className="flex items-center gap-2 min-w-0">
                 {comp.featured && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#EBFA13] shrink-0" title="Featured" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF] shrink-0" title="Featured" />
                 )}
-                <span className="text-[13px] text-white/80 truncate">{comp.title}</span>
+                <span className="text-[13px] text-white/90 truncate">{comp.title}</span>
               </div>
 
               {/* Type badge */}
@@ -373,21 +373,21 @@ export default function AdminCompetitionsPage() {
               </span>
 
               {/* Entries */}
-              <span className="font-mono text-[11px] text-white/30 text-right">
+              <span className="font-mono text-[11px] text-white/50 text-right">
                 {entries}
               </span>
 
               {/* Prize */}
-              <span className="font-mono text-[11px] text-[#EBFA13]/70 text-right">
+              <span className="font-mono text-[11px] text-[#FFFFFF]/70 text-right">
                 {formatCurrency(comp.prizeTotal, comp.prizeCurrency)}
               </span>
 
               {/* Deadline */}
               <div>
-                <span className="font-mono text-[10px] text-white/20 block">
+                <span className="font-mono text-[10px] text-white/40 block">
                   {format(new Date(comp.submissionDeadline), 'MMM d, yy')}
                 </span>
-                <span className={`font-mono text-[9px] ${daysLeft <= 3 && daysLeft >= 0 ? 'text-amber-400/70' : daysLeft < 0 ? 'text-white/15' : 'text-white/15'}`}>
+                <span className={`font-mono text-[9px] ${daysLeft <= 3 && daysLeft >= 0 ? 'text-amber-400/70' : daysLeft < 0 ? 'text-white/30' : 'text-white/30'}`}>
                   {daysLeft > 0 ? `${daysLeft}d left` : daysLeft === 0 ? 'Today' : 'Closed'}
                 </span>
               </div>
@@ -396,7 +396,7 @@ export default function AdminCompetitionsPage() {
               <div className="relative">
                 <button
                   onClick={() => setOpenDropdown(isDropdownOpen ? null : comp.id)}
-                  className="rounded-md p-1 text-white/25 hover:text-white/60 hover:bg-white/[0.04] transition-colors"
+                  className="rounded-md p-1 text-white/45 hover:text-white/80 hover:bg-white/[0.04] transition-colors"
                 >
                   <DotsIcon />
                 </button>
@@ -408,10 +408,10 @@ export default function AdminCompetitionsPage() {
                       onClick={() => setOpenDropdown(null)}
                     />
 
-                    <div className="absolute right-0 top-8 z-50 w-40 rounded-lg border border-white/[0.08] bg-[#1a1a1a] py-1 shadow-xl">
+                    <div className="absolute right-0 top-8 z-50 w-40 rounded-lg border border-white/[0.12] bg-[#1a1a1a] py-1 shadow-xl">
                       <button
                         onClick={() => handleFeatureToggle(comp.id, comp.featured)}
-                        className="w-full px-3 py-2 text-left text-[12px] text-white/60 hover:bg-white/[0.04] transition-colors"
+                        className="w-full px-3 py-2 text-left text-[12px] text-white/80 hover:bg-white/[0.04] transition-colors"
                       >
                         {comp.featured ? 'Unfeature' : 'Feature'}
                       </button>
@@ -419,7 +419,7 @@ export default function AdminCompetitionsPage() {
                       {comp.status !== 'archived' && (
                         <button
                           onClick={() => handleArchive(comp.id)}
-                          className="w-full px-3 py-2 text-left text-[12px] text-white/60 hover:bg-white/[0.04] transition-colors"
+                          className="w-full px-3 py-2 text-left text-[12px] text-white/80 hover:bg-white/[0.04] transition-colors"
                         >
                           Archive
                         </button>
@@ -427,7 +427,7 @@ export default function AdminCompetitionsPage() {
 
                       <a
                         href={`/competitions/${comp.slug}`}
-                        className="block w-full px-3 py-2 text-left text-[12px] text-white/60 hover:bg-white/[0.04] transition-colors"
+                        className="block w-full px-3 py-2 text-left text-[12px] text-white/80 hover:bg-white/[0.04] transition-colors"
                         onClick={() => setOpenDropdown(null)}
                       >
                         View
@@ -443,15 +443,15 @@ export default function AdminCompetitionsPage() {
         {/* Empty state */}
         {!loading && filtered.length === 0 && (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="h-14 w-14 rounded-full border border-white/[0.08] flex items-center justify-center mb-5">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white/20">
+            <div className="h-14 w-14 rounded-full border border-white/[0.12] flex items-center justify-center mb-5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white/40">
                 <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
                 <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
                 <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22h10c0-2-1.15-3.25-2.03-3.79-.5-.23-.97-.66-.97-1.21v-2.34" />
               </svg>
             </div>
-            <p className="text-white/50 text-[14px] font-medium mb-1">No competitions found</p>
-            <p className="text-white/25 text-[12px] font-light">Try adjusting your filters or search query</p>
+            <p className="text-white/70 text-[14px] font-medium mb-1">No competitions found</p>
+            <p className="text-white/45 text-[12px] font-light">Try adjusting your filters or search query</p>
           </div>
         )}
       </div>

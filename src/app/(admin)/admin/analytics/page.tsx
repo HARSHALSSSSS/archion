@@ -54,7 +54,7 @@ function formatValue(v: number): string {
 
 function LineChart({
   data,
-  color = '#EBFA13',
+  color = '#FFFFFF',
   label,
 }: {
   data: DataPoint[];
@@ -73,7 +73,7 @@ function LineChart({
 
   if (data.length === 0) {
     return (
-      <div className="flex items-center justify-center h-[200px] text-white/20 text-[12px]">
+      <div className="flex items-center justify-center h-[200px] text-white/40 text-[12px]">
         No data available
       </div>
     );
@@ -196,7 +196,7 @@ function LineChart({
 
 function BarChart({
   data,
-  color = '#EBFA13',
+  color = '#FFFFFF',
 }: {
   data: DataPoint[];
   color?: string;
@@ -213,7 +213,7 @@ function BarChart({
 
   if (data.length === 0) {
     return (
-      <div className="flex items-center justify-center h-[200px] text-white/20 text-[12px]">
+      <div className="flex items-center justify-center h-[200px] text-white/40 text-[12px]">
         No data available
       </div>
     );
@@ -328,7 +328,7 @@ function AreaChart({
 
   if (data.length === 0) {
     return (
-      <div className="flex items-center justify-center h-[200px] text-white/20 text-[12px]">
+      <div className="flex items-center justify-center h-[200px] text-white/40 text-[12px]">
         No data available
       </div>
     );
@@ -451,10 +451,10 @@ function AreaChart({
 
 function KpiCard({ label, value, prefix }: { label: string; value: string; prefix?: string }) {
   return (
-    <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-5">
-      <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">{label}</p>
+    <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-5">
+      <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">{label}</p>
       <p className="text-[28px] font-light text-white leading-none">
-        {prefix && <span className="text-[18px] text-white/40 mr-0.5">{prefix}</span>}
+        {prefix && <span className="text-[18px] text-white/60 mr-0.5">{prefix}</span>}
         {value}
       </p>
     </div>
@@ -467,8 +467,8 @@ function KpiCard({ label, value, prefix }: { label: string; value: string; prefi
 
 function ChartCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-[#111111] border border-white/[0.06] rounded-xl p-6">
-      <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-4">{title}</p>
+    <div className="bg-[#111111] border border-white/[0.10] rounded-xl p-6">
+      <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-4">{title}</p>
       {children}
     </div>
   );
@@ -523,7 +523,7 @@ export default function AnalyticsPage() {
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <Spinner />
-          <span className="text-[12px] text-white/25">Loading analytics...</span>
+          <span className="text-[12px] text-white/45">Loading analytics...</span>
         </div>
       </div>
     );
@@ -533,8 +533,8 @@ export default function AnalyticsPage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="text-center space-y-3">
-          <p className="text-white/40 text-sm">{error}</p>
-          <button onClick={() => window.location.reload()} className="text-[#EBFA13] text-sm hover:underline">
+          <p className="text-white/60 text-sm">{error}</p>
+          <button onClick={() => window.location.reload()} className="text-[#FFFFFF] text-sm hover:underline">
             Retry
           </button>
         </div>
@@ -546,7 +546,7 @@ export default function AnalyticsPage() {
     <div className="min-h-screen bg-[#0a0a0a] px-6 py-8 lg:px-10 lg:py-10">
       {/* Header */}
       <div className="mb-8">
-        <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/25 mb-2">
+        <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/45 mb-2">
           Admin
         </p>
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
@@ -567,7 +567,7 @@ export default function AnalyticsPage() {
         <ChartCard title="User Growth">
           <LineChart
             data={data?.users_total || []}
-            color="#EBFA13"
+            color="#FFFFFF"
             label="User Growth"
           />
         </ChartCard>
@@ -575,7 +575,7 @@ export default function AnalyticsPage() {
         <ChartCard title="Monthly Revenue">
           <BarChart
             data={data?.revenue_monthly || []}
-            color="#EBFA13"
+            color="#FFFFFF"
           />
         </ChartCard>
 

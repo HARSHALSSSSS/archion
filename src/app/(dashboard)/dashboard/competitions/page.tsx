@@ -50,29 +50,29 @@ function daysUntil(dateStr: string) {
 
 function typeColor(type: string) {
   switch (type) {
-    case 'realization': return 'bg-[#EBFA13]/15 text-[#EBFA13] border-[#EBFA13]/30';
+    case 'realization': return 'bg-[#FFFFFF]/15 text-[#FFFFFF] border-[#FFFFFF]/30';
     case 'ideas': return 'bg-[#22d3ee]/15 text-[#22d3ee] border-[#22d3ee]/30';
     case 'student': return 'bg-[#a78bfa]/15 text-[#a78bfa] border-[#a78bfa]/30';
-    default: return 'bg-white/10 text-white/50 border-white/20';
+    default: return 'bg-white/10 text-white/70 border-white/20';
   }
 }
 
 /* ─── Icons (inline SVG) ─── */
 const SearchIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/25">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/45">
     <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
   </svg>
 );
 
 const LocationIcon = () => (
-  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/30 shrink-0">
+  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/50 shrink-0">
     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
     <circle cx="12" cy="10" r="3" />
   </svg>
 );
 
 const ClockIcon = () => (
-  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/30 shrink-0">
+  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/50 shrink-0">
     <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
   </svg>
 );
@@ -84,7 +84,7 @@ const ArrowRightIcon = () => (
 );
 
 const TrophyIcon = () => (
-  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#EBFA13]/60 shrink-0">
+  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#FFFFFF]/60 shrink-0">
     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
     <path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22" />
     <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22" />
@@ -94,7 +94,7 @@ const TrophyIcon = () => (
 
 /* ─── Skeleton ─── */
 const CardSkeleton = () => (
-  <div className="rounded-xl border border-white/[0.06] bg-[#111111] overflow-hidden animate-pulse">
+  <div className="rounded-xl border border-white/[0.10] bg-[#111111] overflow-hidden animate-pulse">
     <div className="w-full aspect-[16/9] bg-white/[0.04]" />
     <div className="p-4 space-y-2.5">
       <div className="flex items-center gap-2">
@@ -103,7 +103,7 @@ const CardSkeleton = () => (
       </div>
       <div className="h-4 bg-white/[0.06] rounded w-full" />
       <div className="h-3 bg-white/[0.04] rounded w-2/3" />
-      <div className="flex justify-between pt-3 border-t border-white/[0.04]">
+      <div className="flex justify-between pt-3 border-t border-white/[0.12]">
         <div className="h-4 w-16 bg-white/[0.06] rounded" />
         <div className="h-4 w-20 bg-white/[0.04] rounded" />
       </div>
@@ -115,7 +115,7 @@ const CardSkeleton = () => (
    COMPETITION CARD (compact dashboard variant)
 ═══════════════════════════════════════════════════ */
 const CompetitionCard = ({ comp }: { comp: Competition }) => (
-  <div className="group relative flex flex-col rounded-xl border border-white/[0.06] bg-[#111111] overflow-hidden transition-all duration-300 hover:border-white/[0.14] hover:bg-[#141414]">
+  <div className="group relative flex flex-col rounded-xl border border-white/[0.10] bg-[#111111] overflow-hidden transition-all duration-300 hover:border-white/[0.14] hover:bg-[#141414]">
     {/* Thumbnail */}
     <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0a0a0a]">
       {comp.thumbnailUrl ? (
@@ -127,7 +127,7 @@ const CompetitionCard = ({ comp }: { comp: Competition }) => (
         />
       ) : (
         <div className="w-full h-full flex items-center justify-center">
-          <span className="font-mono text-[9px] text-white/15 uppercase tracking-[0.15em]">No Image</span>
+          <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.15em]">No Image</span>
         </div>
       )}
       {/* Type badge */}
@@ -138,7 +138,7 @@ const CompetitionCard = ({ comp }: { comp: Competition }) => (
       </div>
       {/* Deadline overlay */}
       <div className="absolute bottom-2.5 right-2.5">
-        <span className="inline-flex items-center gap-1 rounded-md bg-black/60 backdrop-blur-sm px-2 py-1 text-[9px] font-mono text-white/70">
+        <span className="inline-flex items-center gap-1 rounded-md bg-black/60 backdrop-blur-sm px-2 py-1 text-[9px] font-mono text-white/85">
           <ClockIcon />
           {daysUntil(comp.submissionDeadline)}
         </span>
@@ -155,14 +155,14 @@ const CompetitionCard = ({ comp }: { comp: Competition }) => (
       <div className="flex items-center gap-3 mb-3">
         <div className="flex items-center gap-1">
           <TrophyIcon />
-          <span className="text-[11px] font-medium text-[#EBFA13]/80">
+          <span className="text-[11px] font-medium text-[#FFFFFF]/80">
             {formatCurrency(comp.prizeTotal, comp.prizeCurrency)}
           </span>
         </div>
         {comp.location && (
           <div className="flex items-center gap-1">
             <LocationIcon />
-            <span className="text-[11px] text-white/35 font-light truncate max-w-[120px]">{comp.location}</span>
+            <span className="text-[11px] text-white/55 font-light truncate max-w-[120px]">{comp.location}</span>
           </div>
         )}
       </div>
@@ -171,16 +171,16 @@ const CompetitionCard = ({ comp }: { comp: Competition }) => (
       <div className="flex-1" />
 
       {/* Actions */}
-      <div className="flex items-center gap-2 pt-3 border-t border-white/[0.06]">
+      <div className="flex items-center gap-2 pt-3 border-t border-white/[0.10]">
         <a
           href={`/competitions/${comp.slug}`}
-          className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] text-white/60 hover:text-white/90 text-[11px] font-medium py-2 transition-all duration-200"
+          className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] text-white/80 hover:text-white/90 text-[11px] font-medium py-2 transition-all duration-200"
         >
           View Details
         </a>
         <a
           href={`/dashboard/competitions/${comp.id}/submit`}
-          className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-[#EBFA13] hover:bg-[#d4e211] text-black text-[11px] font-semibold py-2 transition-all duration-200"
+          className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#d4e211] text-black text-[11px] font-semibold py-2 transition-all duration-200"
         >
           Start Submission
           <ArrowRightIcon />
@@ -234,13 +234,13 @@ export default function DashboardCompetitionsPage() {
 
         {/* Header */}
         <div className="mb-8">
-          <p className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase mb-2">
+          <p className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase mb-2">
             Competition Directory
           </p>
           <h1 className="text-[22px] sm:text-[26px] font-semibold text-white tracking-[-0.02em] mb-1">
             Competitions
           </h1>
-          <p className="text-[13px] text-white/35 font-light">
+          <p className="text-[13px] text-white/55 font-light">
             Find your next opportunity
           </p>
         </div>
@@ -255,8 +255,8 @@ export default function DashboardCompetitionsPage() {
                 onClick={() => setActiveType(t.value)}
                 className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium tracking-[0.02em] transition-all duration-200 border ${
                   activeType === t.value
-                    ? 'bg-[#EBFA13] text-black border-[#EBFA13]'
-                    : 'bg-transparent text-white/40 border-white/[0.08] hover:border-white/[0.2] hover:text-white/70'
+                    ? 'bg-[#FFFFFF] text-black border-[#FFFFFF]'
+                    : 'bg-transparent text-white/60 border-white/[0.12] hover:border-white/[0.2] hover:text-white/85'
                 }`}
               >
                 {t.label}
@@ -274,7 +274,7 @@ export default function DashboardCompetitionsPage() {
               placeholder="Search competitions..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full bg-[#141414] border border-white/[0.08] rounded-lg pl-9 pr-3 py-2 text-[13px] text-white placeholder:text-white/25 focus:outline-none focus:border-white/[0.2] transition-colors"
+              className="w-full bg-[#141414] border border-white/[0.12] rounded-lg pl-9 pr-3 py-2 text-[13px] text-white placeholder:text-white/45 focus:outline-none focus:border-white/[0.2] transition-colors"
             />
           </div>
         </div>
@@ -282,7 +282,7 @@ export default function DashboardCompetitionsPage() {
         {/* Results count */}
         {!loading && (
           <div className="flex items-center gap-2 mb-6">
-            <span className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase">
+            <span className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase">
               {filtered.length} Competition{filtered.length !== 1 ? 's' : ''} Found
             </span>
             <div className="flex-1 h-px bg-white/[0.06]" />
@@ -310,13 +310,13 @@ export default function DashboardCompetitionsPage() {
         {/* Empty state */}
         {!loading && filtered.length === 0 && (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="h-14 w-14 rounded-full border border-white/[0.08] flex items-center justify-center mb-5">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white/20">
+            <div className="h-14 w-14 rounded-full border border-white/[0.12] flex items-center justify-center mb-5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white/40">
                 <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
               </svg>
             </div>
-            <p className="text-white/50 text-[14px] font-medium mb-1">No competitions found</p>
-            <p className="text-white/25 text-[12px] font-light">Try adjusting your filters or search query</p>
+            <p className="text-white/70 text-[14px] font-medium mb-1">No competitions found</p>
+            <p className="text-white/45 text-[12px] font-light">Try adjusting your filters or search query</p>
           </div>
         )}
       </div>

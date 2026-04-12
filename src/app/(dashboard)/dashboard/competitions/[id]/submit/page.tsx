@@ -97,7 +97,7 @@ const ChevronRightIcon = () => (
 );
 
 const UploadCloudIcon = () => (
-  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white/20">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white/40">
     <path d="M16 16l-4-4-4 4" />
     <path d="M12 12v9" />
     <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
@@ -171,10 +171,10 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
               <div
                 className={`flex items-center justify-center w-8 h-8 rounded-full text-[11px] font-semibold transition-all duration-300 ${
                   isActive
-                    ? 'bg-[#EBFA13] text-black ring-4 ring-[#EBFA13]/20'
+                    ? 'bg-[#FFFFFF] text-black ring-4 ring-[#FFFFFF]/20'
                     : isCompleted
                     ? 'bg-green-500 text-white'
-                    : 'bg-white/[0.06] text-white/25 border border-white/[0.08]'
+                    : 'bg-white/[0.06] text-white/45 border border-white/[0.12]'
                 }`}
               >
                 {isCompleted ? (
@@ -188,10 +188,10 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
               <span
                 className={`text-[9px] font-medium tracking-[0.04em] whitespace-nowrap transition-colors duration-300 ${
                   isActive
-                    ? 'text-[#EBFA13]'
+                    ? 'text-[#FFFFFF]'
                     : isCompleted
                     ? 'text-green-400/60'
-                    : 'text-white/20'
+                    : 'text-white/40'
                 }`}
               >
                 {step.label}
@@ -209,34 +209,34 @@ function CompetitionSidebar({ competition }: { competition: Competition }) {
   const countdown = deadlineCountdown(competition.submissionDeadline);
 
   return (
-    <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-5 space-y-5">
+    <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-5 space-y-5">
       {/* Title */}
       <div>
-        <p className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase mb-2">
+        <p className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase mb-2">
           Competition
         </p>
         <h3 className="text-[15px] font-semibold text-white leading-[1.35] tracking-[-0.01em]">
           {competition.title}
         </h3>
         {competition.organizerName && (
-          <p className="text-[11px] text-white/30 font-light mt-1">
+          <p className="text-[11px] text-white/50 font-light mt-1">
             by {competition.organizerName}
           </p>
         )}
       </div>
 
       {/* Deadline */}
-      <div className="rounded-lg bg-white/[0.03] border border-white/[0.04] p-3">
+      <div className="rounded-lg bg-white/[0.03] border border-white/[0.12] p-3">
         <div className="flex items-center gap-2 mb-1.5">
           <ClockIcon />
-          <span className="font-mono text-[9px] tracking-[0.18em] text-white/25 uppercase">
+          <span className="font-mono text-[9px] tracking-[0.18em] text-white/45 uppercase">
             Deadline
           </span>
         </div>
-        <p className="text-[12px] text-white/60 font-light mb-1">
+        <p className="text-[12px] text-white/80 font-light mb-1">
           {formatDeadline(competition.submissionDeadline)}
         </p>
-        <p className={`text-[11px] font-semibold ${countdown.urgent ? 'text-red-400' : 'text-[#EBFA13]/80'}`}>
+        <p className={`text-[11px] font-semibold ${countdown.urgent ? 'text-red-400' : 'text-[#FFFFFF]/80'}`}>
           {countdown.text}
         </p>
       </div>
@@ -244,10 +244,10 @@ function CompetitionSidebar({ competition }: { competition: Competition }) {
       {/* Requirements */}
       {competition.requirements && (
         <div>
-          <p className="font-mono text-[9px] tracking-[0.18em] text-white/25 uppercase mb-2">
+          <p className="font-mono text-[9px] tracking-[0.18em] text-white/45 uppercase mb-2">
             Requirements
           </p>
-          <p className="text-[11px] text-white/40 font-light leading-[1.6]">
+          <p className="text-[11px] text-white/60 font-light leading-[1.6]">
             {competition.requirements}
           </p>
         </div>
@@ -256,19 +256,19 @@ function CompetitionSidebar({ competition }: { competition: Competition }) {
       {/* Eligibility */}
       {competition.eligibility && (
         <div>
-          <p className="font-mono text-[9px] tracking-[0.18em] text-white/25 uppercase mb-2">
+          <p className="font-mono text-[9px] tracking-[0.18em] text-white/45 uppercase mb-2">
             Eligibility
           </p>
-          <p className="text-[11px] text-white/40 font-light leading-[1.6]">
+          <p className="text-[11px] text-white/60 font-light leading-[1.6]">
             {competition.eligibility}
           </p>
         </div>
       )}
 
       {/* Entry fee */}
-      <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
-        <span className="text-[11px] text-white/30">Entry fee</span>
-        <span className="text-[12px] font-medium text-white/70">
+      <div className="flex items-center justify-between pt-3 border-t border-white/[0.10]">
+        <span className="text-[11px] text-white/50">Entry fee</span>
+        <span className="text-[12px] font-medium text-white/85">
           {competition.entryFee > 0
             ? `${competition.prizeCurrency} ${competition.entryFee}`
             : 'Free'}
@@ -277,10 +277,10 @@ function CompetitionSidebar({ competition }: { competition: Competition }) {
 
       {/* Anonymization notice */}
       {competition.anonymized && (
-        <div className="flex items-start gap-2 rounded-lg bg-[#EBFA13]/[0.05] border border-[#EBFA13]/[0.1] p-3">
+        <div className="flex items-start gap-2 rounded-lg bg-[#FFFFFF]/[0.05] border border-[#FFFFFF]/[0.1] p-3">
           <ShieldIcon />
-          <p className="text-[10px] text-[#EBFA13]/60 leading-[1.5]">
-            This competition uses anonymous judging. Your identity will be hidden from the jury.
+          <p className="text-[10px] text-[#FFFFFF]/60 leading-[1.5]">
+            This competition uses anonymous judging. Your identity will be hidden from the review panel.
           </p>
         </div>
       )}
@@ -302,8 +302,8 @@ function PageSkeleton() {
           ))}
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8">
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] h-[400px]" />
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] h-[300px]" />
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] h-[400px]" />
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] h-[300px]" />
         </div>
       </div>
     </div>
@@ -330,14 +330,14 @@ function Step1EntryDetails({
         <h2 className="text-[18px] font-semibold text-white tracking-[-0.01em] mb-1">
           Entry Details
         </h2>
-        <p className="text-[12px] text-white/30 font-light">
+        <p className="text-[12px] text-white/50 font-light">
           Provide a title and description for your submission
         </p>
       </div>
 
       {/* Title */}
       <div>
-        <label className="block font-mono text-[9px] tracking-[0.18em] text-white/30 uppercase mb-2">
+        <label className="block font-mono text-[9px] tracking-[0.18em] text-white/50 uppercase mb-2">
           Entry Title
         </label>
         <input
@@ -346,16 +346,16 @@ function Step1EntryDetails({
           onChange={e => setTitle(e.target.value)}
           placeholder="Give your entry a descriptive title..."
           maxLength={200}
-          className="w-full bg-[#0a0a0a] border border-white/[0.08] rounded-lg px-4 py-3 text-[14px] text-white placeholder:text-white/20 focus:outline-none focus:border-[#EBFA13]/40 focus:ring-1 focus:ring-[#EBFA13]/20 transition-all"
+          className="w-full bg-[#0a0a0a] border border-white/[0.12] rounded-lg px-4 py-3 text-[14px] text-white placeholder:text-white/40 focus:outline-none focus:border-[#FFFFFF]/40 focus:ring-1 focus:ring-[#FFFFFF]/20 transition-all"
         />
-        <p className="text-[10px] text-white/15 mt-1.5 text-right">
+        <p className="text-[10px] text-white/30 mt-1.5 text-right">
           {title.length}/200
         </p>
       </div>
 
       {/* Description */}
       <div>
-        <label className="block font-mono text-[9px] tracking-[0.18em] text-white/30 uppercase mb-2">
+        <label className="block font-mono text-[9px] tracking-[0.18em] text-white/50 uppercase mb-2">
           Description
         </label>
         <textarea
@@ -364,9 +364,9 @@ function Step1EntryDetails({
           placeholder="What makes your design unique? Describe your concept, approach, and key design decisions..."
           rows={8}
           maxLength={5000}
-          className="w-full bg-[#0a0a0a] border border-white/[0.08] rounded-lg px-4 py-3 text-[14px] text-white placeholder:text-white/20 focus:outline-none focus:border-[#EBFA13]/40 focus:ring-1 focus:ring-[#EBFA13]/20 transition-all resize-y leading-[1.6]"
+          className="w-full bg-[#0a0a0a] border border-white/[0.12] rounded-lg px-4 py-3 text-[14px] text-white placeholder:text-white/40 focus:outline-none focus:border-[#FFFFFF]/40 focus:ring-1 focus:ring-[#FFFFFF]/20 transition-all resize-y leading-[1.6]"
         />
-        <p className="text-[10px] text-white/15 mt-1.5 text-right">
+        <p className="text-[10px] text-white/30 mt-1.5 text-right">
           {description.length}/5000
         </p>
       </div>
@@ -437,7 +437,7 @@ function Step2UploadFiles({
         <h2 className="text-[18px] font-semibold text-white tracking-[-0.01em] mb-1">
           Upload Files
         </h2>
-        <p className="text-[12px] text-white/30 font-light">
+        <p className="text-[12px] text-white/50 font-light">
           Add PDFs and images for your submission. Accepted formats: PDF, JPEG, PNG, WebP, TIFF.
         </p>
       </div>
@@ -450,16 +450,16 @@ function Step2UploadFiles({
         onClick={() => fileInputRef.current?.click()}
         className={`relative flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed bg-[#111] py-14 px-6 cursor-pointer transition-all duration-200 ${
           dragOver
-            ? 'border-[#EBFA13]/50 bg-[#EBFA13]/[0.03]'
-            : 'border-white/[0.08] hover:border-[#EBFA13]/30 hover:bg-white/[0.015]'
+            ? 'border-[#FFFFFF]/50 bg-[#FFFFFF]/[0.03]'
+            : 'border-white/[0.12] hover:border-[#FFFFFF]/30 hover:bg-white/[0.015]'
         }`}
       >
         <UploadCloudIcon />
         <div className="text-center">
-          <p className="text-[13px] text-white/50 font-medium mb-1">
+          <p className="text-[13px] text-white/70 font-medium mb-1">
             Drag files here or click to browse
           </p>
-          <p className="text-[10px] text-white/20 font-light">
+          <p className="text-[10px] text-white/40 font-light">
             PDF, JPEG, PNG, WebP, TIFF
           </p>
         </div>
@@ -478,31 +478,31 @@ function Step2UploadFiles({
 
       {/* File list */}
       {files.length > 0 && (
-        <div className="space-y-0 rounded-xl border border-white/[0.06] overflow-hidden">
-          <div className="px-4 py-2.5 bg-white/[0.02] border-b border-white/[0.04]">
-            <span className="font-mono text-[9px] tracking-[0.18em] text-white/25 uppercase">
+        <div className="space-y-0 rounded-xl border border-white/[0.10] overflow-hidden">
+          <div className="px-4 py-2.5 bg-white/[0.02] border-b border-white/[0.12]">
+            <span className="font-mono text-[9px] tracking-[0.18em] text-white/45 uppercase">
               {files.length} file{files.length !== 1 ? 's' : ''} selected
             </span>
           </div>
           {files.map((file, i) => (
             <div
               key={`${file.name}-${i}`}
-              className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.015] transition-colors"
+              className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.12] last:border-b-0 hover:bg-white/[0.015] transition-colors"
             >
               <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.04] shrink-0">
                 <FileIcon />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[12px] text-white/70 font-medium truncate">
+                <p className="text-[12px] text-white/85 font-medium truncate">
                   {file.name}
                 </p>
-                <p className="text-[10px] text-white/25 font-light">
+                <p className="text-[10px] text-white/45 font-light">
                   {formatBytes(file.size)} -- {fileTypeLabel(file.type)}
                 </p>
               </div>
               <button
                 onClick={() => removeFile(i)}
-                className="flex items-center justify-center w-7 h-7 rounded-md bg-transparent hover:bg-red-500/15 text-white/20 hover:text-red-400 transition-all"
+                className="flex items-center justify-center w-7 h-7 rounded-md bg-transparent hover:bg-red-500/15 text-white/40 hover:text-red-400 transition-all"
                 title="Remove file"
               >
                 <TrashIcon />
@@ -516,7 +516,7 @@ function Step2UploadFiles({
       {files.length === 0 && (
         <div className="flex items-start gap-2 px-1">
           <AlertIcon />
-          <p className="text-[11px] text-white/25 leading-[1.5]">
+          <p className="text-[11px] text-white/45 leading-[1.5]">
             No files selected yet. You need at least one file to submit your entry.
           </p>
         </div>
@@ -545,51 +545,51 @@ function Step3Review({
         <h2 className="text-[18px] font-semibold text-white tracking-[-0.01em] mb-1">
           Review Submission
         </h2>
-        <p className="text-[12px] text-white/30 font-light">
+        <p className="text-[12px] text-white/50 font-light">
           Double-check everything before confirming
         </p>
       </div>
 
       {/* Summary card */}
-      <div className="rounded-xl border border-white/[0.06] bg-[#111111] divide-y divide-white/[0.04]">
+      <div className="rounded-xl border border-white/[0.10] bg-[#111111] divide-y divide-white/[0.04]">
         {/* Competition */}
         <div className="px-5 py-4">
-          <p className="font-mono text-[9px] tracking-[0.18em] text-white/25 uppercase mb-1.5">
+          <p className="font-mono text-[9px] tracking-[0.18em] text-white/45 uppercase mb-1.5">
             Competition
           </p>
-          <p className="text-[14px] text-white/80 font-medium">{competition.title}</p>
+          <p className="text-[14px] text-white/90 font-medium">{competition.title}</p>
         </div>
 
         {/* Entry title */}
         <div className="px-5 py-4">
-          <p className="font-mono text-[9px] tracking-[0.18em] text-white/25 uppercase mb-1.5">
+          <p className="font-mono text-[9px] tracking-[0.18em] text-white/45 uppercase mb-1.5">
             Entry Title
           </p>
-          <p className="text-[14px] text-white/80 font-medium">{title || '--'}</p>
+          <p className="text-[14px] text-white/90 font-medium">{title || '--'}</p>
         </div>
 
         {/* Description */}
         <div className="px-5 py-4">
-          <p className="font-mono text-[9px] tracking-[0.18em] text-white/25 uppercase mb-1.5">
+          <p className="font-mono text-[9px] tracking-[0.18em] text-white/45 uppercase mb-1.5">
             Description
           </p>
-          <p className="text-[12px] text-white/50 font-light leading-[1.6] line-clamp-6">
+          <p className="text-[12px] text-white/70 font-light leading-[1.6] line-clamp-6">
             {description || '--'}
           </p>
         </div>
 
         {/* Files */}
         <div className="px-5 py-4">
-          <p className="font-mono text-[9px] tracking-[0.18em] text-white/25 uppercase mb-1.5">
+          <p className="font-mono text-[9px] tracking-[0.18em] text-white/45 uppercase mb-1.5">
             Files
           </p>
-          <p className="text-[13px] text-white/60">
+          <p className="text-[13px] text-white/80">
             {files.length} file{files.length !== 1 ? 's' : ''} attached
           </p>
           {files.length > 0 && (
             <div className="mt-2 space-y-1">
               {files.map((f, i) => (
-                <div key={i} className="flex items-center gap-2 text-[11px] text-white/30">
+                <div key={i} className="flex items-center gap-2 text-[11px] text-white/50">
                   <FileIcon />
                   <span className="truncate">{f.name}</span>
                   <span className="shrink-0">({formatBytes(f.size)})</span>
@@ -601,15 +601,15 @@ function Step3Review({
       </div>
 
       {/* Rules reminder */}
-      <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-5 space-y-3">
-        <p className="font-mono text-[9px] tracking-[0.18em] text-white/25 uppercase">
+      <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-5 space-y-3">
+        <p className="font-mono text-[9px] tracking-[0.18em] text-white/45 uppercase">
           Submission Rules
         </p>
         <ul className="space-y-2.5">
           {competition.anonymized && (
             <li className="flex items-start gap-2">
               <ShieldIcon />
-              <span className="text-[11px] text-white/40 leading-[1.5]">
+              <span className="text-[11px] text-white/60 leading-[1.5]">
                 Anonymous judging is enabled. Do not include your name, firm, or any identifying
                 marks in your submission files.
               </span>
@@ -617,14 +617,14 @@ function Step3Review({
           )}
           <li className="flex items-start gap-2">
             <ClockIcon />
-            <span className="text-[11px] text-white/40 leading-[1.5]">
+            <span className="text-[11px] text-white/60 leading-[1.5]">
               Deadline: {formatDeadline(competition.submissionDeadline)}. Late submissions will
               not be accepted.
             </span>
           </li>
           <li className="flex items-start gap-2">
             <AlertIcon />
-            <span className="text-[11px] text-white/40 leading-[1.5]">
+            <span className="text-[11px] text-white/60 leading-[1.5]">
               By submitting, you confirm this is original work and you have the rights to all
               included materials.
             </span>
@@ -647,8 +647,8 @@ function Step4Confirm({
 }) {
   return (
     <div className="flex flex-col items-center text-center py-6 space-y-6">
-      <div className="w-16 h-16 rounded-full bg-[#EBFA13]/10 flex items-center justify-center">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EBFA13" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <div className="w-16 h-16 rounded-full bg-[#FFFFFF]/10 flex items-center justify-center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M22 2L11 13" />
           <path d="M22 2L15 22L11 13L2 9L22 2Z" />
         </svg>
@@ -658,7 +658,7 @@ function Step4Confirm({
         <h2 className="text-[20px] font-semibold text-white tracking-[-0.01em] mb-2">
           Ready to Submit
         </h2>
-        <p className="text-[13px] text-white/35 font-light max-w-md leading-[1.6]">
+        <p className="text-[13px] text-white/55 font-light max-w-md leading-[1.6]">
           Once submitted, your entry will be locked for review. You will receive an anonymous
           submission code that you can use to track your entry status.
         </p>
@@ -669,8 +669,8 @@ function Step4Confirm({
         disabled={submitting}
         className={`inline-flex items-center gap-2 rounded-lg px-8 py-3.5 text-[13px] font-semibold tracking-[0.04em] transition-all duration-200 ${
           submitting
-            ? 'bg-[#EBFA13]/40 text-black/50 cursor-not-allowed'
-            : 'bg-[#EBFA13] hover:bg-[#d4e211] text-black hover:shadow-[0_0_30px_rgba(235,250,19,0.15)]'
+            ? 'bg-[#FFFFFF]/40 text-black/50 cursor-not-allowed'
+            : 'bg-[#FFFFFF] hover:bg-[#d4e211] text-black hover:shadow-[0_0_30px_rgba(255,255,255,0.15)]'
         }`}
       >
         {submitting ? (
@@ -685,7 +685,7 @@ function Step4Confirm({
         )}
       </button>
 
-      <p className="text-[10px] text-white/15">
+      <p className="text-[10px] text-white/30">
         This action cannot be undone
       </p>
     </div>
@@ -707,23 +707,23 @@ function SuccessScreen({ anonymousCode }: { anonymousCode: string }) {
           <h1 className="text-[24px] font-semibold text-white tracking-[-0.02em] mb-2">
             Entry Submitted
           </h1>
-          <p className="text-[13px] text-white/35 font-light leading-[1.6]">
+          <p className="text-[13px] text-white/55 font-light leading-[1.6]">
             Your submission has been received and is now under review. You can track its status
             from the submissions dashboard.
           </p>
         </div>
 
         {/* Anonymous code */}
-        <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6">
-          <p className="font-mono text-[9px] tracking-[0.22em] text-white/25 uppercase mb-3">
+        <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6">
+          <p className="font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase mb-3">
             Anonymous Submission Code
           </p>
-          <div className="bg-[#0a0a0a] rounded-lg border border-white/[0.06] px-5 py-4">
-            <p className="font-mono text-[18px] text-[#EBFA13] tracking-[0.15em] select-all">
+          <div className="bg-[#0a0a0a] rounded-lg border border-white/[0.10] px-5 py-4">
+            <p className="font-mono text-[18px] text-[#FFFFFF] tracking-[0.15em] select-all">
               {anonymousCode}
             </p>
           </div>
-          <p className="text-[10px] text-white/20 mt-2">
+          <p className="text-[10px] text-white/40 mt-2">
             Save this code. It identifies your entry during anonymous review.
           </p>
         </div>
@@ -732,14 +732,14 @@ function SuccessScreen({ anonymousCode }: { anonymousCode: string }) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
             href="/dashboard/submissions"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#EBFA13] hover:bg-[#d4e211] text-black text-[12px] font-semibold tracking-[0.04em] px-6 py-2.5 transition-all duration-200"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#FFFFFF] hover:bg-[#d4e211] text-black text-[12px] font-semibold tracking-[0.04em] px-6 py-2.5 transition-all duration-200"
           >
             View Submissions
             <ChevronRightIcon />
           </a>
           <a
             href="/dashboard/competitions"
-            className="inline-flex items-center gap-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] text-white/60 hover:text-white/90 text-[12px] font-medium px-6 py-2.5 transition-all duration-200"
+            className="inline-flex items-center gap-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] text-white/80 hover:text-white/90 text-[12px] font-medium px-6 py-2.5 transition-all duration-200"
           >
             Back to Competitions
           </a>
@@ -898,11 +898,11 @@ export default function CompetitionSubmitPage() {
           </div>
           <div>
             <h2 className="text-[16px] font-semibold text-white mb-1">Something went wrong</h2>
-            <p className="text-[12px] text-white/35 font-light">{error}</p>
+            <p className="text-[12px] text-white/55 font-light">{error}</p>
           </div>
           <a
             href="/dashboard/competitions"
-            className="inline-flex items-center gap-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] text-white/60 hover:text-white/90 text-[12px] font-medium px-5 py-2.5 transition-all"
+            className="inline-flex items-center gap-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] text-white/80 hover:text-white/90 text-[12px] font-medium px-5 py-2.5 transition-all"
           >
             <ChevronLeftIcon />
             Back to Competitions
@@ -916,10 +916,10 @@ export default function CompetitionSubmitPage() {
     return (
       <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center p-6">
         <div className="text-center space-y-4">
-          <p className="text-[14px] text-white/50">You must be signed in to submit an entry.</p>
+          <p className="text-[14px] text-white/70">You must be signed in to submit an entry.</p>
           <a
             href="/auth/signin"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#EBFA13] hover:bg-[#d4e211] text-black text-[12px] font-semibold px-5 py-2.5 transition-all"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#FFFFFF] hover:bg-[#d4e211] text-black text-[12px] font-semibold px-5 py-2.5 transition-all"
           >
             Sign In
           </a>
@@ -939,7 +939,7 @@ export default function CompetitionSubmitPage() {
         {/* Back link */}
         <a
           href="/dashboard/competitions"
-          className="inline-flex items-center gap-1.5 text-[11px] text-white/30 hover:text-white/60 font-medium mb-8 transition-colors"
+          className="inline-flex items-center gap-1.5 text-[11px] text-white/50 hover:text-white/80 font-medium mb-8 transition-colors"
         >
           <ChevronLeftIcon />
           Back to Competitions
@@ -952,7 +952,7 @@ export default function CompetitionSubmitPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-8">
 
           {/* Content area */}
-          <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-6 sm:p-8">
+          <div className="rounded-xl border border-white/[0.10] bg-[#111111] p-6 sm:p-8">
             {currentStep === 1 && (
               <Step1EntryDetails
                 title={title}
@@ -978,14 +978,14 @@ export default function CompetitionSubmitPage() {
 
             {/* Navigation (not shown on step 4) */}
             {currentStep < 4 && (
-              <div className="flex items-center justify-between mt-10 pt-6 border-t border-white/[0.06]">
+              <div className="flex items-center justify-between mt-10 pt-6 border-t border-white/[0.10]">
                 <button
                   onClick={prevStep}
                   disabled={currentStep === 1}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-[12px] font-medium transition-all duration-200 ${
                     currentStep === 1
-                      ? 'text-white/15 cursor-not-allowed'
-                      : 'bg-white/[0.06] hover:bg-white/[0.1] text-white/60 hover:text-white/90'
+                      ? 'text-white/30 cursor-not-allowed'
+                      : 'bg-white/[0.06] hover:bg-white/[0.1] text-white/80 hover:text-white/90'
                   }`}
                 >
                   <ChevronLeftIcon />
@@ -997,8 +997,8 @@ export default function CompetitionSubmitPage() {
                   disabled={!canProceed(currentStep)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-6 py-2.5 text-[12px] font-semibold tracking-[0.04em] transition-all duration-200 ${
                     canProceed(currentStep)
-                      ? 'bg-[#EBFA13] hover:bg-[#d4e211] text-black'
-                      : 'bg-white/[0.06] text-white/20 cursor-not-allowed'
+                      ? 'bg-[#FFFFFF] hover:bg-[#d4e211] text-black'
+                      : 'bg-white/[0.06] text-white/40 cursor-not-allowed'
                   }`}
                 >
                   {currentStep === 3 ? 'Proceed to Confirm' : 'Continue'}
